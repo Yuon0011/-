@@ -1,0 +1,31 @@
+{
+  "members": [
+    {"id": "alice", "weights": {"culture": 0.9, "nature": 0.6, "food": 0.3}},
+    {"id": "bob", "weights": {"culture": 0.3, "nature": 0.7, "food": 0.9}}
+  ],
+  "places": [
+    {"id": "museum", "kind": "attraction", "features": {"culture": 0.95, "nature": 0.2, "food": 0.1}, "ticket_prices": [1000, 500], "duration": 30, "opens": 0, "closes": 200},
+    {"id": "park", "kind": "attraction", "features": {"culture": 0.2, "nature": 0.9, "food": 0.1}, "ticket_prices": [200, 200], "duration": 20, "opens": 0, "closes": 200},
+    {"id": "food", "kind": "restaurant", "features": {"culture": 0.1, "nature": 0.2, "food": 0.95}, "meal_price": 700, "diners": 2, "duration": 30, "opens": 50, "closes": 150},
+    {"id": "cafe", "kind": "restaurant", "features": {"culture": 0.2, "nature": 0.3, "food": 0.7}, "meal_price": 400, "diners": 2, "duration": 20, "opens": 0, "closes": 200}
+  ],
+  "route": {"start_id": "hotel", "end_id": "hotel", "start_time": 0, "end_by": 200},
+  "travel": {
+    "times": {
+      "hotel": {"museum": 13, "park": 16, "food": 19, "cafe": 22},
+      "museum": {"hotel": 13, "park": 13, "food": 16, "cafe": 19},
+      "park": {"hotel": 16, "museum": 13, "food": 13, "cafe": 16},
+      "food": {"hotel": 19, "museum": 16, "park": 13, "cafe": 13},
+      "cafe": {"hotel": 22, "museum": 19, "park": 16, "food": 13}
+    },
+    "costs": {
+      "hotel": {"museum": 250, "park": 300, "food": 350, "cafe": 400},
+      "museum": {"hotel": 250, "park": 150, "food": 200, "cafe": 250},
+      "park": {"hotel": 300, "museum": 150, "food": 150, "cafe": 200},
+      "food": {"hotel": 350, "museum": 200, "park": 150, "cafe": 150},
+      "cafe": {"hotel": 400, "museum": 250, "park": 200, "food": 150}
+    }
+  },
+  "constraints": {"budget": 4000, "min_attractions": 1, "min_restaurants": 1, "required": [], "excluded": []},
+  "algorithm": {"method": "alns", "objective": "min", "seed": 7, "max_iterations": 30, "time_limit": 2.0}
+}

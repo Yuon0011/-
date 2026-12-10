@@ -1,0 +1,130 @@
+"""旅游规划 MVP 的轻量 HTTP 服务。
+
+仅使用 Python 标准库，提供健康检查、JSON 规划接口和静态演示页。
+该模块不包含认证、限流或数据库，适合本地演示而非直接生产部署。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit
+
+from .service import plan_trip_json
+
+
+DEFAULT_WEB_ROOT = Path(__file__).resolve().parents[1] / "web"
+MAX_BODY_BYTES = 2 * 1024 * 1024
+
+
+class MVPRequestHandler(BaseHTTPRequestHandler):
+    """处理 MVP 所需的三个 HTTP 路径。"""
+
+    web_root = DEFAULT_WEB_ROOT
+    server_version = "TravelPlanningMVP/0.1"
+
+    def _send_bytes(self, body: bytes, content_type: str, status: int = 200) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _send_json(self, payload: dict[str, Any], status: int = 200) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self._send_bytes(body, "application/json; charset=utf-8", status)
+
+    def _error(self, code: str, message: str, status: int) -> None:
+        self._send_json({"success": False, "error": {"code": code, "message": message}}, status)
+
+    def do_GET(self) -> None:  # noqa: N802 - 标准库处理器要求的方法名
+        path = urlsplit(self.path).path
+        if path == "/health":
+            self._send_json({"status": "ok", "service": "travel-planning-mvp"})
+            return
+        if path in ("/", "/index.html"):
+            index = self.web_root / "index.html"
+            try:
+                body = index.read_bytes()
+            except OSError:
+                self._error("SERVER_MISCONFIGURED", "演示页面文件不存在", 500)
+                return
+            self._send_bytes(body, "text/html; charset=utf-8")
+            return
+        self._error("NOT_FOUND", "资源不存在", 404)
+
+    def do_POST(self) -> None:  # noqa: N802 - 标准库处理器要求的方法名
+        path = urlsplit(self.path).path
+        if path != "/api/plan":
+            self._error("NOT_FOUND", "接口不存在", 404)
+            return
+        raw_length = self.headers.get("Content-Length")
+        try:
+            length = int(raw_length) if raw_length is not None else -1
+        except ValueError:
+            length = -1
+        if length < 0:
+            self._error("INVALID_CONTENT_LENGTH", "请求必须提供有效的 Content-Length", 400)
+            return
+        if length > MAX_BODY_BYTES:
+            self._error("REQUEST_TOO_LARGE", "请求体超过演示服务限制", 413)
+            return
+        try:
+            raw = self.rfile.read(length).decode("utf-8")
+        except (UnicodeDecodeError, OSError) as exc:
+            self._error("INVALID_BODY", str(exc), 400)
+            return
+        try:
+            payload = json.loads(raw)
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            self._error("INVALID_JSON", str(exc), 400)
+            return
+        if not isinstance(payload, dict):
+            self._error("INVALID_REQUEST", "请求 JSON 顶层必须是对象", 400)
+            return
+        result = plan_trip_json(payload)
+        status = 400 if "error" in result else 200
+        self._send_json(result, status)
+
+    def log_message(self, format: str, *args: Any) -> None:
+        # 演示服务保持终端输出简洁；异常仍由客户端收到结构化响应。
+        return
+
+
+def create_server(host: str = "127.0.0.1", port: int = 8000, *, web_root: Path | str | None = None) -> ThreadingHTTPServer:
+    """创建服务实例；测试或宿主程序可自行调用 ``serve_forever``。"""
+    root = Path(web_root) if web_root is not None else DEFAULT_WEB_ROOT
+
+    class Handler(MVPRequestHandler):
+        pass
+
+    Handler.web_root = root
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
+    server = create_server(host, port)
+    print(f"旅游规划演示服务已启动: http://{host}:{server.server_address[1]}/")
+    print("按 Ctrl+C 停止")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="启动本项目旅游规划 MVP 服务")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    run_server(args.host, args.port)
+
+
+if __name__ == "__main__":
+    main()

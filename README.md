@@ -35,6 +35,8 @@ V1.0 的数学目标是分别保留平均满意度、最低成员满意度、交
 
 面向产品前后端的 JSON 服务适配层见 `shixing_algorithms.service` 和 `docs/service_api.md`；完整端到端示例为 `python examples/service_json_example.py`。
 
+最小产品演示可用 `python -m shixing_algorithms.mvp_server` 启动，浏览器访问 `http://127.0.0.1:8000/`；接口和测试说明见 `docs/mvp.md`。
+
 第一项交付：多人偏好建模与满意度评价。仅使用 Python 标准库，Python ≥ 3.10。
 示例完全人工构造，没有接入外部数据源。本模块尚未进行效果实验，不声称优于任何基线。
 

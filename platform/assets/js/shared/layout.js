@@ -48,7 +48,7 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
           <span>规划路线</span>
         </button>
-        <span class="user-chip" title="林之遥" aria-label="当前用户：林之遥">遥</span>
+        <div class="account-area" data-account></div>
       </div>
     </div>
   </header>` + routeTicker;
@@ -203,6 +203,69 @@
     const active = link.dataset.nav === navKey;
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page');
+  });
+
+  // 账号入口：未登录显示登录 / 注册，已登录显示头像与菜单
+  const accountSlot = document.querySelector('[data-account]');
+  const escape = RC.utils.escapeHTML;
+
+  const renderAccount = () => {
+    if (!accountSlot) return;
+    const session = RC.session ? RC.session.get() : null;
+    if (!session) {
+      accountSlot.innerHTML = `
+        <a class="account-login" href="login.html">登录</a>
+        <a class="account-signup" href="register.html">注册</a>`;
+      return;
+    }
+    const name = escape(session.name);
+    accountSlot.innerHTML = `
+      <div class="account">
+        <button class="user-chip" type="button" data-account-toggle aria-haspopup="menu" aria-expanded="false" title="${name}" aria-label="当前用户：${name}">${escape(RC.session.initialOf(session.name))}</button>
+        <div class="account-pop" role="menu" hidden>
+          <p class="account-pop-head"><strong>${name}</strong><span>${escape(session.account || '本机演示账号')}</span></p>
+          <a role="menuitem" href="trips.html">我的路线</a>
+          <a role="menuitem" href="explore.html">收藏的周边</a>
+          <button role="menuitem" type="button" data-signout>退出登录</button>
+        </div>
+      </div>`;
+  };
+
+  renderAccount();
+
+  document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-account-toggle]');
+    if (toggle) {
+      const pop = toggle.parentElement.querySelector('.account-pop');
+      if (pop) {
+        const willOpen = pop.hidden;
+        pop.hidden = !willOpen;
+        toggle.setAttribute('aria-expanded', String(willOpen));
+      }
+      return;
+    }
+    const signout = event.target.closest('[data-signout]');
+    if (signout) {
+      if (RC.session) RC.session.logout();
+      RC.utils.showToast('已退出登录，草稿还留在这台设备上。');
+      window.setTimeout(() => window.location.reload(), 420);
+      return;
+    }
+    if (!event.target.closest('.account')) {
+      document.querySelectorAll('.account-pop').forEach((pop) => {
+        pop.hidden = true;
+      });
+      document.querySelectorAll('[data-account-toggle]').forEach((button) => {
+        button.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.account-pop').forEach((pop) => {
+      pop.hidden = true;
+    });
   });
 
   const header = document.getElementById('site-header');

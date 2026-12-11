@@ -2970,3 +2970,143 @@ body::after {
     transition: none;
   }
 }
+
+/* ── 账号入口（登录 / 注册 / 头像菜单） ─────────────────────── */
+
+.account-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-login {
+  display: inline-flex;
+  height: 36px;
+  padding: 0 2px;
+  color: var(--ink);
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  align-items: center;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.account-login:hover {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+.account-signup {
+  display: inline-flex;
+  height: 36px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  align-items: center;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.account-signup:hover {
+  background: var(--amber);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.account {
+  position: relative;
+}
+
+.user-chip {
+  display: inline-grid;
+  padding: 0;
+  place-items: center;
+  cursor: pointer;
+}
+
+.user-chip:hover {
+  color: var(--ink);
+  background: var(--amber);
+  box-shadow: 2px 2px 0 var(--green);
+}
+
+.account-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 240;
+  width: 212px;
+  padding: 8px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.account-pop[hidden] {
+  display: none;
+}
+
+.account-pop-head {
+  padding: 7px 9px 10px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.account-pop-head strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.account-pop-head span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  word-break: break-all;
+}
+
+.account-pop a,
+.account-pop button {
+  display: flex;
+  width: 100%;
+  margin-top: 3px;
+  padding: 8px 9px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 1px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-pop a:hover,
+.account-pop button:hover {
+  background: var(--mint);
+}
+
+.account-pop button[data-signout] {
+  color: var(--orange-deep);
+}
+
+.account-pop button[data-signout]:hover {
+  background: #ffece4;
+}

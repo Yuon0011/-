@@ -1560,3 +1560,20 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── 账号入口：窄屏只留“登录”，菜单贴边 ─────────────────────── */
+
+@media (max-width: 760px) {
+  .account-signup {
+    display: none;
+  }
+
+  .account-login {
+    height: 34px;
+    padding: 0 11px;
+  }
+
+  .account-pop {
+    width: min(212px, calc(100vw - 36px));
+  }
+}

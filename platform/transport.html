@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="绕程 DETOUR — 比较火车与航班，把中转也排进旅行。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>交通查询 · 绕程</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+</head>
+<body data-page="transport">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+      <div class="container">
+        <header class="page-head transport-head">
+          <div>
+            <p class="eyebrow">03 / GETTING THERE</p>
+            <h1 id="transport-title" class="display-lg">先解决怎么去，<br>再决定怎么绕。</h1>
+            <p class="page-lede">火车和航班放在一起比。时间、价格、直达还是中转，都别吃亏。</p>
+          </div>
+          <div class="transport-art" aria-hidden="true">
+            <img src="assets/img/travel-ticket.svg" alt="">
+          </div>
+        </header>
+
+        <div class="transport-shell">
+          <div class="transport-tabs" role="tablist" aria-label="选择交通方式">
+            <button class="transport-tab is-active" type="button" role="tab" aria-selected="true" data-transport-mode="train">
+              <svg class="icon" aria-hidden="true"><use href="#icon-train"></use></svg>
+              火车票
+            </button>
+            <button class="transport-tab" type="button" role="tab" aria-selected="false" data-transport-mode="flight">
+              <svg class="icon" aria-hidden="true"><use href="#icon-plane"></use></svg>
+              机票
+            </button>
+          </div>
+
+          <form class="search-panel" id="transport-form" novalidate>
+            <div class="search-fields">
+              <label class="field city-field">
+                <span class="field-label">出发地</span>
+                <span class="field-value-wrap">
+                  <input id="from-city" name="from" type="text" value="成都" autocomplete="off" maxlength="12" required>
+                  <span class="city-code" id="from-code">CTU</span>
+                </span>
+              </label>
+
+              <button class="swap-btn" type="button" id="swap-cities" aria-label="交换出发地和目的地">
+                <svg class="icon" aria-hidden="true"><use href="#icon-swap"></use></svg>
+              </button>
+
+              <label class="field city-field">
+                <span class="field-label">目的地</span>
+                <span class="field-value-wrap">
+                  <input id="to-city" name="to" type="text" value="大理" autocomplete="off" maxlength="12" required>
+                  <span class="city-code" id="to-code">DLU</span>
+                </span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">出发日期</span>
+                <input id="depart-date" name="date" type="date" required>
+              </label>
+
+              <label class="field">
+                <span class="field-label">乘客</span>
+                <select id="passengers" name="passengers">
+                  <option value="1">1 位成人</option>
+                  <option value="2" selected>2 位成人</option>
+                  <option value="3">3 位成人</option>
+                  <option value="4">4 位成人</option>
+                </select>
+              </label>
+
+              <button class="btn btn-primary search-submit" type="submit">
+                <span id="search-submit-label">查火车票</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              </button>
+            </div>
+
+            <div class="search-options">
+              <label class="check-control"><input type="checkbox" id="direct-only" checked><span></span>只看直达</label>
+              <label class="check-control"><input type="checkbox" id="morning-only"><span></span>上午出发</label>
+              <div class="recent-routes">
+                <span>最近：</span>
+                <button type="button" class="route-chip" data-route="成都|西安">成都 → 西安</button>
+                <button type="button" class="route-chip" data-route="北京|成都">北京 → 成都</button>
+                <button type="button" class="route-chip" data-route="上海|厦门">上海 → 厦门</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <section class="transport-content" id="transport-content" aria-live="polite">
+          <div class="transport-empty" id="transport-empty">
+            <div class="empty-route-art" aria-hidden="true">
+              <span class="empty-city from"><i>CTU</i>成都</span>
+              <span class="empty-track"><i></i><i></i><i></i><svg class="icon"><use href="#icon-train"></use></svg></span>
+              <span class="empty-city to"><i>DLU</i>大理</span>
+            </div>
+            <div class="empty-copy">
+              <p class="eyebrow">WHERE TO NEXT?</p>
+              <h2>路线正在等你选定</h2>
+              <p>填好出发地、目的地和日期，这里会出现对比好的车次与航班。<br>目前为前端界面演示，实时票务数据将在后续版本接入。</p>
+            </div>
+            <div class="empty-suggestions">
+              <span>不如看看：</span>
+              <button type="button" class="suggest-pill" data-suggest-route="成都|大理">成都 → 大理</button>
+              <button type="button" class="suggest-pill" data-suggest-route="成都|西安">成都 → 西安</button>
+              <button type="button" class="suggest-pill" data-suggest-route="北京|厦门">北京 → 厦门</button>
+            </div>
+          </div>
+
+          <div class="transport-results" id="transport-results" hidden>
+            <div class="results-head">
+              <div>
+                <p class="eyebrow">FRONTEND PREVIEW</p>
+                <h2 id="results-title">成都 → 大理</h2>
+                <p id="results-subtitle">12月18日 · 2 位乘客</p>
+              </div>
+              <div class="results-tools">
+                <span class="demo-badge"><i></i>演示数据</span>
+                <button class="btn btn-ghost btn-sm" type="button" id="filter-results">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-filter"></use></svg>
+                  价格排序
+                </button>
+              </div>
+            </div>
+            <div class="result-list" id="result-list"></div>
+            <p class="results-note">
+              <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+              本页为界面原型，车次、票价与余票均为模拟数据，不作为出行依据。
+            </p>
+          </div>
+        </section>
+
+        <section class="transport-guide">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">GOOD TO KNOW</p>
+              <h2>有些路值得绕，有些坑不必踩</h2>
+            </div>
+          </div>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <span class="guide-no">01</span>
+              <h3>把换乘时间留宽一点</h3>
+              <p>陌生车站的换乘，至少预留 40 分钟。带着行李时，再加 15 分钟。</p>
+            </article>
+            <article class="guide-card">
+              <span class="guide-no">02</span>
+              <h3>早班车，前一晚就收好包</h3>
+              <p>证件、充电线、外套放在同一个口袋，第二天不必翻箱倒柜。</p>
+            </article>
+            <article class="guide-card">
+              <span class="guide-no">03</span>
+              <h3>先定返程，再排每日路线</h3>
+              <p>回程时间确定后，最后一天的安排才不会仓促，旅行会更松弛。</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">绕程需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/transport.js" defer></script>
+</body>
+</html>

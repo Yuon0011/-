@@ -2,9 +2,9 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
-  const U = RC.utils;
-  const D = RC.data;
+  const SX = window.SX;
+  const U = SX.utils;
+  const D = SX.data;
   const $ = U.$;
 
   const state = {

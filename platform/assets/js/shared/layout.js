@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
+  const SX = window.SX;
   const activePage = document.body.dataset.page || 'home';
   const routeTicker = activePage === 'home' ? `<div class="route-ticker" aria-label="当前路线状态">
     <span class="ticker-live"><i></i>LIVE ROUTE</span>
@@ -16,7 +16,7 @@
 
   headerSlot.outerHTML = `<header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="绕程首页">
+      <a class="brand" href="index.html" aria-label="拾行 AI 首页">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 44 44" fill="none">
               <rect width="44" height="44" rx="4" fill="currentColor"/>
@@ -26,8 +26,8 @@
             </svg>
         </span>
         <span class="brand-type">
-          <strong>绕程</strong>
-          <em>DETOUR</em>
+          <strong>拾行</strong>
+          <em>SHIXING AI</em>
         </span>
       </a>
 
@@ -55,7 +55,7 @@
   footerSlot.outerHTML = `<footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="绕程首页">
+        <a class="brand" href="index.html" aria-label="拾行 AI 首页">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 44 44" fill="none">
               <rect width="44" height="44" rx="4" fill="currentColor"/>
@@ -64,7 +64,7 @@
               <circle cx="35" cy="13" r="3" fill="#FF4D00"/>
             </svg>
           </span>
-          <span class="brand-type"><strong>绕程</strong><em>DETOUR</em></span>
+          <span class="brand-type"><strong>拾行</strong><em>SHIXING AI</em></span>
         </a>
         <p>绕一点，才算到过。<br>把没写进计划的路，也走成风景。</p>
       </div>
@@ -77,7 +77,7 @@
       <div class="footer-meta">
         <p>全国软件创新大赛 · 前端原型</p>
         <p>界面演示数据仅用于作品展示</p>
-        <p>© 2026 绕程旅行</p>
+        <p>© 2026 拾行 AI</p>
       </div>
     </div>
   </footer>`;
@@ -207,11 +207,11 @@
 
   // 账号入口：未登录显示登录 / 注册，已登录显示头像与菜单
   const accountSlot = document.querySelector('[data-account]');
-  const escape = RC.utils.escapeHTML;
+  const escape = SX.utils.escapeHTML;
 
   const renderAccount = () => {
     if (!accountSlot) return;
-    const session = RC.session ? RC.session.get() : null;
+    const session = SX.session ? SX.session.get() : null;
     if (!session) {
       accountSlot.innerHTML = `
         <a class="account-login" href="login.html">登录</a>
@@ -221,7 +221,7 @@
     const name = escape(session.name);
     accountSlot.innerHTML = `
       <div class="account">
-        <button class="user-chip" type="button" data-account-toggle aria-haspopup="menu" aria-expanded="false" title="${name}" aria-label="当前用户：${name}">${escape(RC.session.initialOf(session.name))}</button>
+        <button class="user-chip" type="button" data-account-toggle aria-haspopup="menu" aria-expanded="false" title="${name}" aria-label="当前用户：${name}">${escape(SX.session.initialOf(session.name))}</button>
         <div class="account-pop" role="menu" hidden>
           <p class="account-pop-head"><strong>${name}</strong><span>${escape(session.account || '本机演示账号')}</span></p>
           <a role="menuitem" href="trips.html">我的路线</a>
@@ -246,8 +246,8 @@
     }
     const signout = event.target.closest('[data-signout]');
     if (signout) {
-      if (RC.session) RC.session.logout();
-      RC.utils.showToast('已退出登录。');
+      if (SX.session) SX.session.logout();
+      SX.utils.showToast('已退出登录。');
       window.setTimeout(() => window.location.reload(), 420);
       return;
     }
@@ -274,9 +274,9 @@
   window.addEventListener('scroll', updateHeader, { passive: true });
 
   const dateInput = document.getElementById('trip-start-date');
-  const suggested = RC.utils.toISO(RC.utils.addDays(new Date(), 7));
+  const suggested = SX.utils.toISO(SX.utils.addDays(new Date(), 7));
   if (dateInput) {
-    dateInput.min = RC.utils.toISO(new Date());
+    dateInput.min = SX.utils.toISO(new Date());
     dateInput.value = suggested;
   }
 
@@ -285,13 +285,13 @@
     const opener = event.target.closest('[data-open]');
     if (opener) {
       event.preventDefault();
-      RC.utils.openDialog(opener.dataset.open);
+      SX.utils.openDialog(opener.dataset.open);
       return;
     }
     const closer = event.target.closest('[data-close]');
     if (closer) {
       event.preventDefault();
-      RC.utils.closeDialog(closer);
+      SX.utils.closeDialog(closer);
       return;
     }
     const action = event.target.closest('[data-action="search-explore"]');
@@ -327,17 +327,17 @@
     const data = new FormData(form);
     const destination = String(data.get('destination') || '').trim();
     if (!destination) {
-      RC.utils.showToast('先写下一个想去的地方吧。');
+      SX.utils.showToast('先写下一个想去的地方吧。');
       return;
     }
-    const plan = RC.tripStore.createPlan({
+    const plan = SX.tripStore.createPlan({
       destination,
       startDate: String(data.get('startDate') || ''),
       daysCount: Math.min(14, Math.max(1, Number(data.get('days') || 4))),
       company: String(data.get('company') || 'together'),
       style: String(data.get('style') || '轻松漫游'),
     });
-    sessionStorage.setItem('raocheng_flash', '草稿已经建好，先加上第一天的安排吧。');
+    sessionStorage.setItem('shixing_flash', '草稿已经建好，先加上第一天的安排吧。');
     window.location.href = `plan.html?id=${encodeURIComponent(plan.id)}`;
   });
 
@@ -351,10 +351,10 @@
   });
 
   // 跨页面提示
-  const flash = sessionStorage.getItem('raocheng_flash');
+  const flash = sessionStorage.getItem('shixing_flash');
   if (flash) {
-    sessionStorage.removeItem('raocheng_flash');
-    window.setTimeout(() => RC.utils.showToast(flash), 250);
+    sessionStorage.removeItem('shixing_flash');
+    window.setTimeout(() => SX.utils.showToast(flash), 250);
   }
 
   // 从全站搜索入口跳到探索页后自动聚焦

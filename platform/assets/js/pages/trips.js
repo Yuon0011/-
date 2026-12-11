@@ -2,17 +2,17 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
-  const U = RC.utils;
-  const D = RC.data;
+  const SX = window.SX;
+  const U = SX.utils;
+  const D = SX.data;
 
-  RC.tripStore.renderCards('#all-trip-grid');
+  SX.tripStore.renderCards('#all-trip-grid');
 
   const updateStats = () => {
     const stats = document.querySelector('.trip-stats');
     if (!stats) return;
     const strongs = Array.from(stats.querySelectorAll('.stat-item strong'));
-    const custom = RC.tripStore.list();
+    const custom = SX.tripStore.list();
     if (strongs[0]) strongs[0].textContent = String(3 + custom.length);
     if (strongs[1]) {
       const extraDays = custom.reduce((total, plan) => total + plan.daysCount, 0);

@@ -2,9 +2,9 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
-  const U = RC.utils;
-  const DEMO = { account: 'demo@detour.cn', password: '123456', name: '林之遥' };
+  const SX = window.SX;
+  const U = SX.utils;
+  const DEMO = { account: 'demo@shixing.ai', password: '123456', name: '林之遥' };
   const SAFE_PAGES = ['index.html', 'trips.html', 'transport.html', 'explore.html', 'plan.html'];
   const PHONE_RE = /^1[3-9]\d{9}$/;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -97,9 +97,9 @@
   };
 
   const enter = (session, message) => {
-    RC.session.login(session);
+    SX.session.login(session);
     try {
-      sessionStorage.setItem('raocheng_flash', message);
+      sessionStorage.setItem('shixing_flash', message);
     } catch {
       /* sessionStorage 不可用时跳过提示。 */
     }
@@ -177,13 +177,13 @@
 
   /* ── 已登录提示 ────────────────────────────────────────── */
 
-  const session = RC.session.get();
+  const session = SX.session.get();
   if (session) {
     document.querySelectorAll('[data-session-notice]').forEach((notice) => {
       notice.hidden = false;
       notice.innerHTML = `已登录：<strong>${U.escapeHTML(session.name)}</strong> · <a href="index.html">返回首页</a> · <button type="button" class="auth-link" data-switch-account>退出登录</button>`;
       notice.querySelector('[data-switch-account]')?.addEventListener('click', () => {
-        RC.session.logout();
+        SX.session.logout();
         window.location.reload();
       });
     });
@@ -245,7 +245,7 @@
         node.textContent = name;
       });
       document.querySelectorAll('[data-pass-initial]').forEach((node) => {
-        node.textContent = RC.session.initialOf(name);
+        node.textContent = SX.session.initialOf(name);
       });
     };
 
@@ -343,7 +343,7 @@
         inputOf(login, 'account').value = phone;
         inputOf(login, 'password').value = DEMO.password;
       }
-      RC.utils.closeDialog(resetForm);
+      SX.utils.closeDialog(resetForm);
       resetForm.reset();
       resetCode = '';
       const hint = resetForm.querySelector('[data-code-hint]');

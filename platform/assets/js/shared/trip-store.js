@@ -2,9 +2,9 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
-  const U = RC.utils;
-  const D = RC.data;
+  const SX = window.SX;
+  const U = SX.utils;
+  const D = SX.data;
   let customPlans = U.storage.get(D.STORAGE_KEYS.customPlans, []);
   if (!Array.isArray(customPlans)) customPlans = [];
 
@@ -154,7 +154,7 @@
     return plans.length;
   };
 
-  RC.tripStore = {
+  SX.tripStore = {
     getPlan,
     createPlan,
     persist,

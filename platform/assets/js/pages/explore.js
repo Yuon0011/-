@@ -2,9 +2,9 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
-  const U = RC.utils;
-  const D = RC.data;
+  const SX = window.SX;
+  const U = SX.utils;
+  const D = SX.data;
 
   let activeCategory = 'all';
   const favorites = new Set(U.storage.get(D.STORAGE_KEYS.favorites, []));

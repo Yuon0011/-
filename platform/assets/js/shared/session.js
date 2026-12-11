@@ -2,9 +2,9 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
-  const U = RC.utils;
-  const KEY = 'raocheng_session_v1';
+  const SX = window.SX;
+  const U = SX.utils;
+  const KEY = 'shixing_session_v1';
 
   const initialOf = (name) => {
     const value = String(name || '').trim();
@@ -38,7 +38,7 @@
     }
   };
 
-  RC.session = {
+  SX.session = {
     KEY,
     get,
     login,

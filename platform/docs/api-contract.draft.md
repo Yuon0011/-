@@ -1,4 +1,4 @@
-# 绕程前端联调接口 · 建议稿 v0.1
+# 拾行 AI 前端联调接口 · 建议稿 v0.1
 
 > 状态：**待组内确认**，不是最终后端协议。  
 > 目的：先固定前端需要的字段，避免交通、数据、算法、AI 各自设计一套无法对接的 JSON。  
@@ -297,7 +297,7 @@ HTTP 状态码继续使用：`200` 成功、`201` 创建、`400` 参数错误、
 ```json
 {
   "inviteId": "inv_001",
-  "url": "https://raocheng.travel/join/inv_001",
+  "url": "https://shixing.travel/join/inv_001",
   "role": "editor",
   "expiresAt": "2026-12-13T12:00:00+08:00"
 }

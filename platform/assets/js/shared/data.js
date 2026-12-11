@@ -2,14 +2,14 @@
 (() => {
   'use strict';
 
-  const RC = window.RC = window.RC || {};
-  const data = RC.data = {};
+  const SX = window.SX = window.SX || {};
+  const data = SX.data = {};
 
   data.STORAGE_KEYS = {
-    customPlans: 'raocheng_custom_plans_v1',
-    planOverrides: 'raocheng_plan_overrides_v1',
-    favorites: 'raocheng_favorites_v1',
-    inviteDismissed: 'raocheng_invite_dismissed_v1',
+    customPlans: 'shixing_custom_plans_v1',
+    planOverrides: 'shixing_plan_overrides_v1',
+    favorites: 'shixing_favorites_v1',
+    inviteDismissed: 'shixing_invite_dismissed_v1',
   };
 
   data.CURRENT_USER = { name: '林之遥', initial: '遥', color: 'amber' };

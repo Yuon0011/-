@@ -1,5 +1,5 @@
 /* ==========================================================================
-   绕程 DETOUR — 品牌视觉层
+   拾行 AI — 品牌视觉层
    方向：城市交通指示牌 / 瑞士海报 / 路线编号系统
    钴蓝 + 信号橙 + 荧光黄 + 黑白网格
    ========================================================================== */
@@ -60,10 +60,10 @@ body::after {
 }
 
 #main {
-  animation: detourIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes detourIn {
+@keyframes pageIn {
   from {
     opacity: 0;
     transform: translateY(6px);

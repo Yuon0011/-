@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RC = window.RC = window.RC || {};
+  const SX = window.SX = window.SX || {};
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -143,7 +143,7 @@
 
   const icon = (id, className = 'icon') => `<svg class="${className}" aria-hidden="true"><use href="#${id}"></use></svg>`;
 
-  RC.utils = {
+  SX.utils = {
     $, $$, pad, WEEKDAYS, escapeHTML, formatMoney, startOfToday, addDays, toISO, parseISO,
     cnDate, cnWeekday, shortDate, storage, showToast, closeDialog, openDialog, copyText, getParam, icon,
   };

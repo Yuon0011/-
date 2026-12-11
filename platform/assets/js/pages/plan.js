@@ -2,13 +2,13 @@
 (() => {
   'use strict';
 
-  const RC = window.RC;
-  const U = RC.utils;
-  const D = RC.data;
+  const SX = window.SX;
+  const U = SX.utils;
+  const D = SX.data;
   const $ = U.$;
 
   const planId = U.getParam('id') || 'chengdu';
-  const plan = RC.tripStore.getPlan(planId);
+  const plan = SX.tripStore.getPlan(planId);
 
   if (!plan) {
     document.getElementById('main').innerHTML = `
@@ -18,7 +18,7 @@
         <p>可能是链接里的路线编号不对，先回到我的路线看看。</p>
         <a class="btn btn-primary" href="trips.html">返回我的路线</a>
       </div>`;
-    document.title = '路线未找到 · 绕程';
+    document.title = '路线未找到 · 拾行 AI';
     return;
   }
 
@@ -27,7 +27,7 @@
     activeDayId: plan.days[0]?.id || null,
   };
 
-  const savePlanState = () => RC.tripStore.persist(plan);
+  const savePlanState = () => SX.tripStore.persist(plan);
 
   const setPlanMeta = () => {
     const dateText = plan.startDate
@@ -193,11 +193,11 @@
     renderDayTabs();
     renderTimeline();
     $('#plan-tip').textContent = plan.tip;
-    document.title = `${plan.title} · 绕程`;
+    document.title = `${plan.title} · 拾行 AI`;
   };
 
   const renderInviteDialog = () => {
-    $('#invite-link').value = `https://raocheng.travel/join/${plan.id}`;
+    $('#invite-link').value = `https://shixing.travel/join/${plan.id}`;
     const rows = plan.members.map((member) => `
       <div class="permission-row">
         <span class="avatar avatar-${U.escapeHTML(member.color)}">${U.escapeHTML(member.initial)}</span>

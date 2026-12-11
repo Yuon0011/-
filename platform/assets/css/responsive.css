@@ -1,0 +1,1562 @@
+/* ==========================================================================
+   绕程 DETOUR — 响应式布局
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  :root {
+    --container: 1120px;
+  }
+
+  .container,
+  .header-inner {
+    width: min(var(--container), calc(100% - 48px));
+  }
+
+  .hero {
+    min-height: 590px;
+    gap: 40px;
+  }
+
+  .hero-collage {
+    min-height: 530px;
+  }
+
+  .ticket-card {
+    left: -4%;
+    width: 242px;
+  }
+
+  .members-card {
+    right: -1%;
+  }
+
+  .plan-layout {
+    grid-template-columns: minmax(0, 1fr) 304px;
+    gap: 22px;
+  }
+
+  .food-copy {
+    padding: 40px 38px 36px;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr 36px 1fr minmax(136px, 0.9fr) minmax(100px, 0.65fr) auto;
+  }
+}
+
+@media (max-width: 1050px) {
+  .header-inner {
+    gap: 20px;
+  }
+
+  .main-nav {
+    gap: 0;
+  }
+
+  .main-nav a {
+    padding: 9px 10px;
+  }
+
+  .search-shortcut {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 0.92fr;
+    min-height: 550px;
+    padding-top: 46px;
+  }
+
+  .hero-collage {
+    min-height: 480px;
+  }
+
+  .poster-wrap {
+    width: 88%;
+    margin-left: 8%;
+  }
+
+  .poster-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .poster-meta {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .ticket-card {
+    top: 10%;
+    left: -3%;
+    width: 220px;
+    padding: 12px 14px;
+  }
+
+  .ticket-route strong {
+    font-size: 17px;
+  }
+
+  .members-card {
+    bottom: 2%;
+  }
+
+  .hero-stamp {
+    width: 72px;
+    height: 72px;
+  }
+
+  .tool-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tool-card {
+    min-height: 244px;
+  }
+
+  .trip-grid,
+  .all-trip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .new-trip-card {
+    min-height: 290px;
+  }
+
+  .all-trip-grid .trip-cover > img {
+    aspect-ratio: 1.7;
+  }
+
+  .transport-art {
+    width: 220px;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr 36px 1fr;
+  }
+
+  .search-fields > .field:nth-of-type(3) {
+    grid-column: 1;
+  }
+
+  .search-fields > .field:nth-of-type(4) {
+    grid-column: 3;
+  }
+
+  .search-submit {
+    grid-column: 1 / -1;
+    height: 54px;
+    min-height: 54px;
+  }
+
+  .recent-routes {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .explore-head {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+  }
+
+  .explore-head-art {
+    max-width: 320px;
+  }
+
+  .places-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .place-featured {
+    grid-column: span 2;
+    grid-row: auto;
+    min-height: 400px;
+  }
+
+  .place-card:last-child {
+    grid-column: span 2;
+  }
+
+  .places-grid .place-card:last-child .place-media > img {
+    aspect-ratio: 2.4;
+  }
+
+  .food-section {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .food-visual {
+    min-height: 480px;
+  }
+
+  .plan-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .plan-head-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .collab-status {
+    margin-right: auto;
+  }
+
+  .plan-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-side {
+    margin-top: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .side-note-card {
+    grid-column: span 3;
+  }
+
+  .timeline::before {
+    left: 86px;
+  }
+
+  .planning-tip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .tip-steps {
+    flex-wrap: wrap;
+  }
+
+  .invite-banner {
+    flex-wrap: wrap;
+  }
+
+  .invite-banner-actions {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 62px;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 860px) {
+  .container,
+  .header-inner {
+    width: calc(100% - 40px);
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 44px 0 10px;
+    gap: 45px;
+  }
+
+  .hero-copy {
+    max-width: 640px;
+  }
+
+  .hero-collage {
+    width: min(540px, 100%);
+    min-height: 500px;
+    margin: 0 auto;
+  }
+
+  .poster-wrap {
+    width: 82%;
+    margin-left: 8%;
+  }
+
+  .poster-card > img {
+    aspect-ratio: 0.96;
+  }
+
+  .ticket-card {
+    top: 10%;
+    left: 0;
+  }
+
+  .members-card {
+    right: 0;
+    bottom: 1%;
+  }
+
+  .hero-stamp {
+    left: -2%;
+  }
+
+  .quick-section {
+    margin-top: 58px;
+    padding-top: 52px;
+  }
+
+  .trips-section,
+  .inspiration-section {
+    margin-top: 70px;
+  }
+
+  .section-note {
+    display: none;
+  }
+
+  .inspiration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inspire-card:last-child {
+    grid-column: span 2;
+  }
+
+  .inspire-card:last-child .inspire-media img {
+    aspect-ratio: 2.2;
+  }
+
+  .closing-banner {
+    margin: 75px 0;
+    padding: 39px 36px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .closing-action {
+    align-items: flex-start;
+  }
+
+  .closing-route {
+    right: -80px;
+    opacity: 0.7;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-meta {
+    grid-column: span 2;
+    padding-top: 0;
+    text-align: left;
+    justify-items: start;
+  }
+
+  .page-head {
+    padding-top: 45px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .page-head .btn {
+    margin-bottom: 0;
+  }
+
+  .transport-art {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    width: 190px;
+    opacity: 0.24;
+    pointer-events: none;
+  }
+
+  .transport-head {
+    position: relative;
+  }
+
+  .trip-stats {
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  .stat-motto {
+    display: none;
+  }
+
+  .stat-divider:nth-of-type(4) {
+    display: none;
+  }
+
+  .invite-banner-copy {
+    flex: 1;
+    flex-basis: 280px;
+  }
+
+  .transport-empty {
+    padding: 38px 28px;
+  }
+
+  .result-card {
+    grid-template-columns: 1fr auto;
+    gap: 13px 18px;
+    align-items: start;
+  }
+
+  .operator {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .result-route {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 2px;
+  }
+
+  .result-tags {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .result-price {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-card h3 {
+    margin-top: 16px;
+  }
+
+  .explore-head {
+    grid-template-columns: 1fr;
+    padding-top: 42px;
+    gap: 30px;
+  }
+
+  .explore-head-art {
+    display: none;
+  }
+
+  .explore-search {
+    max-width: 100%;
+  }
+
+  .explore-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .food-section {
+    grid-template-columns: 1fr;
+  }
+
+  .food-visual {
+    min-height: 320px;
+    max-height: 380px;
+  }
+
+  .food-copy {
+    padding: 34px 32px 32px;
+  }
+
+  .plan-side {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .side-note-card {
+    grid-column: span 2;
+  }
+
+  .day-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .planning-tip {
+    margin-bottom: 70px;
+  }
+
+  .plan-head-actions {
+    flex-wrap: wrap;
+  }
+
+  .collab-status {
+    width: 100%;
+    margin-right: 0;
+    padding-right: 0;
+    padding-bottom: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 68px;
+  }
+
+  body {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    font-size: 14px;
+  }
+
+  .container,
+  .header-inner {
+    width: calc(100% - 36px);
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .site-header {
+    background: rgba(245, 240, 229, 0.92);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .brand-mark {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brand-type strong {
+    font-size: 19px;
+  }
+
+  .brand-type em {
+    font-size: 6px;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .user-chip {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .mobile-tabbar {
+    position: fixed;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    z-index: 180;
+    display: flex;
+    height: 62px;
+    padding: 6px;
+    background: rgba(255, 253, 248, 0.94);
+    border: 1px solid rgba(24, 59, 50, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(24, 59, 50, 0.17);
+    align-items: stretch;
+    justify-content: space-around;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .mobile-tabbar a {
+    display: flex;
+    min-width: 0;
+    padding: 4px 6px;
+    color: var(--muted);
+    border-radius: 13px;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 8.5px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .mobile-tabbar .icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mobile-tabbar a.is-active {
+    color: var(--green);
+    background: rgba(219, 232, 223, 0.68);
+    font-weight: 600;
+  }
+
+  .mobile-tab-create {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    margin: 2px 5px 0;
+    flex: none;
+    color: var(--white);
+    background: var(--orange);
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(207, 82, 51, 0.3);
+    place-items: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .mobile-tab-create:hover {
+    background: var(--orange-deep);
+  }
+
+  .mobile-tab-create:active {
+    transform: scale(0.94);
+  }
+
+  .mobile-tab-create .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .display-xl {
+    font-size: clamp(41px, 11.2vw, 58px);
+  }
+
+  .display-lg {
+    font-size: clamp(35px, 8.5vw, 46px);
+  }
+
+  .ink-accent::after {
+    bottom: 2px;
+    height: 30%;
+  }
+
+  .hero {
+    padding-top: 35px;
+    gap: 36px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 21px;
+  }
+
+  .hero-lede {
+    margin-top: 19px;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    margin-top: 26px;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-proof {
+    margin-top: 25px;
+  }
+
+  .hero-collage {
+    min-height: 405px;
+  }
+
+  .poster-wrap {
+    width: 80%;
+    margin-left: 8%;
+  }
+
+  .poster-card {
+    border-width: 5px;
+    border-radius: 22px;
+  }
+
+  .poster-card > img {
+    aspect-ratio: 0.92;
+  }
+
+  .poster-topline {
+    top: 15px;
+    right: 16px;
+    left: 16px;
+    font-size: 6.5px;
+  }
+
+  .poster-caption {
+    right: 17px;
+    bottom: 16px;
+    left: 17px;
+    padding: 0;
+  }
+
+  .poster-caption h2 {
+    font-size: 18px;
+  }
+
+  .poster-kicker {
+    margin-bottom: 4px;
+    font-size: 7px;
+  }
+
+  .poster-meta span {
+    font-size: 7px;
+  }
+
+  .ticket-card {
+    top: 6%;
+    left: -2%;
+    width: 183px;
+    padding: 10px 12px;
+  }
+
+  .ticket-top {
+    font-size: 6.5px;
+  }
+
+  .ticket-route {
+    padding: 9px 0 7px;
+  }
+
+  .ticket-route strong {
+    font-size: 15px;
+  }
+
+  .ticket-route small,
+  .ticket-bottom {
+    font-size: 6.5px;
+  }
+
+  .ticket-bottom {
+    padding-top: 7px;
+  }
+
+  .members-card {
+    right: 0;
+    bottom: -1%;
+    padding: 8px 10px;
+    border-radius: 11px;
+  }
+
+  .members-card .avatar {
+    width: 22px;
+    height: 22px;
+    font-size: 8px;
+  }
+
+  .members-kicker {
+    font-size: 7px;
+  }
+
+  .members-note {
+    display: none;
+  }
+
+  .hero-stamp {
+    display: none;
+  }
+
+  .section-heading {
+    margin-bottom: 22px;
+    align-items: flex-start;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .section-heading .text-link {
+    margin-top: 25px;
+    font-size: 11px;
+  }
+
+  .quick-section {
+    margin-top: 50px;
+    padding-top: 40px;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .tool-card {
+    min-height: 208px;
+    padding: 20px;
+  }
+
+  .tool-card-top {
+    margin-bottom: 20px;
+  }
+
+  .tool-card h3 {
+    font-size: 22px;
+  }
+
+  .tool-card p {
+    max-width: 230px;
+  }
+
+  .tool-link {
+    padding-top: 13px;
+  }
+
+  .tool-doodle {
+    bottom: 45px;
+  }
+
+  .pin-doodle {
+    bottom: 56px;
+  }
+
+  .food-doodle {
+    bottom: 43px;
+  }
+
+  .crowd-doodle {
+    bottom: 47px;
+  }
+
+  .trips-section,
+  .inspiration-section {
+    margin-top: 58px;
+  }
+
+  .trip-grid,
+  .all-trip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-cover > img {
+    aspect-ratio: 1.65;
+  }
+
+  .all-trip-grid .trip-cover > img {
+    aspect-ratio: 1.65;
+  }
+
+  .new-trip-card {
+    min-height: 180px;
+  }
+
+  .inspiration-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .inspire-card:last-child {
+    grid-column: auto;
+  }
+
+  .inspire-card:last-child .inspire-media img,
+  .inspire-media img {
+    aspect-ratio: 1.45;
+  }
+
+  .inspire-copy h3 {
+    font-size: 19px;
+  }
+
+  .closing-banner {
+    margin: 58px 0;
+    padding: 30px 22px;
+    border-radius: 23px;
+  }
+
+  .closing-copy h2 {
+    font-size: 26px;
+  }
+
+  .closing-action .btn {
+    width: 100%;
+  }
+
+  .closing-route {
+    display: none;
+  }
+
+  .site-footer {
+    padding: 42px 0 32px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-meta {
+    grid-column: auto;
+  }
+
+  /* 内页 */
+
+  .page-head {
+    padding: 36px 0 24px;
+  }
+
+  .page-head .display-lg {
+    margin-top: 12px;
+  }
+
+  .page-lede {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .trip-stats {
+    gap: 12px 19px;
+    padding: 16px 0;
+  }
+
+  .stat-item strong {
+    font-size: 22px;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .filter-row {
+    margin: 22px 0 17px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab {
+    flex: none;
+  }
+
+  .filter-hint {
+    display: none;
+  }
+
+  .invite-banner {
+    margin-top: 25px;
+    padding: 17px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+
+  .invite-banner-art .avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .invite-banner-copy h3 {
+    font-size: 14px;
+  }
+
+  .invite-banner-copy p {
+    font-size: 9.5px;
+  }
+
+  .invite-banner-actions {
+    width: auto;
+    margin-left: 0;
+    padding-left: 49px;
+  }
+
+  .planning-tip {
+    margin: 35px 0 55px;
+    padding: 24px 21px;
+    border-radius: 19px;
+  }
+
+  .planning-tip h2 {
+    font-size: 22px;
+  }
+
+  .tip-steps span {
+    padding: 6px 8px;
+    font-size: 8.5px;
+  }
+
+  /* 交通 */
+
+  .transport-head {
+    padding-bottom: 16px;
+  }
+
+  .transport-art {
+    display: none;
+  }
+
+  .transport-shell {
+    margin-top: 4px;
+    border-radius: 20px;
+  }
+
+  .transport-tabs {
+    padding: 8px 10px 0;
+  }
+
+  .transport-tab {
+    min-width: 108px;
+    height: 42px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+  .search-panel {
+    padding: 15px 13px 13px;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr 34px 1fr;
+    gap: 7px;
+  }
+
+  .field {
+    height: 57px;
+    padding: 7px 11px;
+    border-radius: 11px;
+  }
+
+  .field:nth-of-type(3) {
+    grid-column: 1 / 3;
+  }
+
+  .field:nth-of-type(4) {
+    grid-column: 3;
+  }
+
+  .city-field input {
+    font-size: 19px;
+  }
+
+  .city-code {
+    display: none;
+  }
+
+  .swap-btn {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 13px;
+  }
+
+  .search-fields > .field:nth-of-type(3) {
+    grid-column: 1 / 3;
+  }
+
+  .search-fields > .field:nth-of-type(4) {
+    grid-column: 3;
+  }
+
+  .search-submit {
+    grid-column: 1 / -1;
+    height: 48px;
+    min-height: 48px;
+    margin-top: 1px;
+  }
+
+  .search-options {
+    margin-top: 12px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .recent-routes {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .route-chip {
+    padding-left: 0;
+  }
+
+  .transport-content {
+    margin-top: 23px;
+  }
+
+  .transport-empty {
+    padding: 28px 18px;
+    border-radius: 19px;
+    gap: 20px;
+  }
+
+  .empty-route-art {
+    width: 255px;
+    max-width: 100%;
+  }
+
+  .empty-copy {
+    text-align: center;
+  }
+
+  .empty-copy h2 {
+    font-size: 24px;
+  }
+
+  .empty-copy > p:last-child br {
+    display: none;
+  }
+
+  .empty-suggestions {
+    gap: 5px;
+  }
+
+  .results-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .results-head h2 {
+    font-size: 23px;
+  }
+
+  .results-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .result-card {
+    padding: 15px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .result-route {
+    gap: 10px;
+  }
+
+  .time-block strong {
+    font-size: 21px;
+  }
+
+  .result-tags span {
+    font-size: 8px;
+  }
+
+  .result-price {
+    min-width: 84px;
+  }
+
+  .price-main strong {
+    font-size: 20px;
+  }
+
+  .add-candidate {
+    width: 100%;
+  }
+
+  .transport-guide {
+    margin: 42px 0 62px;
+    padding-top: 35px;
+  }
+
+  .guide-card {
+    padding: 19px;
+  }
+
+  /* 探索 */
+
+  .explore-head {
+    padding: 35px 0 26px;
+    gap: 22px;
+  }
+
+  .explore-search {
+    height: 49px;
+    padding-left: 13px;
+    gap: 7px;
+  }
+
+  .explore-search input:first-of-type {
+    width: 56px;
+    font-size: 13px;
+  }
+
+  .explore-search input {
+    font-size: 11px;
+  }
+
+  .explore-search .btn {
+    padding: 0 12px;
+    font-size: 10.5px;
+  }
+
+  .explore-toolbar {
+    padding-top: 17px;
+    margin-bottom: 14px;
+  }
+
+  .places-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .place-featured,
+  .place-card:last-child {
+    grid-column: auto;
+  }
+
+  .place-featured {
+    min-height: 410px;
+  }
+
+  .place-featured .place-body {
+    padding: 22px 19px;
+  }
+
+  .place-featured .place-title-row h3 {
+    font-size: 24px;
+  }
+
+  .place-featured .place-body > p {
+    font-size: 11px;
+  }
+
+  .places-grid .place-card:last-child .place-media > img,
+  .place-media > img {
+    aspect-ratio: 1.65;
+  }
+
+  .food-section {
+    margin: 40px 0 62px;
+    border-radius: 21px;
+  }
+
+  .food-visual {
+    min-height: 250px;
+  }
+
+  .food-copy {
+    padding: 26px 20px 25px;
+  }
+
+  .food-copy h2 {
+    font-size: 30px;
+  }
+
+  /* 行程详情 */
+
+  .plan-topbar {
+    padding-top: 17px;
+    font-size: 9px;
+  }
+
+  .plan-head {
+    padding: 22px 0;
+    gap: 17px;
+  }
+
+  .plan-head h1 {
+    font-size: 37px;
+  }
+
+  .plan-meta {
+    gap: 7px 13px;
+    font-size: 9.5px;
+  }
+
+  .plan-head-actions {
+    gap: 6px;
+  }
+
+  .collab-status {
+    gap: 8px;
+  }
+
+  .plan-head-actions .btn {
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .plan-layout {
+    margin-top: 3px;
+    margin-bottom: 62px;
+  }
+
+  .day-tab {
+    min-width: 74px;
+    padding: 8px 10px;
+  }
+
+  .day-heading {
+    padding: 21px 0 15px;
+  }
+
+  .day-heading h2 {
+    font-size: 23px;
+  }
+
+  .timeline::before {
+    left: 60px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 45px 30px minmax(0, 1fr);
+  }
+
+  .timeline-time {
+    padding-right: 6px;
+  }
+
+  .timeline-time strong {
+    font-size: 9.5px;
+  }
+
+  .timeline-time span {
+    font-size: 6.5px;
+  }
+
+  .timeline-card {
+    padding: 13px 14px;
+  }
+
+  .timeline-card h3 {
+    font-size: 15px;
+  }
+
+  .item-note {
+    font-size: 9.5px;
+  }
+
+  .node-dot {
+    width: 25px;
+    height: 25px;
+  }
+
+  .node-dot .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .plan-side {
+    grid-template-columns: 1fr;
+  }
+
+  .side-note-card {
+    grid-column: auto;
+  }
+
+  .budget-body {
+    gap: 24px;
+  }
+
+  .budget-ring {
+    width: 120px;
+    height: 120px;
+  }
+
+  .plan-note {
+    margin-top: 16px;
+  }
+
+  .plan-note p {
+    font-size: 9px;
+  }
+
+  .modal {
+    padding: 12px;
+  }
+
+  .modal-card {
+    max-height: calc(100dvh - 24px);
+    padding: 28px 20px 23px;
+    border-radius: 21px;
+  }
+
+  .modal-head {
+    padding-right: 25px;
+  }
+
+  .modal-head h2 {
+    font-size: 24px;
+  }
+
+  .modal-head > p:last-child {
+    font-size: 11px;
+  }
+
+  .modal-form {
+    margin-top: 21px;
+    gap: 15px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .choice-row {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-inner {
+    min-height: 61px;
+  }
+
+  .type-choices {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-hint {
+    max-width: none;
+    text-align: center;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  .copy-row {
+    flex-direction: column;
+  }
+
+  .copy-row .btn {
+    width: 100%;
+  }
+
+  .toast-region {
+    right: 14px;
+    bottom: 88px;
+    left: 14px;
+    width: auto;
+  }
+
+  .toast {
+    font-size: 10.5px;
+  }
+
+  .footer-brand p {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .container,
+  .header-inner {
+    width: calc(100% - 28px);
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-cta {
+    padding: 0 10px;
+  }
+
+  .header-cta span {
+    display: none;
+  }
+
+  .header-cta .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-collage {
+    min-height: 350px;
+  }
+
+  .poster-wrap {
+    width: 84%;
+  }
+
+  .ticket-card {
+    left: 0;
+    width: 164px;
+  }
+
+  .members-card {
+    right: 0;
+  }
+
+  .plan-head h1 {
+    font-size: 33px;
+  }
+
+  .plan-head-actions .btn {
+    flex: 1;
+  }
+
+  .collab-status {
+    width: 100%;
+  }
+
+  .timeline-item {
+    grid-template-columns: 42px 26px minmax(0, 1fr);
+  }
+
+  .timeline::before {
+    left: 55px;
+  }
+
+  .timeline-card {
+    padding: 12px 12px;
+  }
+
+  .timeline-card h3 {
+    font-size: 14px;
+  }
+
+  .item-menu {
+    display: none;
+  }
+
+  .result-card {
+    grid-template-columns: 1fr auto;
+  }
+
+  .operator {
+    grid-column: 1;
+  }
+
+  .result-price {
+    grid-column: 2;
+  }
+
+  .result-route {
+    grid-column: 1 / -1;
+  }
+
+  .result-tags {
+    grid-column: 1 / -1;
+  }
+
+  .explore-search .btn span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -80,7 +80,15 @@ npx serve .
 
 <img src="screenshots/plan.png" alt="绕程协同路线详情预览" width="820">
 
-更多预览图见 `screenshots/`：`trips.png`、`transport.png`、`explore-full.png`、`new-trip.png`、`mobile-home.png`、`mobile-plan.png`、`mobile-explore.png`、`mobile-modal.png`。
+登录：
+
+<img src="screenshots/login.png" alt="绕程登录页预览" width="820">
+
+注册：
+
+<img src="screenshots/register.png" alt="绕程注册页预览" width="820">
+
+更多预览图见 `screenshots/`：`trips.png`、`transport.png`、`explore-full.png`、`new-trip.png`、`login.png`、`register.png`、`mobile-home.png`、`mobile-plan.png`、`mobile-explore.png`、`mobile-modal.png`。
 
 ## 页面结构
 
@@ -93,6 +101,8 @@ npx serve .
 | 交通查询 | `transport.html` | 顶部「交通」、首页「火车 · 机票」、移动端「交通」 |
 | 周边探索 | `explore.html` | 顶部「探索」、首页「周边好去处 / 当地味道」、移动端「探索」 |
 | 协同路线 | `plan.html?id=...` | 任意路线卡片、首页「一起规划」 |
+| 登录 | `login.html` | 顶部「登录」、未登录时的账号入口 |
+| 注册 | `register.html` | 登录页「注册一个」、顶部「注册」 |
 
 示例路线：
 
@@ -103,6 +113,19 @@ npx serve .
 
 页面之间使用普通链接跳转，浏览器前进/后退、单独收藏某个页面、直接打开链接都可以正常工作。
 
+## 登录与账号（演示）
+
+前端补了登录 / 注册两个独立页面，把「谁在规划这条路线」这条线索接起来。账号状态只写在本机 `localStorage`，不连接任何真实认证服务。
+
+| 页面 | 文件 | 说明 |
+| --- | --- | --- |
+| 登录 | `login.html` | 手机号或邮箱 + 密码、记住设备、找回密码弹窗、演示账号一键进入 |
+| 注册 | `register.html` | 昵称、手机号、演示验证码、密码强度提示、协议勾选，右侧通行证实时预览 |
+
+- 演示账号：`demo@detour.cn` / `123456`，也可以直接点「用演示账号直接进入」。
+- 注册验证码由前端生成，点「获取验证码」后直接显示在页面上，并带 60 秒重发倒计时。
+- 登录成功后，页头从「登录 / 注册」变成头像菜单（我的路线、收藏的周边、退出登录），首页问候也换成当前昵称。
+- 登录状态和草稿一样只存在本机；清空浏览器站点数据即回到未登录状态。
 ## 目录与架构
 
 ```text
@@ -112,24 +135,31 @@ platform/
 ├─ transport.html              # 交通查询
 ├─ explore.html                # 周边探索
 ├─ plan.html                   # 协同路线详情
+├─ login.html                  # 登录
+├─ register.html               # 注册
+
 ├─ assets/
 │  ├─ css/
 │  │  ├─ styles.css            # 结构、通用组件、导航、首页、弹窗基础样式
 │  │  ├─ pages.css             # 我的路线 / 交通 / 探索 / 协同详情结构样式
 │  │  ├─ responsive.css        # 桌面 / 平板 / 手机断点
 │  │  └─ brand.css             # 绕程品牌视觉层：颜色、字体、网格、硬投影、图片双色调
+│  │  └─ auth.css              # 登录 / 注册 / 通行证样式
 │  ├─ js/
 │  │  ├─ shared/
 │  │  │  ├─ utils.js           # 日期、金额、存储、Toast、复制、弹窗等工具
 │  │  │  ├─ data.js            # 示例路线、城市代码、状态与预算配置
 │  │  │  ├─ trip-store.js      # 路线读写、本地草稿、路线卡片模板
+│  │  │  ├─ session.js         # 演示登录状态（本机 localStorage）
 │  │  │  └─ layout.js          # 共享导航、页脚、图标库、新建路线弹窗
+
 │  │  └─ pages/
 │  │     ├─ home.js            # 首页问候与草稿卡片
 │  │     ├─ trips.js           # 路线列表与状态筛选
 │  │     ├─ transport.js       # 交通查询与结果渲染
 │  │     ├─ explore.js         # 探索筛选、搜索、收藏
-│  │     └─ plan.js            # 协同路线编辑
+│  │     ├─ plan.js            # 协同路线编辑
+│  │     └─ auth.js            # 登录 / 注册 / 找回密码
 │  └─ img/                     # 本地 SVG 插画与 favicon
 ├─ docs/
 │  ├─ api-contract.draft.md    # 待确认的统一 JSON 接口
@@ -160,6 +190,8 @@ platform/
 ## 已实现的前端交互
 
 - **多页面导航**：五个独立页面、共享导航高亮、移动端底部导航。
+- **登录 / 注册**：独立页面、字段级校验、密码显示切换、密码强度提示、演示验证码倒计时、找回密码弹窗、演示账号一键进入。
+- **账号状态**：登录后页头显示头像菜单与退出登录，首页问候换成当前昵称；未登录时页头显示「登录 / 注册」。
 - **新建路线**：选择目的地、日期、天数、独行/同行、旅行风格，生成逐日路线草稿。
 - **本地持久化**：新建路线、示例路线的编辑、添加的安排、勾选清单都会保存在 `localStorage`；跨页面和刷新后仍可恢复。清空浏览器站点数据即可恢复初始演示。
 - **协同路线编辑**：切换日期、添加/删除安排、按时间顺路排序、勾选出发清单、复制协作链接、邀请弹窗。
@@ -175,7 +207,7 @@ platform/
 - 火车票、航班、余票与价格为**模拟数据**，页面内已明确标注「演示数据」。
 - 周边景点、美食、评分、距离、预算、成员在线状态均为静态演示内容。
 - 邀请链接使用虚构域名 `raocheng.travel`，不会真正发送邀请或创建协作房间。
-- 未实现账号登录、支付、地图、真实天气、后端同步。
+- 账号登录是**本地演示**：不校验真实密码、不发短信、不上传账号信息，清空站点数据即可重置；支付、地图、真实天气、后端同步仍未实现。
 
 ## 命名与视觉方向
 

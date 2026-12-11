@@ -24,7 +24,7 @@
           <div class="auth-head">
             <p class="eyebrow">05 / JOIN DETOUR</p>
             <h1 id="register-title" class="display-lg">先占个位置，<br>路线慢慢排。</h1>
-            <p class="page-lede">一个账号，装下所有草稿、收藏和同行邀请。演示版不验证真实身份，验证码会直接显示在页面上。</p>
+            <p class="page-lede">注册后可以保存路线草稿、收藏地点并邀请同伴。演示环境，验证码会直接显示在页面上。</p>
           </div>
 
           <div class="auth-notice" data-session-notice hidden></div>
@@ -32,43 +32,43 @@
           <div class="auth-card">
             <form class="auth-form" id="register-form" novalidate>
               <label class="form-field auth-field">
-                <span><b>01</b> 昵称 <em>路上怎么称呼你</em></span>
-                <input name="nickname" type="text" maxlength="12" autocomplete="nickname" placeholder="例如：之遥、老周、阿岚" required>
+                <span><b>01</b> 昵称</span>
+                <input name="nickname" type="text" maxlength="12" autocomplete="nickname" placeholder="请输入昵称" required>
                 <small class="field-error" data-error hidden></small>
               </label>
 
               <label class="form-field auth-field">
-                <span><b>02</b> 手机号 <em>用来接收演示验证码</em></span>
-                <input name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="138 0000 0000" required>
+                <span><b>02</b> 手机号</span>
+                <input name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="请输入手机号" required>
                 <small class="field-error" data-error hidden></small>
               </label>
 
               <label class="form-field auth-field">
                 <span><b>03</b> 验证码 <em class="code-hint" data-code-hint>未获取</em></span>
                 <div class="code-row">
-                  <input name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位数字" required>
+                  <input name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="请输入验证码" required>
                   <button class="btn btn-code" type="button" data-send-code>获取验证码</button>
                 </div>
                 <small class="field-error" data-error hidden></small>
               </label>
 
               <label class="form-field auth-field">
-                <span><b>04</b> 设置密码 <em>至少 8 位，含字母和数字</em></span>
+                <span><b>04</b> 设置密码</span>
                 <div class="pw-wrap">
-                  <input name="password" type="password" autocomplete="new-password" placeholder="别用生日和手机号" required>
+                  <input name="password" type="password" autocomplete="new-password" placeholder="密码8位以上" required>
                   <button class="pw-toggle" type="button" data-pw-toggle aria-label="显示密码" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/><path class="pw-slash" d="M4 20 20 4"/></svg>
                   </button>
                 </div>
                 <div class="pw-meter" data-pw-meter data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                <small class="pw-hint" data-pw-label>强度：还没开始</small>
+                <small class="pw-hint" data-pw-label>密码强度</small>
                 <small class="field-error" data-error hidden></small>
               </label>
 
               <label class="form-field auth-field">
                 <span><b>05</b> 确认密码</span>
                 <div class="pw-wrap">
-                  <input name="confirm" type="password" autocomplete="new-password" placeholder="再输入一次" required>
+                  <input name="confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码" required>
                   <button class="pw-toggle" type="button" data-pw-toggle aria-label="显示密码" aria-pressed="false">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/><path class="pw-slash" d="M4 20 20 4"/></svg>
                   </button>
@@ -78,16 +78,16 @@
 
               <label class="auth-terms" data-terms>
                 <input type="checkbox" name="terms" required>
-                <span>我已读过 <a href="#" data-terms-link="用户协议">《用户协议》</a> 与 <a href="#" data-terms-link="隐私政策">《隐私政策》</a>，知道演示数据只存在这台设备上。</span>
+                <span>我已阅读并同意 <a href="#" data-terms-link="用户协议">《用户协议》</a> 和 <a href="#" data-terms-link="隐私政策">《隐私政策》</a>。</span>
               </label>
               <small class="field-error" data-terms-error hidden></small>
 
               <button class="btn btn-primary auth-submit" type="submit" data-submit>
-                <span data-submit-text>创建通行证</span>
+                <span data-submit-text>注册</span>
                 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
               </button>
 
-              <p class="auth-foot">已经有通行证？<a href="login.html">去登录</a></p>
+              <p class="auth-foot">已有账号？<a href="login.html">去登录</a></p>
             </form>
           </div>
         </section>

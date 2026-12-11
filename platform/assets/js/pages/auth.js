@@ -1,4 +1,4 @@
-/* 登录 / 注册：演示校验、验证码倒计时与通行证联动。 */
+/* 登录 / 注册：表单校验、验证码倒计时与演示登录。 */
 (() => {
   'use strict';
 
@@ -8,7 +8,7 @@
   const SAFE_PAGES = ['index.html', 'trips.html', 'transport.html', 'explore.html', 'plan.html'];
   const PHONE_RE = /^1[3-9]\d{9}$/;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const STRENGTH_LABELS = ['还没开始', '有点弱', '一般', '结实', '很稳'];
+  const STRENGTH_LABELS = ['', '弱', '中', '强', '很强'];
 
   const loginForm = document.getElementById('login-form');
   const registerForm = document.getElementById('register-form');
@@ -35,28 +35,27 @@
 
   const validateAccount = (value) => {
     const raw = String(value || '').trim();
-    if (!raw) return '先填手机号或邮箱。';
-    if (!PHONE_RE.test(normalizePhone(raw)) && !EMAIL_RE.test(raw)) return '手机号或邮箱的格式不太对，再检查一遍。';
+    if (!raw) return '请输入手机号或邮箱。';
+    if (!PHONE_RE.test(normalizePhone(raw)) && !EMAIL_RE.test(raw)) return '手机号或邮箱格式不正确。';
     return '';
   };
 
   const validatePhone = (value) => {
     const raw = String(value || '').trim();
-    if (!raw) return '先填手机号。';
-    return PHONE_RE.test(normalizePhone(raw)) ? '' : '手机号应该是 11 位、以 1 开头。';
+    if (!raw) return '请输入手机号。';
+    return PHONE_RE.test(normalizePhone(raw)) ? '' : '请输入正确的手机号。';
   };
 
   const validateNickname = (value) => {
     const raw = String(value || '').trim();
-    if (!raw) return '给自己起个昵称吧。';
-    if (raw.length > 12) return '昵称最多 12 个字。';
+    if (!raw) return '请输入昵称。';
+    if (raw.length > 12) return '昵称不能超过12个字。';
     return '';
   };
 
   const validateRegisterPassword = (value) => {
     const password = String(value || '');
-    if (password.length < 8) return '至少 8 位，路上才稳。';
-    if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return '要同时包含字母和数字。';
+    if (password.length < 8) return '密码需要8位以上。';
     return '';
   };
 
@@ -139,10 +138,10 @@
     else resetCode = code;
 
     const hint = form.querySelector('[data-code-hint]');
-    if (hint) hint.textContent = `演示验证码 ${code}`;
+    if (hint) hint.textContent = `验证码：${code}`;
 
     startCountdown(button);
-    U.showToast(`演示验证码：${code}，1 分钟内有效。`);
+    U.showToast(`验证码：${code}（演示）`);
   };
 
   /* ── 通用交互 ─────────────────────────────────────────── */
@@ -172,7 +171,7 @@
   document.querySelectorAll('[data-terms-link]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      U.showToast(`演示版：《${link.dataset.termsLink}》页面还没写，先用这份演示说明代替。`);
+      U.showToast(`演示版暂无《${link.dataset.termsLink}》页面。`);
     });
   });
 
@@ -182,7 +181,7 @@
   if (session) {
     document.querySelectorAll('[data-session-notice]').forEach((notice) => {
       notice.hidden = false;
-      notice.innerHTML = `已经以 <strong>${U.escapeHTML(session.name)}</strong> 的身份登录 · <a href="index.html">回到首页</a> · <button type="button" class="auth-link" data-switch-account>换个账号</button>`;
+      notice.innerHTML = `已登录：<strong>${U.escapeHTML(session.name)}</strong> · <a href="index.html">返回首页</a> · <button type="button" class="auth-link" data-switch-account>退出登录</button>`;
       notice.querySelector('[data-switch-account]')?.addEventListener('click', () => {
         RC.session.logout();
         window.location.reload();
@@ -212,7 +211,7 @@
         const name = nameFromAccount(account);
         enter(
           { name, account, method: account.includes('@') ? 'email' : 'phone' },
-          `欢迎回来，${name}。草稿都还在，接着排。`,
+          `欢迎回来，${name}。`,
         );
       }, 650);
     });
@@ -222,7 +221,7 @@
       inputOf(loginForm, 'password').value = DEMO.password;
       setError(fieldOf(loginForm, 'account'), '');
       setError(fieldOf(loginForm, 'password'), '');
-      U.showToast('演示账号已填好，正在进入…');
+      U.showToast('正在使用演示账号登录…');
       window.setTimeout(() => {
         if (typeof loginForm.requestSubmit === 'function') loginForm.requestSubmit();
         else loginForm.dispatchEvent(new Event('submit', { cancelable: true }));
@@ -261,7 +260,7 @@
     passwordInput?.addEventListener('input', () => {
       const score = scorePassword(passwordInput.value);
       if (meter) meter.dataset.score = String(score);
-      if (meterLabel) meterLabel.textContent = `强度：${STRENGTH_LABELS[score]}`;
+      if (meterLabel) meterLabel.textContent = score ? `密码强度：${STRENGTH_LABELS[score]}` : '密码强度';
     });
 
     const setTermsError = (message) => {
@@ -289,16 +288,16 @@
       const phoneError = validatePhone(phone);
       const passwordError = validateRegisterPassword(password);
       let codeError = '';
-      if (!registerCode) codeError = '先点“获取验证码”，演示码会显示在页面上。';
-      else if (code !== registerCode) codeError = '验证码不对，或已经过期。';
-      const confirmError = password && confirm === password ? '' : '两次输入的密码不一样。';
+      if (!registerCode) codeError = '请先获取验证码。';
+      else if (code !== registerCode) codeError = '验证码错误。';
+      const confirmError = password && confirm === password ? '' : '两次输入的密码不一致。';
 
       setError(fieldOf(registerForm, 'nickname'), nicknameError);
       setError(fieldOf(registerForm, 'phone'), phoneError);
       setError(fieldOf(registerForm, 'code'), codeError);
       setError(fieldOf(registerForm, 'password'), passwordError);
       setError(fieldOf(registerForm, 'confirm'), confirmError);
-      setTermsError(accepted ? '' : '先把两份说明勾上，再创建通行证。');
+      setTermsError(accepted ? '' : '请先阅读并同意用户协议和隐私政策。');
 
       if (nicknameError || phoneError || codeError || passwordError || confirmError || !accepted) {
         registerForm.querySelector('.is-invalid input')?.focus();
@@ -314,7 +313,7 @@
         }
         enter(
           { name: nickname, account: phone, method: 'phone' },
-          `通行证已激活，${nickname}。先去挑一段路线吧。`,
+          `注册成功，欢迎你，${nickname}。`,
         );
       }, 800);
     });
@@ -329,8 +328,8 @@
       const code = inputOf(resetForm, 'code').value.trim();
       const phoneError = validatePhone(phone);
       let codeError = '';
-      if (!resetCode) codeError = '先点“获取验证码”。';
-      else if (code !== resetCode) codeError = '验证码不对，或已经过期。';
+      if (!resetCode) codeError = '请先获取验证码。';
+      else if (code !== resetCode) codeError = '验证码错误。';
 
       setError(fieldOf(resetForm, 'phone'), phoneError);
       setError(fieldOf(resetForm, 'code'), codeError);
@@ -349,7 +348,7 @@
       resetCode = '';
       const hint = resetForm.querySelector('[data-code-hint]');
       if (hint) hint.textContent = '未获取';
-      U.showToast('演示环境：密码已重设为 123456，已经替你填好。');
+      U.showToast('密码已重置为 123456（演示）。');
     });
   }
 })();

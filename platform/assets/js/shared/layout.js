@@ -247,7 +247,7 @@
     const signout = event.target.closest('[data-signout]');
     if (signout) {
       if (RC.session) RC.session.logout();
-      RC.utils.showToast('已退出登录，草稿还留在这台设备上。');
+      RC.utils.showToast('已退出登录。');
       window.setTimeout(() => window.location.reload(), 420);
       return;
     }

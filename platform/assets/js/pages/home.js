@@ -16,7 +16,8 @@
 
     const greetingNode = document.getElementById('greeting');
     const dateNode = document.getElementById('today-label');
-    if (greetingNode) greetingNode.textContent = `${greeting}，之遥`;
+    const name = RC.session ? RC.session.displayName('旅人') : '之遥';
+    if (greetingNode) greetingNode.textContent = `${greeting}，${name}`;
     if (dateNode) dateNode.textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${U.WEEKDAYS[now.getDay()]}`;
   };
 

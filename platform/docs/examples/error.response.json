@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "requestId": "req_error_001",
+  "error": {
+    "code": "PLAN_NOT_FOUND",
+    "message": "没有找到这条路线",
+    "details": {
+      "planId": "plan_missing"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">大理洱海与苍山插画</title>
+  <desc id="desc">蓝色湖面、远处苍山雪顶、白色三塔、近处花田和小船。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9dfe5"/>
+      <stop offset=".65" stop-color="#e9eadc"/>
+      <stop offset="1" stop-color="#f1e4ce"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9bc9cf"/>
+      <stop offset="1" stop-color="#5e9da5"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93b1ac"/>
+      <stop offset="1" stop-color="#527c77"/>
+    </linearGradient>
+    <pattern id="grain" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r=".7" fill="#183b32" opacity=".1"/>
+      <circle cx="14" cy="15" r=".6" fill="#fffdf8" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="170" cy="130" r="56" fill="#f0bb7e" opacity=".86"/>
+
+  <g fill="#fffdf7" opacity=".65">
+    <path d="M450 128c12-20 42-22 56-4 16-8 38 2 39 22H439c-1-9 3-14 11-18Z"/>
+    <path d="M593 84c7-12 25-13 33-1 10-5 23 1 24 13h-62c0-5 1-8 5-12Z"/>
+  </g>
+
+  <path d="M-20 344 82 206l70 83 80-130 81 107 77-95 64 92 77-78 95 111 73-71 89 118v207H-20Z" fill="url(#mountain)"/>
+  <path d="m232 159 50 52 49-40 36 53 57-43 42 47-27 27-28-20-43 34-39-34-44 29-58-48Z" fill="#f4f4e8" opacity=".9"/>
+  <path d="m152 289 38 30 29-23 24 28-29 19-25-17-34 16Z" fill="#e7ece1" opacity=".65"/>
+  <path d="m512 277 42 37 39-31 34 42-41 22-33-20-41 17Z" fill="#e5ece1" opacity=".55"/>
+
+  <path d="M-20 379c96-12 168-9 255 6 113 19 190 14 289-5 102-20 185-13 296 15v227H-20Z" fill="url(#water)"/>
+  <g stroke="#dceee8" fill="none" stroke-width="2.2" opacity=".55">
+    <path d="M45 430c52-8 99-8 149 0M235 472c44-7 85-7 127 0M432 421c60-10 115-9 172 1M560 493c39-6 78-5 118 2M116 531c41-6 82-6 123 0M624 548c30-4 59-3 89 2"/>
+  </g>
+
+  <path d="M-20 560c84-24 158-31 233-20 87 12 160 13 239-1 104-19 199-9 368 29v32H-20Z" fill="#e7dbbf"/>
+  <path d="M-20 583c118-23 230-24 339-2 105 21 203 17 305-5 68-14 132-10 196 6v18H-20Z" fill="#d7c69e"/>
+
+  <g transform="translate(204 405)">
+    <path d="M-18 104V40l18-25 18 25v64Z" fill="#f8f3e4"/>
+    <path d="m-25 40 25-34 25 34Z" fill="#f8f3e4"/>
+    <path d="M-5 104V77h10v27Z" fill="#8eaaa2"/>
+    <path d="M-6 32h12M-6 46h12M-6 60h12" stroke="#c9b78d" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(139 438) scale(.62)">
+    <path d="M-18 104V40l18-25 18 25v64Z" fill="#f8f3e4"/>
+    <path d="m-25 40 25-34 25 34Z" fill="#f8f3e4"/>
+    <path d="M-5 104V77h10v27Z" fill="#8eaaa2"/>
+  </g>
+  <g transform="translate(268 448) scale(.55)">
+    <path d="M-18 104V40l18-25 18 25v64Z" fill="#f8f3e4"/>
+    <path d="m-25 40 25-34 25 34Z" fill="#f8f3e4"/>
+    <path d="M-5 104V77h10v27Z" fill="#8eaaa2"/>
+  </g>
+
+  <g transform="translate(487 465)">
+    <path d="m-59 31 59-9 60 9-9 14c-31 8-71 8-102 0Z" fill="#f8f1df" stroke="#31584d" stroke-width="1.6"/>
+    <path d="M0 22V-29" stroke="#31584d" stroke-width="2"/>
+    <path d="m2-26 42 34-44 7Z" fill="#f3e5c9" stroke="#31584d" stroke-width="1.6"/>
+    <path d="M0 22v20" stroke="#31584d" stroke-width="2"/>
+    <path d="m-59 47 59-8 60 8" fill="none" stroke="#f6f0dc" stroke-width="2" opacity=".55"/>
+  </g>
+
+  <g fill="#7f9a68">
+    <path d="M55 560c-3-34 6-60 23-80 4 27 11 48 23 64-2-24 6-43 21-58-2 31 6 54 21 73 10 13 14 29 12 47Z"/>
+    <path d="M650 573c-3-27 4-48 18-65 4 22 10 39 19 52-2-19 5-34 17-46-2 25 5 43 17 58 8 11 11 24 9 38Z" opacity=".7"/>
+  </g>
+  <g fill="#d7a557">
+    <circle cx="89" cy="569" r="11"/><circle cx="113" cy="565" r="8"/><circle cx="69" cy="574" r="7"/>
+    <circle cx="689" cy="578" r="9"/><circle cx="711" cy="572" r="7"/><circle cx="668" cy="581" r="6"/>
+  </g>
+  <g fill="#f7f1de" opacity=".6">
+    <circle cx="315" cy="543" r="3"/><circle cx="352" cy="558" r="2"/><circle cx="387" cy="540" r="2.5"/>
+  </g>
+
+  <g fill="none" stroke="#365d58" stroke-width="2" stroke-linecap="round" opacity=".5">
+    <path d="M354 154c6-7 13-7 19 0M374 143c5-5 9-5 14 0"/>
+  </g>
+  <rect width="800" height="600" fill="url(#grain)"/>
+</svg>

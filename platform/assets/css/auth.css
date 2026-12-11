@@ -1,0 +1,814 @@
+/* ==========================================================================
+   绕程 DETOUR — 登录 / 注册 / 通行证
+   与品牌层一致：纸白底 + 1.5px 黑边 + 硬阴影 + 钴蓝 / 信号橙 / 荧光黄
+   ========================================================================== */
+
+.auth-main {
+  padding: 46px 0 110px;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: start;
+  gap: clamp(26px, 3.4vw, 52px);
+}
+
+/* ── 左侧：标题与表单 ─────────────────────────────────────── */
+
+.auth-head .display-lg {
+  margin-top: 15px;
+}
+
+.auth-head .page-lede {
+  max-width: 31em;
+  margin-top: 15px;
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+.auth-notice {
+  display: flex;
+  margin-bottom: 20px;
+  padding: 11px 13px;
+  background: var(--butter);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 11px;
+  line-height: 1.7;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.auth-notice[hidden] {
+  display: none;
+}
+
+.auth-notice strong {
+  font-weight: 800;
+}
+
+.auth-notice a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-card {
+  margin-top: 30px;
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.auth-form {
+  display: grid;
+  gap: 17px;
+}
+
+/* 字段：01/02 编号 + 等宽小标签 */
+
+.auth-field > span {
+  display: flex;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.auth-field > span b {
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.auth-field > span em {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.auth-field input {
+  height: 52px;
+  padding: 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.auth-field.is-invalid input {
+  background: #fff6f1;
+  border-color: var(--orange);
+  box-shadow: 3px 3px 0 rgba(255, 77, 0, 0.2);
+}
+
+.field-error {
+  display: block;
+  color: var(--orange-deep);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.field-error::before {
+  content: "! ";
+  font-weight: 700;
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+.auth-link {
+  margin-left: auto;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  color: var(--orange);
+}
+
+/* 密码显示切换 */
+
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap input {
+  padding-right: 54px;
+}
+
+.pw-toggle {
+  position: absolute;
+  top: 1.5px;
+  right: 1.5px;
+  bottom: 1.5px;
+  display: grid;
+  width: 46px;
+  color: var(--ink);
+  background: #f4f6f0;
+  border: 0;
+  border-left: 1.5px solid var(--line-strong);
+  border-radius: 0 1px 1px 0;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pw-toggle:hover {
+  background: var(--amber);
+}
+
+.pw-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pw-toggle .pw-slash {
+  display: none;
+}
+
+.pw-toggle[aria-pressed="true"] .pw-slash {
+  display: block;
+}
+
+/* 密码强度 */
+
+.pw-meter {
+  display: grid;
+  margin-top: 2px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.pw-meter i {
+  height: 4px;
+  background: var(--line-strong);
+  border-radius: 1px;
+  transition: background 0.2s;
+}
+
+.pw-meter[data-score="1"] i:nth-child(-n + 1) {
+  background: var(--orange);
+}
+
+.pw-meter[data-score="2"] i:nth-child(-n + 2) {
+  background: var(--orange);
+}
+
+.pw-meter[data-score="3"] i:nth-child(-n + 3) {
+  background: var(--amber);
+}
+
+.pw-meter[data-score="4"] i:nth-child(-n + 4) {
+  background: var(--green);
+}
+
+.pw-hint {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* 验证码 */
+
+.code-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.btn-code {
+  min-height: 52px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.btn-code[disabled] {
+  background: #e9ece4;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.code-hint {
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+
+/* 记住我 / 协议 */
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  justify-content: space-between;
+}
+
+.check-line {
+  display: inline-flex;
+  color: var(--ink-soft);
+  font-size: 11px;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.check-line input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.auth-meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.02em;
+}
+
+.auth-terms {
+  display: flex;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.auth-terms input {
+  width: 15px;
+  height: 15px;
+  margin: 3px 0 0;
+  flex: none;
+  accent-color: var(--green);
+}
+
+.auth-terms a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-terms.is-invalid {
+  color: var(--orange-deep);
+}
+
+/* 提交与分隔 */
+
+.auth-submit {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 20px;
+  font-size: 13.5px;
+  justify-content: space-between;
+}
+
+.auth-submit .icon {
+  transition: transform 0.25s var(--ease);
+}
+
+.auth-submit:hover .icon {
+  transform: translateX(4px);
+}
+
+.auth-submit[disabled] {
+  cursor: progress;
+  opacity: 0.78;
+}
+
+.auth-divider {
+  display: flex;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  height: 1px;
+  background: var(--line-strong);
+  content: "";
+  flex: 1;
+}
+
+.auth-demo {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  font-size: 11.5px;
+  justify-content: flex-start;
+  gap: 9px;
+}
+
+.auth-demo em {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+
+.auth-demo:hover em {
+  color: var(--ink);
+}
+
+.auth-foot {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.auth-foot a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-foot a:hover {
+  color: var(--orange);
+}
+
+/* ── 右侧：通行证 ─────────────────────────────────────────── */
+
+.auth-pass {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 2.4vw, 32px);
+  color: var(--white);
+  background-color: var(--green);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 54px 54px, 54px 54px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+.auth-pass .eyebrow {
+  color: var(--amber);
+}
+
+.auth-pass .eyebrow::before {
+  color: var(--white);
+}
+
+.pass-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.pass-serial {
+  color: rgba(255, 255, 255, 0.62);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.13em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pass-head h2 {
+  max-width: 11em;
+  margin: 13px 0 0;
+  color: var(--white);
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1.17;
+}
+
+.pass-sub {
+  max-width: 26em;
+  margin-top: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.pass-route {
+  display: flex;
+  margin-top: 24px;
+  align-items: center;
+  gap: 12px;
+}
+
+.pass-node {
+  flex: none;
+}
+
+.pass-node em {
+  display: block;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-style: normal;
+  letter-spacing: 0.14em;
+}
+
+.pass-node strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pass-node span {
+  display: block;
+  margin-top: 1px;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.pass-route-line {
+  position: relative;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.75) 0 5px, transparent 5px 10px);
+  flex: 1;
+}
+
+.pass-route-line::after {
+  position: absolute;
+  top: -3.5px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid var(--white);
+  border-right: 1.5px solid var(--white);
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* 通行证卡片 */
+
+.pass-card {
+  position: relative;
+  margin-top: 20px;
+  padding: 15px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.82);
+}
+
+.pass-card-top {
+  display: flex;
+  padding-bottom: 11px;
+  border-bottom: 1px dashed var(--line-strong);
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.pass-card-top strong {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+}
+
+.pass-card-top span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+}
+
+.pass-card-body {
+  display: flex;
+  padding: 13px 0 11px;
+  align-items: center;
+  gap: 13px;
+}
+
+.pass-avatar {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  background: var(--amber);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+  flex: none;
+  font-size: 19px;
+  font-weight: 900;
+  place-items: center;
+}
+
+.pass-name {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.pass-meta {
+  display: flex;
+  margin-top: 6px;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+}
+
+.pass-meta span {
+  padding: 3px 6px;
+  color: var(--ink-soft);
+  background: #f4f6f0;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.03em;
+}
+
+.pass-barcode {
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 5px,
+    var(--ink) 5px 6px,
+    transparent 6px 11px
+  );
+  border-top: 1px dashed var(--line-strong);
+  padding-top: 9px;
+  background-clip: content-box;
+}
+
+.pass-digits {
+  margin-top: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.32em;
+}
+
+.pass-stamp {
+  position: absolute;
+  top: -11px;
+  right: -7px;
+  padding: 5px 9px;
+  color: var(--orange-deep);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--orange-deep);
+  border-radius: 1px;
+  box-shadow: 2px 2px 0 rgba(11, 13, 12, 0.22);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transform: rotate(-7deg);
+}
+
+.pass-stamp.is-live {
+  color: var(--white);
+  background: var(--orange);
+  border-color: var(--ink);
+}
+
+/* 权益清单 */
+
+.pass-perks {
+  display: grid;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pass-perks li {
+  display: grid;
+  padding: 11px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  align-items: start;
+  gap: 10px;
+  grid-template-columns: 26px minmax(0, 1fr);
+}
+
+.pass-perks li:last-child {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.pass-perks b {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pass-perks strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pass-perks p {
+  margin: 2px 0 0;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.pass-foot {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+/* ── 找回密码弹窗 ─────────────────────────────────────────── */
+
+@media (min-width: 941px) {
+  .auth-pass {
+    position: sticky;
+    top: calc(var(--header-h) + 26px);
+  }
+}
+
+.auth-modal .modal-form {
+  margin-top: 18px;
+}
+
+.auth-modal .code-row {
+  margin-top: 0;
+}
+
+/* ── 响应式 ───────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .auth-shell {
+    gap: 26px;
+  }
+
+  .auth-head .page-lede {
+    font-size: 12px;
+  }
+
+  .pass-head h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 940px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  .auth-pass {
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .pass-head h2 {
+    max-width: 16em;
+    font-size: clamp(23px, 4.4vw, 28px);
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-main {
+    padding: 26px 0 96px;
+  }
+
+  .auth-head .display-lg {
+    font-size: clamp(29px, 8.4vw, 38px);
+  }
+
+  .auth-card {
+    padding: 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .auth-field input {
+    height: 50px;
+  }
+
+  .btn-code {
+    min-height: 50px;
+    font-size: 8.5px;
+  }
+
+  .auth-submit {
+    min-height: 52px;
+  }
+
+  .auth-demo em,
+  .auth-meta {
+    display: none;
+  }
+
+  .auth-pass {
+    padding: 18px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .pass-route {
+    gap: 8px;
+  }
+
+  .pass-node strong {
+    font-size: 14px;
+  }
+
+  .pass-card {
+    padding: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-submit .icon,
+  .pw-meter i {
+    transition: none;
+  }
+}

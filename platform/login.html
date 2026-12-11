@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="登录绕程 DETOUR — 草稿、收藏和同行邀请都留在原来的位置，登录后接着把路线排完。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>登录 · 绕程 DETOUR</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main" class="auth-main">
+    <div class="container">
+      <div class="auth-shell">
+        <section class="auth-col" aria-labelledby="login-title">
+          <div class="auth-head">
+            <p class="eyebrow">05 / WELCOME BACK</p>
+            <h1 id="login-title" class="display-lg">欢迎回来，<br>接着绕。</h1>
+            <p class="page-lede">草稿、收藏和同伴的改动都留在原来的位置。登录之后，把上次没排完的那半天接上。</p>
+          </div>
+
+          <div class="auth-notice" data-session-notice hidden></div>
+
+          <div class="auth-card">
+            <form class="auth-form" id="login-form" novalidate>
+              <label class="form-field auth-field">
+                <span><b>01</b> 账号 <em>手机号或邮箱</em></span>
+                <input name="account" type="text" inputmode="email" autocomplete="username" spellcheck="false" placeholder="138 0000 0000 / you@detour.cn" required>
+                <small class="field-error" data-error hidden></small>
+              </label>
+
+              <label class="form-field auth-field">
+                <span><b>02</b> 密码 <em>至少 6 位</em>
+                  <button class="auth-link" type="button" data-open="reset-dialog">忘记密码？</button>
+                </span>
+                <div class="pw-wrap">
+                  <input name="password" type="password" autocomplete="current-password" placeholder="输入密码" required>
+                  <button class="pw-toggle" type="button" data-pw-toggle aria-label="显示密码" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/><path class="pw-slash" d="M4 20 20 4"/></svg>
+                  </button>
+                </div>
+                <small class="field-error" data-error hidden></small>
+              </label>
+
+              <div class="auth-row">
+                <label class="check-line"><input type="checkbox" name="remember" checked><span>记住这台设备</span></label>
+                <span class="auth-meta">演示环境 · 不发送真实短信</span>
+              </div>
+
+              <button class="btn btn-primary auth-submit" type="submit" data-submit>
+                <span data-submit-text>登录</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+
+              <div class="auth-divider"><span>OR</span></div>
+
+              <button class="btn btn-ghost auth-demo" type="button" data-demo>
+                <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+                <span>用演示账号直接进入</span>
+                <em>demo@detour.cn / 123456</em>
+              </button>
+
+              <p class="auth-foot">还没有通行证？<a href="register.html">注册一个</a></p>
+            </form>
+          </div>
+        </section>
+
+        <aside class="auth-pass" aria-label="会员通行证说明">
+          <div class="pass-head">
+            <div>
+              <p class="eyebrow">MEMBER PASS</p>
+              <h2>一张通行证，<br>装下所有绕路。</h2>
+            </div>
+            <p class="pass-serial">NO. 0042<br>2026 / 冬</p>
+          </div>
+          <p class="pass-sub">通行证只存在这台设备里：草稿、收藏和邀请链接都由浏览器保管，不会上传服务器。</p>
+
+          <div class="pass-route" aria-hidden="true">
+            <div class="pass-node">
+              <em>FROM</em>
+              <strong>游客</strong>
+              <span>GUEST</span>
+            </div>
+            <div class="pass-route-line"></div>
+            <div class="pass-node">
+              <em>TO</em>
+              <strong>同行者</strong>
+              <span>MEMBER</span>
+            </div>
+          </div>
+
+          <div class="pass-card">
+            <span class="pass-stamp">未激活 / INACTIVE</span>
+            <div class="pass-card-top">
+              <strong>DETOUR · MEMBER PASS</strong>
+              <span>NO. 0042</span>
+            </div>
+            <div class="pass-card-body">
+              <span class="pass-avatar" data-pass-initial>游</span>
+              <div>
+                <strong class="pass-name" data-pass-name>游客</strong>
+                <div class="pass-meta">
+                  <span>编号 待分配</span>
+                  <span>加入 —</span>
+                  <span>常去 CTU</span>
+                </div>
+              </div>
+            </div>
+            <div class="pass-barcode" aria-hidden="true"></div>
+            <p class="pass-digits">0042 · 8420 · 1199</p>
+          </div>
+
+          <ul class="pass-perks">
+            <li>
+              <b>01</b>
+              <div><strong>草稿不丢</strong><p>关掉页面，路线草稿还留在这台设备上。</p></div>
+            </li>
+            <li>
+              <b>02</b>
+              <div><strong>同伴同步</strong><p>邀请链接固定，谁改了哪一天一眼能看到。</p></div>
+            </li>
+            <li>
+              <b>03</b>
+              <div><strong>收藏与清单</strong><p>想去的地方、要带的东西，各自归位。</p></div>
+            </li>
+          </ul>
+          <p class="pass-foot">SCAN AT ANY DETOUR · DEMO DATA ONLY</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="modal auth-modal" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      <div class="modal-head">
+        <p class="eyebrow">RESET PASS</p>
+        <h2 id="reset-title">找回通行证</h2>
+        <p>演示版不会真的发短信：点“获取验证码”后，验证码会直接显示在页面上。</p>
+      </div>
+      <form class="modal-form" id="reset-form" novalidate>
+        <label class="form-field auth-field">
+          <span><b>01</b> 手机号</span>
+          <input name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="138 0000 0000" required>
+          <small class="field-error" data-error hidden></small>
+        </label>
+        <label class="form-field auth-field">
+          <span><b>02</b> 验证码 <em data-code-hint>未获取</em></span>
+          <div class="code-row">
+            <input name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位数字" required>
+            <button class="btn btn-code" type="button" data-send-code>获取验证码</button>
+          </div>
+          <small class="field-error" data-error hidden></small>
+        </label>
+        <div class="modal-actions">
+          <p class="modal-hint">仅用于演示，不会写入真实数据。</p>
+          <button class="btn btn-primary" type="submit">重设密码 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div data-layout="footer"></div>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/auth.js" defer></script>
+</body>
+</html>

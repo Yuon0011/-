@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="绕程 DETOUR — 查交通、找周边、约同伴，把旅行排成一条不抄近路的路线。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>绕程 · 不抄近路的旅行计划</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="greeting">下午好，之遥</span>
+              <span class="eyebrow-sep">·</span>
+              <span id="today-label">12月10日 周四</span>
+            </p>
+            <h1 id="home-title" class="display-xl">
+              不抄近路，<br>
+              绕出<span class="ink-accent">自己的路</span>。
+            </h1>
+            <p class="hero-lede">
+              车票、周边、美食和同伴，放进同一张路线图。绕程负责把计划排顺，
+              把那些没写进攻略的弯，留给路上。
+            </p>
+            <div class="hero-route-meta" aria-label="规划步骤">
+              <span><b>01</b> 选目的地</span>
+              <i>→</i>
+              <span><b>02</b> 排交通与路线</span>
+              <i>→</i>
+              <span><b>03</b> 拉同伴进来</span>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-open="trip-dialog">
+                规划一条路线
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+              </button>
+              <a class="btn btn-ghost btn-lg" href="explore.html">
+                随便绕绕
+                <svg class="icon" aria-hidden="true"><use href="#icon-compass"></use></svg>
+              </a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar avatar-amber">遥</span>
+                <span class="avatar avatar-teal">屿</span>
+                <span class="avatar avatar-rose">满</span>
+                <span class="avatar avatar-more">+9</span>
+              </div>
+              <p><strong>2,846</strong> 条路线今天正在绕行</p>
+            </div>
+          </div>
+
+          <div class="hero-collage" aria-label="当前路线预览">
+            <div class="poster-wrap">
+              <article class="poster-card">
+                <img src="assets/img/hero-journey.svg" alt="山湖、公路与小屋组成的旅行插画">
+                <div class="poster-topline">
+                  <span>ACTIVE ROUTE</span>
+                  <span>NO. 04</span>
+                </div>
+                <div class="poster-caption">
+                  <div>
+                    <p class="poster-kicker">ROUTE 04 · 云南</p>
+                    <h2>大理，往风大的地方绕</h2>
+                  </div>
+                  <div class="poster-meta">
+                    <span>4天3晚</span>
+                    <span>2人同行</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="float-card ticket-card" aria-hidden="true">
+              <div class="ticket-top">
+                <span class="ticket-brand">绕程 · DETOUR</span>
+                <span>DTR 1234</span>
+              </div>
+              <div class="ticket-route">
+                <div><strong>成都</strong><small>08:30</small></div>
+                <span class="ticket-line">
+                  <svg viewBox="0 0 74 16" fill="none">
+                    <path d="M1 8h72" stroke="currentColor" stroke-dasharray="3 4"/>
+                    <circle cx="1" cy="8" r="2" fill="currentColor"/>
+                    <circle cx="73" cy="8" r="2" fill="currentColor"/>
+                  </svg>
+                  <small>2h 48m</small>
+                </span>
+                <div><strong>大理</strong><small>11:18</small></div>
+              </div>
+              <div class="ticket-bottom">
+                <span>12月18日 · 06车12A</span>
+                <span>¥ 638</span>
+              </div>
+            </div>
+
+            <div class="float-card members-card">
+              <span class="members-kicker">一起绕</span>
+              <div class="avatar-stack">
+                <span class="avatar avatar-amber">遥</span>
+                <span class="avatar avatar-teal">屿</span>
+                <span class="avatar avatar-ghost">+</span>
+              </div>
+              <span class="members-note">1 位同伴已加入</span>
+            </div>
+
+            <div class="hero-stamp" aria-hidden="true">
+              <svg viewBox="0 0 84 84" fill="none">
+                <circle cx="42" cy="42" r="40" stroke="currentColor" stroke-dasharray="2 5"/>
+                <circle cx="42" cy="42" r="30" stroke="currentColor"/>
+                <path d="M42 22v12m0 16v12M22 42h12m16 0h12" stroke="currentColor" stroke-linecap="round"/>
+                <circle cx="42" cy="42" r="4" fill="currentColor"/>
+              </svg>
+              <span>绕一下</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="quick-section" aria-labelledby="quick-title">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">01 / START HERE</p>
+              <h2 id="quick-title">先把麻烦事解决掉</h2>
+            </div>
+            <p class="section-note">路线、车票、吃什么，一次理顺。</p>
+          </div>
+
+          <div class="tool-grid">
+            <a class="tool-card tool-mint" href="transport.html">
+              <div class="tool-card-top">
+                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-train"></use></svg></span>
+                <span class="tool-no">01</span>
+              </div>
+              <h3>火车 · 机票</h3>
+              <p>比一比时间与价格，选一种舒服的抵达方式。</p>
+              <span class="tool-link">去查交通 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <div class="tool-doodle" aria-hidden="true">
+                <span>北京西</span><i></i><span>成都东</span>
+              </div>
+            </a>
+
+            <a class="tool-card tool-peach" href="explore.html">
+              <div class="tool-card-top">
+                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span>
+                <span class="tool-no">02</span>
+              </div>
+              <h3>周边好去处</h3>
+              <p>两小时以内，也藏着值得专程去一趟的远方。</p>
+              <span class="tool-link">发现附近 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <div class="tool-doodle pin-doodle" aria-hidden="true">
+                <span class="mini-pin p1"></span>
+                <span class="mini-pin p2"></span>
+                <span class="mini-pin p3"></span>
+              </div>
+            </a>
+
+            <a class="tool-card tool-butter" href="explore.html#food">
+              <div class="tool-card-top">
+                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bowl"></use></svg></span>
+                <span class="tool-no">03</span>
+              </div>
+              <h3>当地味道</h3>
+              <p>先决定今天吃什么，再决定去往哪里。</p>
+              <span class="tool-link">找点好吃的 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <div class="tool-doodle food-doodle" aria-hidden="true">
+                <span>辣</span><span>鲜</span><span>香</span>
+              </div>
+            </a>
+
+            <a class="tool-card tool-sky" href="plan.html?id=chengdu">
+              <div class="tool-card-top">
+                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></span>
+                <span class="tool-no">04</span>
+              </div>
+              <h3>一起规划</h3>
+              <p>把同行的人拉进同一张路线，意见不再散落。</p>
+              <span class="tool-link">看看协作 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <div class="tool-doodle crowd-doodle" aria-hidden="true">
+                <span class="avatar avatar-amber">遥</span>
+                <span class="avatar avatar-teal">屿</span>
+                <span class="avatar avatar-rose">满</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="trips-section" aria-labelledby="home-trips-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / ACTIVE ROUTES</p>
+              <h2 id="home-trips-title">手上的路线</h2>
+            </div>
+            <a class="text-link" href="trips.html">全部路线 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+
+          <div class="trip-grid home-trip-grid">
+            <a class="trip-card" href="plan.html?id=chengdu">
+              <div class="trip-cover">
+                <img src="assets/img/dest-chengdu.svg" alt="成都茶山与老城的插画">
+                <span class="status-pill status-planning">正在计划</span>
+                <span class="cover-day">04 DAYS</span>
+              </div>
+              <div class="trip-body">
+                <div class="trip-title-row">
+                  <h3>成都，绕进巷子吃四天</h3>
+                  <svg class="icon trip-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                </div>
+                <p class="trip-meta"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> 12月18日 – 12月21日</p>
+                <div class="trip-foot">
+                  <span class="trip-progress"><i style="width:68%"></i></span>
+                  <span class="trip-progress-label">路线完成 68%</span>
+                  <div class="avatar-stack avatar-stack-xs">
+                    <span class="avatar avatar-amber">遥</span>
+                    <span class="avatar avatar-teal">屿</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a class="trip-card" href="plan.html?id=xiamen">
+              <div class="trip-cover">
+                <img src="assets/img/dest-xiamen.svg" alt="厦门海岸与灯塔的插画">
+                <span class="status-pill status-soon">即将出发</span>
+                <span class="cover-day">03 DAYS</span>
+              </div>
+              <div class="trip-body">
+                <div class="trip-title-row">
+                  <h3>厦门，沿着海走</h3>
+                  <svg class="icon trip-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                </div>
+                <p class="trip-meta"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> 1月02日 – 1月04日 · 还有 23 天</p>
+                <div class="trip-foot">
+                  <span class="trip-progress"><i style="width:88%"></i></span>
+                  <span class="trip-progress-label">路线完成 88%</span>
+                  <div class="avatar-stack avatar-stack-xs">
+                    <span class="avatar avatar-teal">屿</span>
+                    <span class="avatar avatar-rose">满</span>
+                    <span class="avatar avatar-amber">遥</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a class="trip-card" href="plan.html?id=dali">
+              <div class="trip-cover">
+                <img src="assets/img/dest-dali.svg" alt="大理洱海与苍山的插画">
+                <span class="status-pill status-draft">灵感草稿</span>
+                <span class="cover-day">04 DAYS</span>
+              </div>
+              <div class="trip-body">
+                <div class="trip-title-row">
+                  <h3>去大理，吹吹风</h3>
+                  <svg class="icon trip-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+                </div>
+                <p class="trip-meta"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> 日期待定 · 收藏于 11月26日</p>
+                <div class="trip-foot">
+                  <span class="trip-progress"><i style="width:24%"></i></span>
+                  <span class="trip-progress-label">路线完成 24%</span>
+                  <div class="avatar-stack avatar-stack-xs">
+                    <span class="avatar avatar-amber">遥</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <button class="new-trip-card" type="button" data-open="trip-dialog">
+              <span class="new-trip-plus"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></span>
+              <strong>下一段，绕去哪里？</strong>
+              <span>先写个地名，剩下的边查边排。</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="inspiration-section" aria-labelledby="inspiration-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / DETOURS</p>
+              <h2 id="inspiration-title">绕路灵感</h2>
+            </div>
+            <p class="section-note">不抄攻略，先看看别人绕去了哪。</p>
+          </div>
+
+          <div class="inspiration-grid">
+            <a class="inspire-card" href="explore.html">
+              <div class="inspire-media">
+                <img src="assets/img/dest-xian.svg" alt="西安城墙与古塔的插画">
+                <span class="inspire-index">01</span>
+              </div>
+              <div class="inspire-copy">
+                <span class="inspire-place">西安 · 陕西</span>
+                <h3>把时间交给城墙，和一碗热汤</h3>
+                <p>三天两夜，走一条不赶场的古都路线。</p>
+              </div>
+            </a>
+            <a class="inspire-card" href="explore.html">
+              <div class="inspire-media">
+                <img src="assets/img/dest-chongqing.svg" alt="重庆夜景与跨江大桥的插画">
+                <span class="inspire-index">02</span>
+              </div>
+              <div class="inspire-copy">
+                <span class="inspire-place">重庆 · 山城</span>
+                <h3>在层层叠叠的灯火里，迷一次路</h3>
+                <p>坐轻轨穿过楼宇，把夜景留在末班车上。</p>
+              </div>
+            </a>
+            <a class="inspire-card" href="explore.html">
+              <div class="inspire-media">
+                <img src="assets/img/dest-hangzhou.svg" alt="杭州西湖与拱桥的插画">
+                <span class="inspire-index">03</span>
+              </div>
+              <div class="inspire-copy">
+                <span class="inspire-place">杭州 · 浙江</span>
+                <h3>绕着西湖走，走到桂花落下来</h3>
+                <p>一条适合慢慢散步、随时坐下的周末路线。</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="closing-banner" aria-label="开始一段新旅行">
+          <div class="closing-copy">
+            <p class="eyebrow">NEXT / YOUR TURN</p>
+            <h2>旅行不是从 A 到 B，<br>是路上那些没写进计划的事。</h2>
+          </div>
+          <div class="closing-action">
+            <button class="btn btn-light btn-lg" type="button" data-open="trip-dialog">
+              开一条新路线
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </button>
+            <span>先写个草稿，不急着出发。</span>
+          </div>
+          <svg class="closing-route" viewBox="0 0 420 180" fill="none" aria-hidden="true">
+            <path d="M8 145C92 145 75 32 170 32c73 0 46 105 126 105 62 0 73-62 116-62" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 6"/>
+            <circle cx="8" cy="145" r="5" fill="currentColor"/>
+            <circle cx="412" cy="75" r="5" fill="currentColor"/>
+          </svg>
+        </section>
+      </div>
+    
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">绕程需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/home.js" defer></script>
+</body>
+</html>

@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f2f4ee">
-  <meta name="description" content="拾行 AI — 发现城市周边值得绕路去的地点与味道。">
+  <meta name="description" content="拾行 AI — 把收藏过的地点收进同一个地方，分类、收藏，并标记必去、可选或不感兴趣。">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <title>周边探索 · 拾行 AI</title>
+  <title>地点库 · 拾行 AI</title>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
 </head>
 <body data-page="explore">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -21,8 +22,8 @@
         <header class="explore-head">
           <div class="explore-head-copy">
             <p class="eyebrow">04 / WITHIN REACH</p>
-            <h1 id="explore-title" class="display-lg">别急着直达，<br>先在附近绕一绕。</h1>
-            <p class="page-lede">从一杯茶到半日山风。挑一个方向，不用请假也能出发。</p>
+            <h1 id="explore-title" class="display-lg">先收进来，<br>再决定去哪。</h1>
+            <p class="page-lede">灵感解析出来的地点都落在这里。按兴趣筛，收藏，标上必去或暂时不去，投票时就有依据。</p>
             <div class="explore-search">
               <label class="sr-only" for="explore-city">选择城市</label>
               <span class="explore-search-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span>
@@ -35,7 +36,7 @@
           </div>
           <div class="explore-head-art">
             <img src="assets/img/explore-postcard.svg" alt="成都街巷与盖碗茶的插画">
-            <span class="postcard-note">“先绕进去，再说。”</span>
+            <span class="postcard-note">“先收进来，再说。”</span>
           </div>
         </header>
 
@@ -47,7 +48,12 @@
             <button class="filter-tab" type="button" role="tab" aria-selected="false" data-place-filter="city">城市漫游</button>
             <button class="filter-tab" type="button" role="tab" aria-selected="false" data-place-filter="family">亲子友好</button>
           </div>
-          <span class="result-count" id="place-count">6 个地点</span>
+          <div class="explore-filter-actions">
+            <button class="filter-tab must-filter" type="button" id="must-filter" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-vote"></use></svg>只看必去 <span id="must-count">0</span>
+            </button>
+            <span class="result-count" id="place-count">6 个地点</span>
+          </div>
         </div>
 
         <div class="places-grid" id="places-grid">

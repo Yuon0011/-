@@ -44,7 +44,7 @@
     $('#plan-title').textContent = plan.title;
     $('#plan-status').textContent = status.label;
     $('#plan-status').className = `status-pill ${status.className}`;
-    $('#save-state-label').textContent = plan.custom ? '草稿 · 已保存到本地' : '演示编辑 · 已保存到本地';
+    $('#save-state-label').textContent = plan.custom ? '草稿 · 已保存到本地' : '已保存到本地';
     setPlanMeta();
 
     const online = plan.members.filter((member) => member.online).length;

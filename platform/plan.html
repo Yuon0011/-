@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
 </head>
 <body data-page="plan">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -27,7 +28,7 @@
           <div class="plan-head-main">
             <div class="plan-title-line">
               <span class="status-pill status-planning" id="plan-status">正在计划</span>
-              <span class="demo-label">可交互原型</span>
+              <span class="tag-chip is-source">满意度优先方案</span>
             </div>
             <h1 id="plan-title" class="display-lg">成都，绕进巷子吃四天</h1>
             <p class="plan-meta" id="plan-meta">
@@ -44,6 +45,9 @@
             <button class="btn btn-ghost btn-sm" type="button" data-open="invite-dialog">
               <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>邀请同伴
             </button>
+            <a class="btn btn-ghost btn-sm" href="adjust.html">
+              <svg class="icon" aria-hidden="true"><use href="#icon-cloud-rain"></use></svg>行程有变
+            </a>
             <button class="btn btn-primary btn-sm" type="button" data-action="share-plan">
               <svg class="icon" aria-hidden="true"><use href="#icon-share"></use></svg>分享
             </button>
@@ -65,6 +69,32 @@
               <button class="btn btn-soft btn-sm" type="button" id="optimize-btn">
                 <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>帮我排顺一点
               </button>
+            </div>
+            <div class="map-panel">
+              <div class="panel-head">
+                <h2>路线地图</h2>
+                <span class="panel-note">示意图 · 5 个地点</span>
+              </div>
+              <div class="map-board" aria-label="路线示意地图">
+                <svg class="map-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points="27,56 39,70 34,78 23,42 74,50" fill="none" stroke="#0b0d0c" stroke-width="0.5" stroke-dasharray="1.6 1.6"/>
+                </svg>
+                <span class="map-pin" style="left:27%;top:56%">1</span>
+                <span class="map-label" style="left:27%;top:62%">人民公园</span>
+                <span class="map-pin" style="left:39%;top:70%">2</span>
+                <span class="map-label" style="left:39%;top:76%">武侯祠</span>
+                <span class="map-pin is-food" style="left:34%;top:78%">3</span>
+                <span class="map-label" style="left:34%;top:84%">锦里</span>
+                <span class="map-pin" style="left:23%;top:42%">4</span>
+                <span class="map-label" style="left:23%;top:36%">宽窄巷子</span>
+                <span class="map-pin" style="left:74%;top:50%">5</span>
+                <span class="map-label" style="left:74%;top:44%">东郊记忆</span>
+              </div>
+              <div class="map-legend">
+                <span><i></i>景点</span>
+                <span><i class="is-food"></i>吃饭</span>
+                <span>虚线为当日建议路线</span>
+              </div>
             </div>
 
             <div class="timeline" id="timeline"></div>
@@ -157,11 +187,11 @@
         </div>
         <button class="permission-row permission-add" type="button" data-action="invite-by-email">
           <span class="avatar avatar-ghost"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></span>
-          <div><strong>邀请新的同伴</strong><small>前端原型暂不发送真实邀请</small></div>
+          <div><strong>邀请新的同伴</strong><small>通过链接加入，无需注册</small></div>
           <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
         </button>
       </div>
-      <p class="invite-disclaimer"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>演示链接仅用于展示协作入口，不会真正发送邀请。</p>
+      <p class="invite-disclaimer"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>链接在本机生成，发给同伴即可一起编辑。</p>
     </div>
   </dialog>
 

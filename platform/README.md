@@ -60,6 +60,26 @@ npx serve .
 - `plan.html?id=xiamen`：厦门 3 天 2 晚
 - `plan.html?id=dali`：大理 4 天灵感草稿
 
+## 页面预览
+
+首页：
+
+<img src="screenshots/home.png" alt="拾行 AI 首页：五阶段流程与模块入口" width="820">
+
+灵感库：
+
+<img src="screenshots/inspiration.png" alt="拾行 AI 灵感库：导入与解析结果" width="820">
+
+投票与方案：
+
+<img src="screenshots/vote.png" alt="拾行 AI 投票与方案页" width="820">
+
+路线详情：
+
+<img src="screenshots/plan.png" alt="拾行 AI 路线详情：时间轴与路线地图" width="820">
+
+其余页面见 `screenshots/`：`team.png`、`guide.png`、`adjust.png`、`memory.png`。
+
 ## 目录结构
 
 ```text

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 下雨、延误、闭馆或临时改主意时，只重排受影响的那半天。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>行程变更 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="adjust">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">05 / ADJUST</p>
+          <h1 class="display-lg">计划赶不上，<br>就重新排。</h1>
+          <p class="page-lede">下雨、延误、临时闭馆，或者有人突然想改主意。只重排受影响的那半天，已经定好的部分留着。</p>
+        </div>
+        <a class="btn btn-ghost" href="plan.html?id=chengdu">
+          查看路线
+          <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg>
+        </a>
+      </header>
+
+      <div class="panel-cols">
+        <section>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>发生了什么 <small>选一个变化</small></h2>
+              <span class="panel-note" id="event-note">正在模拟：下雨了</span>
+            </div>
+            <div class="event-grid" id="event-grid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>影响分析 <small id="impact-count">2 处需要调整</small></h2>
+              <span class="panel-note">只改动受影响的安排</span>
+            </div>
+            <div class="impact-list" id="impact-list"></div>
+
+            <div class="diff-grid">
+              <div class="diff-col">
+                <h3>调整前</h3>
+                <ul class="diff-list" id="diff-before"></ul>
+              </div>
+              <div class="diff-col is-new">
+                <h3>调整后</h3>
+                <ul class="diff-list" id="diff-after"></ul>
+              </div>
+            </div>
+
+            <div class="panel-head apply-row">
+              <span class="panel-note" id="apply-note">应用后，路线会更新到「我的路线」。</span>
+              <button class="btn btn-primary btn-sm" type="button" id="apply-btn">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                应用调整
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel">
+            <div class="panel-head"><h2>Day 2 · 12月19日</h2><span class="panel-note">6 段安排</span></div>
+            <ul class="analysis-list" id="day-list"></ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>调整原则</h2></div>
+            <ul class="analysis-list">
+              <li class="analysis-row"><b>01</b><div><strong>先保必去</strong><p>成员标记为“必须安排”的地点优先保留。</p></div></li>
+              <li class="analysis-row"><b>02</b><div><strong>只动一段</strong><p>不影响前后交通和已订餐厅的情况下，不重排整天。</p></div></li>
+              <li class="analysis-row is-warn"><b>03</b><div><strong>改动要说清</strong><p>每处调整都给出原因，成员确认后才生效。</p></div></li>
+            </ul>
+          </div>
+
+          <div class="next-bar">
+            <div>
+              <p class="eyebrow">NEXT / MEMORY</p>
+              <strong>走完之后，留下记录</strong>
+            </div>
+            <a class="btn btn-primary btn-sm" href="memory.html">旅行记录 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/studio.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/adjust.js" defer></script>
+</body>
+</html>

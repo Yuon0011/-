@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 旅行结束后自动整理路线、花费和照片，生成一张可以分享的记录卡。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>旅行记录 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="memory">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">06 / MEMORY</p>
+          <h1 class="display-lg">走过的路，<br>会自己长成故事。</h1>
+          <p class="page-lede">结束后自动整理成时间轴、花费和照片墙，生成一张可以发给同伴的记录卡。</p>
+        </div>
+        <a class="btn btn-ghost" href="trips.html">
+          全部路线
+          <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg>
+        </a>
+      </header>
+
+      <div class="memory-hero">
+        <figure class="memory-cover">
+          <img src="assets/img/dest-chengdu.svg" alt="成都茶山与老城的插画">
+          <figcaption class="memory-cover-copy">
+            <p>CHENGDU · 12.18 – 12.19</p>
+            <h2>成都，两天走了九个地方</h2>
+            <span>4 个人同行 · 人均 ¥680 · 走了 21 公里</span>
+          </figcaption>
+        </figure>
+
+        <div class="memory-stats">
+          <div class="stat-box"><strong id="stat-spots">9</strong><span>打卡地点</span></div>
+          <div class="stat-box"><strong id="stat-distance">21 km</strong><span>步行距离</span></div>
+          <div class="stat-box"><strong id="stat-cost">¥680</strong><span>人均花费</span></div>
+          <div class="stat-box"><strong id="stat-photos">18</strong><span>照片</span></div>
+          <div class="stat-box"><strong>4 人</strong><span>同行成员</span></div>
+          <div class="stat-box"><strong id="stat-changes">2 次</strong><span>行程调整</span></div>
+        </div>
+      </div>
+
+      <div class="panel-cols">
+        <section>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>旅行时间轴</h2>
+              <span class="panel-note">系统按实际打卡整理</span>
+            </div>
+            <ul class="memory-timeline" id="memory-timeline"></ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>照片墙 <small>18 张</small></h2>
+              <span class="panel-note">按地点自动归类</span>
+            </div>
+            <div class="photo-grid" id="photo-grid"></div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel">
+            <div class="panel-head"><h2>花费与节奏</h2></div>
+            <ul class="analysis-list">
+              <li class="analysis-row"><b>01</b><div><strong>人均 ¥680</strong><p>比方案预算少 ¥0，交通占 38%。</p></div></li>
+              <li class="analysis-row"><b>02</b><div><strong>走路 21 公里</strong><p>其中 6 公里是在宽窄巷子和东郊记忆。</p></div></li>
+              <li class="analysis-row"><b>03</b><div><strong>两次临时调整</strong><p>下雨换了室内，晚上提前回了住处。</p></div></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>分享卡</h2>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-share">复制文案</button>
+            </div>
+            <div class="share-card" id="share-card">
+              <h3>成都 · 两天九个地方</h3>
+              <p>四个人，两场雨，把人民公园的茶喝到凉。人均 ¥680，走了 21 公里。</p>
+              <div class="share-tags">
+                <span class="tag-chip">成都</span>
+                <span class="tag-chip">2 天</span>
+                <span class="tag-chip">4 人同行</span>
+              </div>
+            </div>
+            <div class="code-box">
+              <input class="code-value" id="share-link" value="https://shixing.travel/m/9f3a2c" readonly aria-label="分享链接">
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-link">复制链接</button>
+            </div>
+          </div>
+
+          <div class="next-bar">
+            <div>
+              <p class="eyebrow">NEXT / TRIP</p>
+              <strong>下一段，从哪里开始</strong>
+            </div>
+            <a class="btn btn-primary btn-sm" href="trips.html">开始新旅程 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/studio.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/memory.js" defer></script>
+</body>
+</html>

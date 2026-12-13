@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 把小红书、抖音和聊天里收藏的攻略，解析成带来源与可信度的地点。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>灵感库 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="inspiration">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">01 / INSPIRATION</p>
+          <h1 class="display-lg">把收藏，<br>变成一条路线。</h1>
+          <p class="page-lede">粘贴一段攻略、丢一张截图，拾行 AI 会把里面的地点、时间和花费拆出来，标好来源和可信度。</p>
+        </div>
+        <a class="btn btn-ghost" href="explore.html">
+          查看地点库
+          <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+        </a>
+      </header>
+
+      <div class="panel-cols">
+        <section>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>导入旅行灵感 <small>文字 / 截图 / 链接</small></h2>
+              <span class="panel-note" id="import-count">还没有导入内容</span>
+            </div>
+
+            <div class="import-tabs" role="tablist" aria-label="导入方式">
+              <button class="import-tab is-active" type="button" role="tab" aria-selected="true" data-import="text">粘贴文字</button>
+              <button class="import-tab" type="button" role="tab" aria-selected="false" data-import="image">上传截图</button>
+              <button class="import-tab" type="button" role="tab" aria-selected="false" data-import="link">粘贴链接</button>
+            </div>
+
+            <div class="import-zone" id="import-zone">
+              <div data-import-panel="text">
+                <textarea id="import-text" placeholder="例如：成都四天，人民公园喝茶，武侯祠看红墙，宽窄巷子喝咖啡，晚上去九眼桥……"></textarea>
+              </div>
+
+              <div data-import-panel="image" hidden>
+                <label class="import-drop">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-image"></use></svg>
+                  <strong>把截图拖到这里，或点击选择</strong>
+                  <small id="import-file-label">支持 PNG / JPG，建议一次一张</small>
+                  <input type="file" id="import-file" accept="image/*" hidden>
+                </label>
+              </div>
+
+              <div data-import-panel="link" hidden>
+                <textarea id="import-link" class="import-link-input" placeholder="粘贴小红书 / 抖音 / 公众号链接，例如 https://www.xiaohongshu.com/explore/xxxx"></textarea>
+              </div>
+
+              <div class="import-foot">
+                <span class="import-meta" id="import-meta">解析在本机完成，不会上传原文</span>
+                <div class="chip-row">
+                  <button class="btn btn-ghost btn-sm" type="button" id="sample-btn">填入示例</button>
+                  <button class="btn btn-primary btn-sm" type="button" id="parse-btn">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+                    开始解析
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>解析结果 <small id="parse-summary">等待导入</small></h2>
+              <button class="btn btn-soft btn-sm" type="button" id="save-all-btn" disabled>全部加入灵感库</button>
+            </div>
+            <div class="parse-list" id="parse-list">
+              <p class="panel-note">导入一段攻略后，这里会列出识别到的地点、类型和可信度。</p>
+            </div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel">
+            <div class="panel-head"><h2>本周灵感</h2></div>
+            <div class="stat-row">
+              <div class="stat-box"><strong id="stat-ideas">0</strong><span>已收集</span></div>
+              <div class="stat-box"><strong id="stat-verify">0</strong><span>待核实</span></div>
+              <div class="stat-box"><strong id="stat-sources">0</strong><span>来源类型</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>灵感库</h2>
+              <a class="text-link small" href="team.html">带去协作</a>
+            </div>
+            <div class="idea-list" id="idea-list">
+              <p class="panel-note">还没有保存的灵感。</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>解析规则</h2></div>
+            <ul class="analysis-list">
+              <li class="analysis-row"><b>01</b><div><strong>只认地点，不认攻略</strong><p>把“值得去”翻译成具体地点、类型和游玩时长。</p></div></li>
+              <li class="analysis-row"><b>02</b><div><strong>来源与时间一起记</strong><p>每条地点都保留来源平台、收藏日期和原文摘要。</p></div></li>
+              <li class="analysis-row"><b>03</b><div><strong>不确定就标待核实</strong><p>开放时间、门票这类信息，会标出来等人工确认。</p></div></li>
+            </ul>
+          </div>
+
+          <div class="next-bar">
+            <div>
+              <p class="eyebrow">NEXT / TEAM</p>
+              <strong>把地点带进旅行团</strong>
+            </div>
+            <a class="btn btn-primary btn-sm" href="team.html">去协作 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/studio.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/inspiration.js" defer></script>
+</body>
+</html>

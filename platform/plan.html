@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/brand.css">
   <link rel="stylesheet" href="assets/css/product.css">
+  <script>
+    if (new URLSearchParams(location.search).get('source') === 'algorithm') {
+      document.documentElement.classList.add('algorithm-view');
+    }
+  </script>
 </head>
 <body data-page="plan">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -244,6 +249,8 @@
   <script src="assets/js/shared/session.js" defer></script>
   <script src="assets/js/shared/trip-store.js" defer></script>
   <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/shared/studio.js" defer></script>
+  <script src="assets/js/services/planning.js" defer></script>
   <script src="assets/js/pages/plan.js" defer></script>
 </body>
 </html>

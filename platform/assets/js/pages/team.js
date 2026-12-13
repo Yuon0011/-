@@ -37,7 +37,7 @@
   const renderEditor = () => {
     const member = selectedMember();
     const pref = studio.memberPrefs(member);
-    const spots = studio.PLACES.filter((place) => place.kind === 'spot').slice(0, 6);
+    const spots = studio.PLACES.filter((place) => place.kind === 'spot');
 
     editor.innerHTML = `
       <div class="pref-group">
@@ -85,7 +85,9 @@
   };
 
   const renderAnalysis = () => {
-    const rows = studio.analysis();
+    const total = studio.MEMBERS.reduce((sum, m) => sum + Math.round(studio.memberPrefs(m).budget * 100), 0);
+    U.$('#group-budget').textContent = '¥' + (total / 100).toFixed(2);
+    const rows = studio.analysis().filter(row => row.type !== 'budget');
     analysisList.innerHTML = rows.map((row, index) => `
       <li class="analysis-row ${row.warn ? 'is-warn' : ''}">
         <b>${String(index + 1).padStart(2, '0')}</b>

@@ -40,11 +40,11 @@
             </div>
             <div class="fact-list">
               <div class="fact-item"><span>目的地</span><strong>成都</strong></div>
-              <div class="fact-item"><span>日期</span><strong>12月18日 – 19日</strong></div>
+              <div class="fact-item"><span>日期</span><strong>示例周六</strong></div>
               <div class="fact-item"><span>人数</span><strong>4 人</strong></div>
-              <div class="fact-item"><span>总预算</span><strong>¥3,200</strong></div>
-              <div class="fact-item"><span>出发地</span><strong>成都东站</strong></div>
-              <div class="fact-item"><span>天数</span><strong>2 天 1 晚</strong></div>
+              <div class="fact-item"><span>总预算</span><strong id="group-budget"></strong></div>
+              <div class="fact-item"><span>出发地</span><strong>酒店</strong></div>
+              <div class="fact-item"><span>天数</span><strong>1 天</strong></div>
             </div>
           </div>
 
@@ -69,8 +69,9 @@
           </div>
 
           <div class="panel">
-            <div class="panel-head"><h2>邀请同伴</h2></div>
-            <p class="panel-note">把邀请码或链接发给同伴，对方填完偏好就能一起投票。</p>
+            <div id="planner"></div>
+            <div class="panel-head"><h2>邀请同伴（本机演示）</h2></div>
+            <p class="panel-note">当前仅支持在本机切换成员，邀请码和链接为示意。</p>
             <div class="code-box">
               <span class="code-value" id="invite-code">SHIX-4821</span>
               <button class="btn btn-ghost btn-sm" type="button" id="copy-code">复制</button>
@@ -106,5 +107,6 @@
   <script src="assets/js/shared/studio.js" defer></script>
   <script src="assets/js/shared/layout.js" defer></script>
   <script src="assets/js/pages/team.js" defer></script>
+  <script src="assets/js/services/planning.js" defer></script>
 </body>
 </html>

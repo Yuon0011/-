@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f2f4ee">
-  <meta name="description" content="拾行 AI — 查交通、找周边、约同伴，把旅行排成一条不抄近路的路线。">
+  <meta name="description" content="拾行 AI — 把社交平台收藏的攻略拆成地点，和同伴一起投票，再排成一条能走的路线。">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <title>拾行 AI · 不抄近路的旅行计划</title>
+  <title>拾行 AI · 把收藏变成路线</title>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -27,27 +28,27 @@
               <span id="today-label">12月10日 周四</span>
             </p>
             <h1 id="home-title" class="display-xl">
-              不抄近路，<br>
-              绕出<span class="ink-accent">自己的路</span>。
+              把收藏，<br>
+              变成<span class="ink-accent">一条路线</span>。
             </h1>
             <p class="hero-lede">
-              车票、周边、美食和同伴，放进同一张路线图。拾行 AI 负责把计划排顺，
-              把那些没写进攻略的弯，留给路上。
+              小红书、抖音、聊天里存下的地点，拆成有来源和可信度的灵感；再拉上同行的人，
+              把各自的偏好排成一条真能走的路线。
             </p>
-            <div class="hero-route-meta" aria-label="规划步骤">
-              <span><b>01</b> 选目的地</span>
+            <div class="hero-route-meta" aria-label="使用步骤">
+              <span><b>01</b> 导入灵感</span>
               <i>→</i>
-              <span><b>02</b> 排交通与路线</span>
+              <span><b>02</b> 团队投票</span>
               <i>→</i>
-              <span><b>03</b> 拉同伴进来</span>
+              <span><b>03</b> 生成路线</span>
             </div>
             <div class="hero-actions">
-              <button class="btn btn-primary btn-lg" type="button" data-open="trip-dialog">
-                规划一条路线
+              <a class="btn btn-primary btn-lg" href="inspiration.html">
+                导入第一条灵感
                 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-              </button>
+              </a>
               <a class="btn btn-ghost btn-lg" href="explore.html">
-                随便绕绕
+                先逛地点库
                 <svg class="icon" aria-hidden="true"><use href="#icon-compass"></use></svg>
               </a>
             </div>
@@ -58,7 +59,7 @@
                 <span class="avatar avatar-rose">满</span>
                 <span class="avatar avatar-more">+9</span>
               </div>
-              <p><strong>2,846</strong> 条路线今天正在绕行</p>
+              <p><strong>2,846</strong> 条路线本周正在规划</p>
             </div>
           </div>
 
@@ -72,12 +73,12 @@
                 </div>
                 <div class="poster-caption">
                   <div>
-                    <p class="poster-kicker">ROUTE 04 · 云南</p>
-                    <h2>大理，往风大的地方绕</h2>
+                    <p class="poster-kicker">ROUTE 04 · 成都</p>
+                    <h2>成都，两天走了九个地方</h2>
                   </div>
                   <div class="poster-meta">
-                    <span>4天3晚</span>
-                    <span>2人同行</span>
+                    <span>2天1夜</span>
+                    <span>4人同行</span>
                   </div>
                 </div>
               </article>
@@ -128,69 +129,84 @@
           </div>
         </div>
 
+                <section class="flow-section" aria-label="五个阶段">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">00 / THE LOOP</p>
+              <h2>从一条收藏，到一次出发</h2>
+            </div>
+            <p class="section-note">五个阶段在同一条链路上，每改一处，后面的路线都会跟着更新。</p>
+          </div>
+          <div class="flow-strip">
+            <a class="flow-step" href="inspiration.html"><b>01</b><strong>收集灵感</strong><p>截图、文字、链接，拆成地点和标签。</p><span>去导入 →</span></a>
+            <a class="flow-step" href="team.html"><b>02</b><strong>团队协作</strong><p>四个人各写偏好，先找出共识与冲突。</p><span>去协作 →</span></a>
+            <a class="flow-step" href="vote.html"><b>03</b><strong>投票决策</strong><p>地点投票，三套方案里选一套。</p><span>去投票 →</span></a>
+            <a class="flow-step" href="plan.html?id=chengdu"><b>04</b><strong>生成路线</strong><p>按预算和时间排出逐日安排。</p><span>看路线 →</span></a>
+            <a class="flow-step" href="guide.html"><b>05</b><strong>随行导览</strong><p>到了景点按兴趣听讲解、随时提问。</p><span>去导览 →</span></a>
+          </div>
+        </section>
+
         <section class="quick-section" aria-labelledby="quick-title">
           <div class="section-heading compact">
             <div>
-              <p class="eyebrow">01 / START HERE</p>
-              <h2 id="quick-title">先把麻烦事解决掉</h2>
+              <p class="eyebrow">01 / MODULES</p>
+              <h2 id="quick-title">四个模块，串成一条链路</h2>
             </div>
-            <p class="section-note">路线、车票、吃什么，一次理顺。</p>
+            <p class="section-note">少一段，路线就排不顺。</p>
           </div>
 
           <div class="tool-grid">
-            <a class="tool-card tool-mint" href="transport.html">
+            <a class="tool-card tool-mint" href="inspiration.html">
               <div class="tool-card-top">
-                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-train"></use></svg></span>
+                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg></span>
                 <span class="tool-no">01</span>
               </div>
-              <h3>火车 · 机票</h3>
-              <p>比一比时间与价格，选一种舒服的抵达方式。</p>
-              <span class="tool-link">去查交通 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <h3>灵感导入</h3>
+              <p>把截图和文字里的地点拆出来，标上来源和可信度。</p>
+              <span class="tool-link">去导入 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
               <div class="tool-doodle" aria-hidden="true">
-                <span>北京西</span><i></i><span>成都东</span>
+                <span>小红书</span><i></i><span>截图</span>
               </div>
             </a>
 
-            <a class="tool-card tool-peach" href="explore.html">
-              <div class="tool-card-top">
-                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span>
-                <span class="tool-no">02</span>
-              </div>
-              <h3>周边好去处</h3>
-              <p>两小时以内，也藏着值得专程去一趟的远方。</p>
-              <span class="tool-link">发现附近 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
-              <div class="tool-doodle pin-doodle" aria-hidden="true">
-                <span class="mini-pin p1"></span>
-                <span class="mini-pin p2"></span>
-                <span class="mini-pin p3"></span>
-              </div>
-            </a>
-
-            <a class="tool-card tool-butter" href="explore.html#food">
-              <div class="tool-card-top">
-                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bowl"></use></svg></span>
-                <span class="tool-no">03</span>
-              </div>
-              <h3>当地味道</h3>
-              <p>先决定今天吃什么，再决定去往哪里。</p>
-              <span class="tool-link">找点好吃的 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
-              <div class="tool-doodle food-doodle" aria-hidden="true">
-                <span>辣</span><span>鲜</span><span>香</span>
-              </div>
-            </a>
-
-            <a class="tool-card tool-sky" href="plan.html?id=chengdu">
+            <a class="tool-card tool-peach" href="team.html">
               <div class="tool-card-top">
                 <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></span>
-                <span class="tool-no">04</span>
+                <span class="tool-no">02</span>
               </div>
-              <h3>一起规划</h3>
-              <p>把同行的人拉进同一张路线，意见不再散落。</p>
-              <span class="tool-link">看看协作 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <h3>团队协作</h3>
+              <p>四个人各写偏好，系统先算出共识和冲突。</p>
+              <span class="tool-link">去协作 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
               <div class="tool-doodle crowd-doodle" aria-hidden="true">
                 <span class="avatar avatar-amber">遥</span>
                 <span class="avatar avatar-teal">屿</span>
                 <span class="avatar avatar-rose">满</span>
+              </div>
+            </a>
+
+            <a class="tool-card tool-butter" href="vote.html">
+              <div class="tool-card-top">
+                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-vote"></use></svg></span>
+                <span class="tool-no">03</span>
+              </div>
+              <h3>投票与方案</h3>
+              <p>地点投票算支持度，再给你三套可比较的方案。</p>
+              <span class="tool-link">去投票 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <div class="tool-doodle food-doodle" aria-hidden="true">
+                <span>经济</span><span>均衡</span><span>体验</span>
+              </div>
+            </a>
+
+            <a class="tool-card tool-sky" href="guide.html">
+              <div class="tool-card-top">
+                <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#icon-compass"></use></svg></span>
+                <span class="tool-no">04</span>
+              </div>
+              <h3>随行导览</h3>
+              <p>到了景点按兴趣听讲解，也能直接开口问。</p>
+              <span class="tool-link">去导览 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              <div class="tool-doodle" aria-hidden="true">
+                <span>30 秒</span><span>标准</span><span>深度</span>
               </div>
             </a>
           </div>
@@ -286,44 +302,44 @@
         <section class="inspiration-section" aria-labelledby="inspiration-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">03 / NEARBY</p>
-              <h2 id="inspiration-title">绕路灵感</h2>
+              <p class="eyebrow">03 / SOURCES</p>
+              <h2 id="inspiration-title">灵感从哪里来</h2>
             </div>
-            <p class="section-note">不抄攻略，先看看别人绕去了哪。</p>
+            <p class="section-note">收藏散在各个平台，先收进一个地方。</p>
           </div>
 
           <div class="inspiration-grid">
-            <a class="inspire-card" href="explore.html">
+            <a class="inspire-card" href="inspiration.html">
               <div class="inspire-media">
-                <img src="assets/img/dest-xian.svg" alt="西安城墙与古塔的插画">
+                <img src="assets/img/spot-tea.svg" alt="人民公园茶社的插画">
                 <span class="inspire-index">01</span>
               </div>
               <div class="inspire-copy">
-                <span class="inspire-place">西安 · 陕西</span>
-                <h3>把时间交给城墙，和一碗热汤</h3>
-                <p>三天两夜，走一条不赶场的古都路线。</p>
+                <span class="inspire-place">小红书 · 收藏</span>
+                <h3>「在成都当一天闲人」</h3>
+                <p>一张截图，拆出 6 个地点和 2 家茶馆。</p>
               </div>
             </a>
-            <a class="inspire-card" href="explore.html">
+            <a class="inspire-card" href="inspiration.html">
               <div class="inspire-media">
-                <img src="assets/img/dest-chongqing.svg" alt="重庆夜景与跨江大桥的插画">
+                <img src="assets/img/spot-industrial.svg" alt="东郊记忆红砖厂房的插画">
                 <span class="inspire-index">02</span>
               </div>
               <div class="inspire-copy">
-                <span class="inspire-place">重庆 · 山城</span>
-                <h3>在层层叠叠的灯火里，迷一次路</h3>
-                <p>坐轻轨穿过楼宇，把夜景留在末班车上。</p>
+                <span class="inspire-place">抖音 · 打卡</span>
+                <h3>「旧厂房怎么拍」</h3>
+                <p>视频里的三个机位，被标成了待核实的拍照点。</p>
               </div>
             </a>
-            <a class="inspire-card" href="explore.html">
+            <a class="inspire-card" href="inspiration.html">
               <div class="inspire-media">
-                <img src="assets/img/dest-hangzhou.svg" alt="杭州西湖与拱桥的插画">
+                <img src="assets/img/spot-alley.svg" alt="宽窄巷子青瓦与红灯笼的插画">
                 <span class="inspire-index">03</span>
               </div>
               <div class="inspire-copy">
-                <span class="inspire-place">杭州 · 浙江</span>
-                <h3>绕着西湖走，走到桂花落下来</h3>
-                <p>一条适合慢慢散步、随时坐下的周末路线。</p>
+                <span class="inspire-place">朋友推荐 · 聊天</span>
+                <h3>「别去主路，往巷子里走」</h3>
+                <p>一句口头推荐，也能变成带备注的地点。</p>
               </div>
             </a>
           </div>
@@ -332,14 +348,14 @@
         <section class="closing-banner" aria-label="开始一段新旅行">
           <div class="closing-copy">
             <p class="eyebrow">NEXT / YOUR TURN</p>
-            <h2>旅行不是从 A 到 B，<br>是路上那些没写进计划的事。</h2>
+            <h2>从一条收藏开始，<br>走成一段自己的路线。</h2>
           </div>
           <div class="closing-action">
-            <button class="btn btn-light btn-lg" type="button" data-open="trip-dialog">
-              开一条新路线
+            <a class="btn btn-light btn-lg" href="inspiration.html">
+              导入第一条灵感
               <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-            </button>
-            <span>先写个草稿，不急着出发。</span>
+            </a>
+            <span>截图、文字或链接，都行。</span>
           </div>
           <svg class="closing-route" viewBox="0 0 420 180" fill="none" aria-hidden="true">
             <path d="M8 145C92 145 75 32 170 32c73 0 46 105 126 105 62 0 73-62 116-62" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 6"/>

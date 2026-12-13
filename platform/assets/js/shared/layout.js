@@ -4,10 +4,10 @@
 
   const SX = window.SX;
   const activePage = document.body.dataset.page || 'home';
-  const routeTicker = activePage === 'home' ? `<div class="route-ticker" aria-label="当前路线状态">
+  const routeTicker = activePage === 'home' ? `<div class="route-ticker" aria-label="当前进度">
     <span class="ticker-live"><i></i>LIVE ROUTE</span>
-    <span class="ticker-code">CTU <b>→</b> DLU</span>
-    <span class="ticker-label">大理 · 4天3晚 · 2人同行</span>
+    <span class="ticker-code">12 条灵感 <b>→</b> 9 个地点</span>
+    <span class="ticker-label">成都 · 2 天 · 4 人同行</span>
     <span class="ticker-tail">正在排第 04 版路线 <b>↗</b></span>
   </div>` : '';
   const headerSlot = document.querySelector('[data-layout="header"]');
@@ -33,9 +33,10 @@
 
       <nav class="main-nav" aria-label="主导航">
         <a href="index.html" data-nav="home">首页</a>
-        <a href="trips.html" data-nav="trips">我的路线</a>
-        <a href="transport.html" data-nav="transport">交通</a>
-        <a href="explore.html" data-nav="explore">探索</a>
+        <a href="inspiration.html" data-nav="inspiration">灵感</a>
+        <a href="team.html" data-nav="team">协作</a>
+        <a href="trips.html" data-nav="trips">路线</a>
+        <a href="guide.html" data-nav="guide">导览</a>
       </nav>
 
       <div class="header-actions">
@@ -66,17 +67,22 @@
           </span>
           <span class="brand-type"><strong>拾行</strong><em>SHIXING AI</em></span>
         </a>
-        <p>绕一点，才算到过。<br>把没写进计划的路，也走成风景。</p>
+        <p>把收藏变成路线，<br>让每一段旅程都有故事。</p>
       </div>
       <nav class="footer-nav" aria-label="页脚导航">
         <a href="index.html">首页</a>
+        <a href="inspiration.html">灵感库</a>
+        <a href="team.html">团队协作</a>
+        <a href="vote.html">投票与方案</a>
         <a href="trips.html">我的路线</a>
-        <a href="transport.html">交通查询</a>
-        <a href="explore.html">周边探索</a>
+        <a href="explore.html">地点库</a>
+        <a href="guide.html">随行导览</a>
+        <a href="adjust.html">行程变更</a>
+        <a href="memory.html">旅行记录</a>
       </nav>
       <div class="footer-meta">
-        <p>全国软件创新大赛 · 前端原型</p>
-        <p>界面演示数据仅用于作品展示</p>
+        <p>拾行 AI · 旅行规划与导览</p>
+        <p>路线、地点与偏好都保存在本机</p>
         <p>© 2026 拾行 AI</p>
       </div>
     </div>
@@ -84,12 +90,12 @@
 
   document.body.insertAdjacentHTML('beforeend', `<nav class="mobile-tabbar" aria-label="移动端导航">
     <a href="index.html" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg><span>首页</span></a>
-    <a href="trips.html" data-nav="trips"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg><span>路线</span></a>
+    <a href="inspiration.html" data-nav="inspiration"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg><span>灵感</span></a>
     <button class="mobile-tab-create" type="button" data-open="trip-dialog" aria-label="新建路线">
       <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
     </button>
-    <a href="transport.html" data-nav="transport"><svg class="icon" aria-hidden="true"><use href="#icon-train"></use></svg><span>交通</span></a>
-    <a href="explore.html" data-nav="explore"><svg class="icon" aria-hidden="true"><use href="#icon-compass"></use></svg><span>探索</span></a>
+    <a href="trips.html" data-nav="trips"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg><span>路线</span></a>
+    <a href="guide.html" data-nav="guide"><svg class="icon" aria-hidden="true"><use href="#icon-compass"></use></svg><span>导览</span></a>
   </nav>`);
   document.body.insertAdjacentHTML('beforeend', `<dialog class="modal" id="trip-dialog" aria-labelledby="trip-dialog-title">
     <div class="modal-card">
@@ -196,6 +202,15 @@
     <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
     <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2.5 2.5 0 0 0 0 5 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2.5 2.5 0 0 0 0-5Z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4V9Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="icon-cloud-rain" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.4A3.6 3.6 0 0 1 18 14H6Z"/><path d="M8 17.5 7 20M12 17.5 11 20M16 17.5 15 20"/></symbol>
+    <symbol id="icon-vote" viewBox="0 0 24 24"><path d="M7 21V10l4-7 2 1-1 5h6.5a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7Z"/><path d="M4 10v11"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 3v18"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M4 20h17"/></symbol>
   </svg>`);
 
   const navKey = activePage === 'plan' ? 'trips' : activePage;
@@ -223,7 +238,7 @@
       <div class="account">
         <button class="user-chip" type="button" data-account-toggle aria-haspopup="menu" aria-expanded="false" title="${name}" aria-label="当前用户：${name}">${escape(SX.session.initialOf(session.name))}</button>
         <div class="account-pop" role="menu" hidden>
-          <p class="account-pop-head"><strong>${name}</strong><span>${escape(session.account || '本机演示账号')}</span></p>
+          <p class="account-pop-head"><strong>${name}</strong><span>${escape(session.account || '本机账号')}</span></p>
           <a role="menuitem" href="trips.html">我的路线</a>
           <a role="menuitem" href="explore.html">收藏的周边</a>
           <button role="menuitem" type="button" data-signout>退出登录</button>

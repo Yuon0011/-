@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 到达景点后按兴趣听讲解，30 秒、标准或深度，也可以直接开口问。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>随行导览 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">04 / GUIDE</p>
+          <h1 class="display-lg">到了地方，<br>再听一段。</h1>
+          <p class="page-lede">同一座祠堂，看历史的人听到沿革，拍照的人听到光线。讲解跟着你的兴趣和前后行程走。</p>
+        </div>
+        <a class="btn btn-ghost" href="plan.html?id=chengdu">
+          回到路线
+          <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg>
+        </a>
+      </header>
+
+      <div class="panel-cols">
+        <section>
+          <div class="guide-stage">
+            <div class="guide-place">
+              <img id="guide-img" src="assets/img/spot-temple.svg" alt="武侯祠红墙与竹影的插画">
+              <div>
+                <h2 id="guide-name">武侯祠</h2>
+                <p id="guide-meta">人文 · 08:00–18:00 · 建议 2 小时</p>
+              </div>
+            </div>
+
+            <div class="guide-tabs" id="mode-tabs" role="tablist" aria-label="讲解长度">
+              <button class="guide-tab" type="button" data-mode="short" aria-selected="false">30 秒</button>
+              <button class="guide-tab is-active" type="button" data-mode="standard" aria-selected="true">2–3 分钟</button>
+              <button class="guide-tab" type="button" data-mode="deep" aria-selected="false">深度</button>
+            </div>
+
+            <div class="guide-tabs" id="interest-tabs" role="tablist" aria-label="讲解侧重"></div>
+
+            <div class="guide-body" id="guide-body"></div>
+
+            <div class="audio-bar">
+              <button class="audio-play" type="button" id="audio-play" aria-label="播放讲解">
+                <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+              </button>
+              <div class="audio-track"><i id="audio-progress"></i></div>
+              <span class="audio-time" id="audio-time">00:00 / 00:00</span>
+              <span class="audio-note" id="audio-note">语音 · 本机合成</span>
+            </div>
+
+            <div class="qa-block">
+              <div class="panel-head">
+                <h2>问一句</h2>
+                <span class="panel-note">回答会结合当前景点和前后行程</span>
+              </div>
+              <div class="qa-chips" id="qa-chips"></div>
+              <form class="qa-form" id="qa-form">
+                <input type="text" id="qa-input" placeholder="例如：这个建筑有什么历史？" autocomplete="off">
+                <button class="btn btn-primary btn-sm" type="submit">提问</button>
+              </form>
+              <div class="qa-log" id="qa-log"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel">
+            <div class="panel-head"><h2>讲解地点</h2><span class="panel-note">Day 2 · 4 个</span></div>
+            <div class="member-grid" id="place-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>行程上下文</h2></div>
+            <ul class="analysis-list" id="context-list"></ul>
+          </div>
+
+          <div class="next-bar">
+            <div>
+              <p class="eyebrow">NEXT / CHANGE</p>
+              <strong>下雨或延误时怎么办</strong>
+            </div>
+            <a class="btn btn-primary btn-sm" href="adjust.html">行程变更 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/studio.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/guide.js" defer></script>
+</body>
+</html>

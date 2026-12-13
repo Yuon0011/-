@@ -1,4 +1,4 @@
-/* 登录 / 注册：表单校验、验证码倒计时与演示登录。 */
+/* 登录 / 注册：表单校验、验证码倒计时与本机登录。 */
 (() => {
   'use strict';
 
@@ -141,7 +141,7 @@
     if (hint) hint.textContent = `验证码：${code}`;
 
     startCountdown(button);
-    U.showToast(`验证码：${code}（演示）`);
+    U.showToast(`验证码：${code}`);
   };
 
   /* ── 通用交互 ─────────────────────────────────────────── */
@@ -171,7 +171,7 @@
   document.querySelectorAll('[data-terms-link]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      U.showToast(`演示版暂无《${link.dataset.termsLink}》页面。`);
+      U.showToast(`《${link.dataset.termsLink}》页面暂未上线。`);
     });
   });
 
@@ -221,7 +221,7 @@
       inputOf(loginForm, 'password').value = DEMO.password;
       setError(fieldOf(loginForm, 'account'), '');
       setError(fieldOf(loginForm, 'password'), '');
-      U.showToast('正在使用演示账号登录…');
+      U.showToast('正在使用体验账号登录…');
       window.setTimeout(() => {
         if (typeof loginForm.requestSubmit === 'function') loginForm.requestSubmit();
         else loginForm.dispatchEvent(new Event('submit', { cancelable: true }));
@@ -348,7 +348,7 @@
       resetCode = '';
       const hint = resetForm.querySelector('[data-code-hint]');
       if (hint) hint.textContent = '未获取';
-      U.showToast('密码已重置为 123456（演示）。');
+      U.showToast('密码已重置为 123456。');
     });
   }
 })();

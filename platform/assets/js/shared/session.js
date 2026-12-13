@@ -1,4 +1,4 @@
-/* 演示登录状态：只写本机 localStorage，刷新与跨页面后仍保持。 */
+/* 本机登录状态：只写 localStorage，刷新与跨页面后仍保持。 */
 (() => {
   'use strict';
 

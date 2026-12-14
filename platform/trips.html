@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 管理你的路线草稿、同行者和出发清单。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>我的路线 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+</head>
+<body data-page="trips">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+      <div class="container">
+        <header class="page-head trips-head">
+          <div>
+            <p class="eyebrow">02 / ALL ROUTES</p>
+            <h1 id="trips-title" class="display-lg">路线不必最短，<br>但要像你自己。</h1>
+            <p class="page-lede">草稿、成行、只差一个同伴的，都先丢在这里。随时改，随时出发。</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-open="trip-dialog">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            新建路线
+          </button>
+        </header>
+
+        <div class="trip-stats" aria-label="路线统计">
+          <div class="stat-item"><strong>3</strong><span>条路线</span></div>
+          <span class="stat-divider" aria-hidden="true"></span>
+          <div class="stat-item"><strong>11</strong><span>天在路上</span></div>
+          <span class="stat-divider" aria-hidden="true"></span>
+          <div class="stat-item"><strong>4</strong><span>个同伴</span></div>
+          <span class="stat-divider" aria-hidden="true"></span>
+          <div class="stat-item"><strong>12</strong><span>个收藏点</span></div>
+          <span class="stat-motto">“宁可多绕两步，也不走别人的路线。”</span>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-tabs" role="tablist" aria-label="按状态筛选路线">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-trip-filter="all">全部 <span>3</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-trip-filter="soon">即将出发 <span>1</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-trip-filter="planning">正在计划 <span>1</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-trip-filter="draft">草稿 <span>1</span></button>
+          </div>
+          <span class="filter-hint">按最近编辑排序</span>
+        </div>
+
+        <div class="trip-grid all-trip-grid" id="all-trip-grid">
+          <a class="trip-card" href="plan.html?id=chengdu" data-trip-status="planning">
+            <div class="trip-cover">
+              <img src="assets/img/dest-chengdu.svg" alt="成都茶山与老城的插画">
+              <span class="status-pill status-planning">正在计划</span>
+              <span class="cover-day">04 DAYS</span>
+            </div>
+            <div class="trip-body">
+              <div class="trip-title-row"><h3>成都，绕进巷子吃四天</h3><svg class="icon trip-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></div>
+              <p class="trip-meta"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> 12月18日 – 12月21日 · 2人同行</p>
+              <div class="trip-foot">
+                <span class="trip-progress"><i style="width:68%"></i></span>
+                <span class="trip-progress-label">68%</span>
+                <div class="avatar-stack avatar-stack-xs"><span class="avatar avatar-amber">遥</span><span class="avatar avatar-teal">屿</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a class="trip-card" href="plan.html?id=xiamen" data-trip-status="soon">
+            <div class="trip-cover">
+              <img src="assets/img/dest-xiamen.svg" alt="厦门海岸与灯塔的插画">
+              <span class="status-pill status-soon">即将出发</span>
+              <span class="cover-day">03 DAYS</span>
+            </div>
+            <div class="trip-body">
+              <div class="trip-title-row"><h3>厦门，沿着海走</h3><svg class="icon trip-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></div>
+              <p class="trip-meta"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> 1月02日 – 1月04日 · 还有 23 天</p>
+              <div class="trip-foot">
+                <span class="trip-progress"><i style="width:88%"></i></span>
+                <span class="trip-progress-label">88%</span>
+                <div class="avatar-stack avatar-stack-xs"><span class="avatar avatar-teal">屿</span><span class="avatar avatar-rose">满</span><span class="avatar avatar-amber">遥</span></div>
+              </div>
+            </div>
+          </a>
+
+          <a class="trip-card" href="plan.html?id=dali" data-trip-status="draft">
+            <div class="trip-cover">
+              <img src="assets/img/dest-dali.svg" alt="大理洱海与苍山的插画">
+              <span class="status-pill status-draft">灵感草稿</span>
+              <span class="cover-day">04 DAYS</span>
+            </div>
+            <div class="trip-body">
+              <div class="trip-title-row"><h3>去大理，吹吹风</h3><svg class="icon trip-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></div>
+              <p class="trip-meta"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> 日期待定 · 收藏于 11月26日</p>
+              <div class="trip-foot">
+                <span class="trip-progress"><i style="width:24%"></i></span>
+                <span class="trip-progress-label">24%</span>
+                <div class="avatar-stack avatar-stack-xs"><span class="avatar avatar-amber">遥</span></div>
+              </div>
+            </div>
+          </a>
+
+          <button class="new-trip-card" type="button" data-open="trip-dialog">
+            <span class="new-trip-plus"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></span>
+            <strong>下一段，绕去哪里？</strong>
+            <span>先写个地名，剩下的边查边排。</span>
+          </button>
+        </div>
+        <div class="filter-empty" id="trip-filter-empty" hidden>
+          <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></span>
+          <h3>这个分类里还没有路线</h3>
+          <p>不如现在就开始计划下一段出发。</p>
+          <button class="btn btn-primary btn-sm" type="button" data-open="trip-dialog">新建路线</button>
+        </div>
+
+        <aside class="invite-banner" id="trip-invite-banner">
+          <div class="invite-banner-art" aria-hidden="true">
+            <span class="avatar avatar-rose">满</span>
+            <span class="invite-plus">+</span>
+            <span class="avatar avatar-amber">遥</span>
+          </div>
+          <div class="invite-banner-copy">
+            <span class="eyebrow">INVITATION</span>
+            <h3>苏小满邀请你一起编辑「厦门，沿着海走」</h3>
+            <p>她刚把第二天的环岛路骑行加了进去，等你一起看看。</p>
+          </div>
+          <div class="invite-banner-actions">
+            <a class="btn btn-primary btn-sm" href="plan.html?id=xiamen">去看看</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="dismiss-invite">稍后再说</button>
+          </div>
+        </aside>
+
+        <section class="planning-tip">
+          <div>
+            <p class="eyebrow">A SMALL TIP</p>
+            <h2>不知道怎么开一条路线？</h2>
+            <p>选一个最想去的城市，写下天数。拾行 AI 会先留出交通、吃饭和发呆的时间。</p>
+          </div>
+          <div class="tip-steps">
+            <span><i>1</i> 选城市</span>
+            <span><i>2</i> 定天数</span>
+            <span><i>3</i> 邀请同伴</span>
+            <span><i>4</i> 慢慢补满</span>
+          </div>
+        </section>
+      </div>
+    
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/trips.js" defer></script>
+</body>
+</html>

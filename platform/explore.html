@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 把收藏过的地点收进同一个地方，分类、收藏，并标记必去、可选或不感兴趣。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>地点库 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="explore">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+      <div class="container">
+        <header class="explore-head">
+          <div class="explore-head-copy">
+            <p class="eyebrow">04 / WITHIN REACH</p>
+            <h1 id="explore-title" class="display-lg">先收进来，<br>再决定去哪。</h1>
+            <p class="page-lede">灵感解析出来的地点都落在这里。按兴趣筛，收藏，标上必去或暂时不去，投票时就有依据。</p>
+            <div class="explore-search">
+              <label class="sr-only" for="explore-city">选择城市</label>
+              <span class="explore-search-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span>
+              <input id="explore-city" type="text" value="成都" maxlength="12" placeholder="输入城市">
+              <span class="explore-divider" aria-hidden="true"></span>
+              <label class="sr-only" for="explore-query">搜索景点或美食</label>
+              <input id="explore-query" type="search" placeholder="搜景点、街区或一碗面" autocomplete="off">
+              <button class="btn btn-primary btn-sm" type="button" id="explore-search-btn">搜一搜</button>
+            </div>
+          </div>
+          <div class="explore-head-art">
+            <img src="assets/img/explore-postcard.svg" alt="成都街巷与盖碗茶的插画">
+            <span class="postcard-note">“先收进来，再说。”</span>
+          </div>
+        </header>
+
+        <div class="explore-toolbar">
+          <div class="filter-tabs explore-tabs" role="tablist" aria-label="按兴趣筛选地点">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-place-filter="all">全部 <span>6</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-place-filter="nature">自然风光</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-place-filter="culture">人文古迹</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-place-filter="city">城市漫游</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-place-filter="family">亲子友好</button>
+          </div>
+          <div class="explore-filter-actions">
+            <button class="filter-tab must-filter" type="button" id="must-filter" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-vote"></use></svg>只看必去 <span id="must-count">0</span>
+            </button>
+            <span class="result-count" id="place-count">6 个地点</span>
+          </div>
+        </div>
+
+        <div class="places-grid" id="places-grid">
+          <article class="place-card place-featured" data-category="city culture" data-name="人民公园 鹤鸣茶社">
+            <div class="place-media">
+              <img src="assets/img/feature-tea.svg" alt="人民公园茶社的午后：树荫下，老人坐在竹椅上喝茶看报">
+              <span class="place-badge">城市漫游</span>
+              <button class="save-btn" type="button" aria-label="收藏人民公园" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+            </div>
+            <div class="place-body">
+              <div class="place-title-row"><h3>人民公园 · 鹤鸣茶社</h3><span class="rating"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>4.8</span></div>
+              <p>竹椅一摆，盖碗茶一冲。成都的下午，就该在这里被浪费掉。</p>
+              <div class="place-meta"><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>距市中心 1.2 km</span><span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>建议 2 小时</span><span class="place-hot">本地人常去</span></div>
+            </div>
+          </article>
+
+          <article class="place-card" data-category="family nature" data-name="大熊猫繁育研究基地">
+            <div class="place-media">
+              <img src="assets/img/spot-panda.svg" alt="竹林里的大熊猫插画">
+              <span class="place-badge">亲子友好</span>
+              <button class="save-btn" type="button" aria-label="收藏大熊猫基地" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+            </div>
+            <div class="place-body">
+              <div class="place-title-row"><h3>大熊猫繁育研究基地</h3><span class="rating"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>4.9</span></div>
+              <p>早一点去，能看见滚滚们最精神的早饭时间。</p>
+              <div class="place-meta"><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>距市中心 10 km</span><span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>建议 3–4 小时</span></div>
+            </div>
+          </article>
+
+          <article class="place-card" data-category="nature" data-name="青城山">
+            <div class="place-media">
+              <img src="assets/img/spot-mountain.svg" alt="青城山云雾与石阶的插画">
+              <span class="place-badge">自然风光</span>
+              <button class="save-btn" type="button" aria-label="收藏青城山" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+            </div>
+            <div class="place-body">
+              <div class="place-title-row"><h3>青城山</h3><span class="rating"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>4.7</span></div>
+              <p>青城天下幽。前山访道观，后山听水声，各自安静。</p>
+              <div class="place-meta"><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>距市中心 68 km</span><span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>建议 1 天</span></div>
+            </div>
+          </article>
+
+          <article class="place-card" data-category="culture" data-name="武侯祠">
+            <div class="place-media">
+              <img src="assets/img/spot-temple.svg" alt="武侯祠红墙与竹影的插画">
+              <span class="place-badge">人文古迹</span>
+              <button class="save-btn" type="button" aria-label="收藏武侯祠" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+            </div>
+            <div class="place-body">
+              <div class="place-title-row"><h3>武侯祠</h3><span class="rating"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>4.6</span></div>
+              <p>红墙、竹影、三国旧事，一条路走完蜀地的故事。</p>
+              <div class="place-meta"><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>距市中心 3.5 km</span><span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>建议 2 小时</span></div>
+            </div>
+          </article>
+
+          <article class="place-card" data-category="city" data-name="东郊记忆">
+            <div class="place-media">
+              <img src="assets/img/spot-industrial.svg" alt="东郊记忆红砖厂房与烟囱的插画">
+              <span class="place-badge">城市漫游</span>
+              <button class="save-btn" type="button" aria-label="收藏东郊记忆" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+            </div>
+            <div class="place-body">
+              <div class="place-title-row"><h3>东郊记忆</h3><span class="rating"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>4.5</span></div>
+              <p>旧厂房变成小剧场，傍晚去最好，顺便看一场 Live。</p>
+              <div class="place-meta"><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>距市中心 6 km</span><span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>建议 2–3 小时</span></div>
+            </div>
+          </article>
+
+          <article class="place-card" data-category="culture city" data-name="宽窄巷子">
+            <div class="place-media">
+              <img src="assets/img/spot-alley.svg" alt="宽窄巷子青瓦与红灯笼的插画">
+              <span class="place-badge">人文古迹</span>
+              <button class="save-btn" type="button" aria-label="收藏宽窄巷子" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+            </div>
+            <div class="place-body">
+              <div class="place-title-row"><h3>宽窄巷子</h3><span class="rating"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>4.4</span></div>
+              <p>人多也可以钻巷子，找一处不起眼的小院吃碗甜水面。</p>
+              <div class="place-meta"><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>距市中心 2 km</span><span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>建议 1.5 小时</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="filter-empty places-empty" id="places-empty" hidden>
+          <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-compass"></use></svg></span>
+          <h3>这个兴趣下还没有地点</h3>
+          <p>换一个标签看看，或者把范围放宽一点。</p>
+        </div>
+
+        <section class="food-section" id="food">
+          <div class="food-visual">
+            <img src="assets/img/food-spread.svg" alt="成都小吃的俯视插画：红油抄手、甜水面与盖碗茶">
+            <span class="food-caption">一桌成都 · 从早吃到晚</span>
+          </div>
+          <div class="food-copy">
+            <p class="eyebrow">EAT LIKE A LOCAL</p>
+            <h2>成都的早晨，<br>从一碗红油开始。</h2>
+            <p class="food-lede">不必追网红店。拐进居民楼下的苍蝇馆子，点一碗抄手，听邻桌摆龙门阵，就是最地道的成都。</p>
+            <div class="dish-list">
+              <div class="dish-row"><span class="dish-no">01</span><div><h3>红油抄手</h3><p>皮薄馅嫩，红油香而不燥</p></div><span class="dish-price">¥ 12</span></div>
+              <div class="dish-row"><span class="dish-no">02</span><div><h3>甜水面</h3><p>粗面裹糖与辣，越嚼越香</p></div><span class="dish-price">¥ 10</span></div>
+              <div class="dish-row"><span class="dish-no">03</span><div><h3>蛋烘糕</h3><p>现烤的小铜锅，加奶油肉松</p></div><span class="dish-price">¥ 6</span></div>
+              <div class="dish-row"><span class="dish-no">04</span><div><h3>盖碗茶</h3><p>竹椅上一坐，续水不要钱</p></div><span class="dish-price">¥ 18</span></div>
+            </div>
+            <a class="text-link" href="plan.html?id=chengdu">把这一桌排进路线 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </section>
+      </div>
+    
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/explore.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">西安城墙与古塔插画</title>
+  <desc id="desc">赭色落日的古城，城墙、角楼、大雁塔剪影和飞鸟。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c6a3"/>
+      <stop offset=".58" stop-color="#f2ddc0"/>
+      <stop offset="1" stop-color="#e6d2b5"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4f3b"/>
+      <stop offset="1" stop-color="#643a2e"/>
+    </linearGradient>
+    <linearGradient id="pagoda" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f3b30"/>
+      <stop offset="1" stop-color="#472b24"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".7" fill="#3a2118" opacity=".12"/>
+      <circle cx="12" cy="13" r=".6" fill="#fff5e3" opacity=".2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="590" cy="172" r="76" fill="#d98b58" opacity=".84"/>
+  <circle cx="590" cy="172" r="108" fill="#dc9c67" opacity=".2"/>
+
+  <g fill="#f8eedb" opacity=".5">
+    <path d="M113 141c11-19 40-20 53-4 15-7 34 2 36 20H102c-1-8 4-13 11-16Z"/>
+    <path d="M329 188c7-12 25-13 33-2 10-5 23 1 24 13h-61c0-5 1-8 4-11Z"/>
+  </g>
+
+  <g fill="none" stroke="#6c4636" stroke-width="2" stroke-linecap="round" opacity=".45">
+    <path d="M414 128c7-8 15-8 22 0M440 115c5-5 10-5 15 0M470 127c4-4 8-4 12 0"/>
+  </g>
+
+  <path d="M-20 356c84-28 163-35 240-17 86 21 157 20 242-3 105-29 192-18 358 35v249H-20Z" fill="#d8b995" opacity=".38"/>
+  <g fill="#714639" opacity=".24">
+    <path d="M40 361c20-42 40-62 61-67 19 5 38 27 55 67ZM624 360c15-35 31-52 49-57 16 4 32 23 46 57Z"/>
+  </g>
+
+  <g transform="translate(620 245)" fill="url(#pagoda)">
+    <path d="M-46 190h92v7h-92zM-40 138h80v53h-80zM-34 94h68v45h-68zM-28 55h56v40h-56zM-21 20h42v36h-42z"/>
+    <path d="M-55 138h110l-8 12h-94zM-49 94h98l-7 11h-84zM-43 55h86l-6 10h-74zM-36 20h72l-5 9h-62zM-29-6h58l-5 10h-48z"/>
+    <path d="M-7-6h14v-25h-14z"/>
+    <path d="M-3-31h6v-13h-6z"/>
+    <path d="M-23 191V160h13v31zM10 191V160h13v31z" fill="#3d261f"/>
+    <path d="M-33 110h66M-27 125h54" stroke="#a8795f" stroke-width="1.5" opacity=".5"/>
+  </g>
+
+  <g transform="translate(310 346)">
+    <path d="M-260 138V22h520v116Z" fill="url(#wall)"/>
+    <path d="M-260 22h520v12h-520z" fill="#ad7055"/>
+    <g fill="#7b4435">
+      <path d="M-260 14h62v21h-62zM-180 14h62v21h-62zM-100 14h62v21h-62zM-20 14h62v21h-62zM60 14h62v21h-62zM140 14h62v21h-62zM220 14h40v21h-40z"/>
+    </g>
+    <path d="M-225 48V24h58v138h-58zM167 48V24h58v138h-58z" fill="#6f3e31"/>
+    <path d="M-239 24h86l-8-16h-70zM153 24h86l-8-16h-70z" fill="#4f2e26"/>
+    <g fill="#d9b48b" opacity=".55">
+      <path d="M-52 72h104v9H-52zM-52 92h104v5H-52z"/>
+    </g>
+    <path d="M-102 44h44v94h-44z" fill="#4d2d25"/>
+    <path d="M-94 54h28v84h-28z" fill="#3d251f"/>
+    <path d="M-138 56h14v22h-14zM-112 56h14v22h-14zM-86 56h14v22h-14zM58 56h14v22h-14zM84 56h14v22h-14zM110 56h14v22h-14z" fill="#d4976c" opacity=".38"/>
+    <path d="M-260 138h520" stroke="#4b2b22" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(114 454)">
+    <path d="M-38 0h76l-6 57h-64z" fill="#d96b42"/>
+    <path d="M-46 0h92v7h-92zM-30 10h60v4h-60zM-33 21h66v4h-66z" fill="#f1c477"/>
+    <path d="M-7 57h14v8h-14z" fill="#5e3a2c"/>
+    <circle cx="0" cy="36" r="8" fill="#f4e3bd" opacity=".7"/>
+  </g>
+  <g fill="#844d37" opacity=".7">
+    <path d="M85 510c-3-31 4-56 20-76 4 25 10 44 21 59-2-22 6-40 19-54-2 29 5 50 19 68 9 13 13 28 11 45Z"/>
+    <path d="M744 514c-3-25 4-45 17-61 4 21 9 36 18 49-2-18 5-32 16-44-2 24 5 41 16 55 7 10 10 22 8 35Z" opacity=".55"/>
+  </g>
+
+  <g fill="#f0d9b7" opacity=".5">
+    <ellipse cx="412" cy="551" rx="130" ry="3"/>
+    <ellipse cx="157" cy="568" rx="100" ry="2.5"/>
+  </g>
+  <rect width="800" height="600" fill="url(#grain)"/>
+</svg>

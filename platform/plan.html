@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 多人协同编辑路线、预算与出发清单。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>协同路线 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="plan">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+      <div class="container">
+        <div class="plan-topbar">
+          <a class="back-link" href="trips.html"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> 返回路线库</a>
+          <div class="plan-save-state"><span class="save-dot"></span><span id="save-state-label">已自动保存</span></div>
+        </div>
+
+        <header class="plan-head">
+          <div class="plan-head-main">
+            <div class="plan-title-line">
+              <span class="status-pill status-planning" id="plan-status">正在计划</span>
+              <span class="tag-chip is-source">满意度优先方案</span>
+            </div>
+            <h1 id="plan-title" class="display-lg">成都，绕进巷子吃四天</h1>
+            <p class="plan-meta" id="plan-meta">
+              <span><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>12月18日 – 12月21日</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>4天3晚</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>成都 · 四川</span>
+            </p>
+          </div>
+          <div class="plan-head-actions">
+            <div class="collab-status">
+              <div class="avatar-stack" id="plan-avatar-stack"></div>
+              <div><strong id="online-label">2 人在线</strong><span>一起编辑中</span></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-open="invite-dialog">
+              <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>邀请同伴
+            </button>
+            <a class="btn btn-ghost btn-sm" href="adjust.html">
+              <svg class="icon" aria-hidden="true"><use href="#icon-cloud-rain"></use></svg>行程有变
+            </a>
+            <button class="btn btn-primary btn-sm" type="button" data-action="share-plan">
+              <svg class="icon" aria-hidden="true"><use href="#icon-share"></use></svg>分享
+            </button>
+          </div>
+        </header>
+
+        <div class="plan-layout">
+          <div class="plan-main">
+            <div class="day-tabs-wrap">
+              <div class="day-tabs" id="day-tabs" role="tablist" aria-label="路线日期"></div>
+              <button class="add-day-btn" type="button" id="add-day-btn" aria-label="增加一天"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+            </div>
+
+            <div class="day-heading">
+              <div>
+                <p class="eyebrow" id="day-eyebrow">DAY 01 · 12月18日 周五</p>
+                <h2 id="day-title">抵达成都 · 老城慢游</h2>
+              </div>
+              <button class="btn btn-soft btn-sm" type="button" id="optimize-btn">
+                <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>帮我排顺一点
+              </button>
+            </div>
+            <div class="map-panel">
+              <div class="panel-head">
+                <h2>路线地图</h2>
+                <span class="panel-note">示意图 · 5 个地点</span>
+              </div>
+              <div class="map-board" aria-label="路线示意地图">
+                <svg class="map-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points="27,56 39,70 34,78 23,42 74,50" fill="none" stroke="#0b0d0c" stroke-width="0.5" stroke-dasharray="1.6 1.6"/>
+                </svg>
+                <span class="map-pin" style="left:27%;top:56%">1</span>
+                <span class="map-label" style="left:27%;top:62%">人民公园</span>
+                <span class="map-pin" style="left:39%;top:70%">2</span>
+                <span class="map-label" style="left:39%;top:76%">武侯祠</span>
+                <span class="map-pin is-food" style="left:34%;top:78%">3</span>
+                <span class="map-label" style="left:34%;top:84%">锦里</span>
+                <span class="map-pin" style="left:23%;top:42%">4</span>
+                <span class="map-label" style="left:23%;top:36%">宽窄巷子</span>
+                <span class="map-pin" style="left:74%;top:50%">5</span>
+                <span class="map-label" style="left:74%;top:44%">东郊记忆</span>
+              </div>
+              <div class="map-legend">
+                <span><i></i>景点</span>
+                <span><i class="is-food"></i>吃饭</span>
+                <span>虚线为当日建议路线</span>
+              </div>
+            </div>
+
+            <div class="timeline" id="timeline"></div>
+
+            <button class="add-activity-btn" type="button" data-open="activity-dialog">
+              <span><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></span>
+              <div><strong>再加一个安排</strong><small>景点、吃饭、交通，都可以放进来</small></div>
+            </button>
+
+            <div class="plan-note">
+              <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+              <p><strong>留白也是一种安排。</strong>每天不必塞满，给临时起意和路边的小店留一点时间。</p>
+            </div>
+          </div>
+
+          <aside class="plan-side" aria-label="路线辅助信息">
+            <section class="side-card budget-card">
+              <div class="side-card-head">
+                <h2>预算小账本</h2>
+                <button class="icon-btn" type="button" data-action="edit-budget" aria-label="编辑预算"><svg class="icon" aria-hidden="true"><use href="#icon-edit"></use></svg></button>
+              </div>
+              <div class="budget-body">
+                <div class="budget-ring" id="budget-ring" role="img" aria-label="预算分布环形图">
+                  <div><span>合计</span><strong id="budget-total">¥2,680</strong></div>
+                </div>
+                <ul class="budget-legend" id="budget-legend">
+                  <li><i class="dot-transport"></i><span>交通</span><strong>¥1,200</strong></li>
+                  <li><i class="dot-stay"></i><span>住宿</span><strong>¥800</strong></li>
+                  <li><i class="dot-food"></i><span>吃饭</span><strong>¥420</strong></li>
+                  <li><i class="dot-ticket"></i><span>门票</span><strong>¥260</strong></li>
+                </ul>
+              </div>
+              <p class="budget-foot">2 人合计 · 人均 <strong id="budget-per-person">¥1,340</strong></p>
+            </section>
+
+            <section class="side-card members-panel">
+              <div class="side-card-head">
+                <h2>同行的人 <span id="member-count-label">3</span></h2>
+                <button class="text-link small" type="button" data-open="invite-dialog">邀请</button>
+              </div>
+              <ul class="member-list" id="member-list"></ul>
+              <div class="collab-hint"><span class="live-dot"></span>改动会实时同步给所有同行者</div>
+            </section>
+
+            <section class="side-card checklist-card">
+              <div class="side-card-head">
+                <h2>出发前的小事</h2>
+                <span class="check-count" id="check-count">2 / 4</span>
+              </div>
+              <ul class="checklist" id="checklist"></ul>
+              <div class="check-progress"><i id="check-progress-bar" style="width:50%"></i></div>
+            </section>
+
+            <section class="side-note-card">
+              <span class="note-pin" aria-hidden="true"></span>
+              <p class="eyebrow">LOCAL NOTE</p>
+              <p id="plan-tip">12 月的成都湿冷，带一件防风外套。茶馆里坐久了会凉，记得点一杯热的茉莉花茶。</p>
+              <span class="note-sign">— 来自成都的本地朋友</span>
+            </section>
+          </aside>
+        </div>
+      </div>
+    
+  </main>
+
+  <div data-layout="footer"></div>
+
+<dialog class="modal" id="invite-dialog" aria-labelledby="invite-dialog-title">
+    <div class="modal-card modal-card-sm">
+      <button class="modal-close" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      <div class="modal-head">
+        <p class="eyebrow">BETTER TOGETHER</p>
+        <h2 id="invite-dialog-title">把同伴拉进这张路线</h2>
+        <p>拿到链接的人可以直接查看和编辑，不需要重新创建计划。</p>
+      </div>
+      <div class="invite-link-box">
+        <div class="invite-link-head"><span class="live-dot"></span>协作链接有效</div>
+        <div class="copy-row">
+          <input type="text" id="invite-link" value="https://shixing.travel/join/chengdu-4d" readonly aria-label="协作邀请链接">
+          <button class="btn btn-primary btn-sm" type="button" id="copy-invite-link">
+            <svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>复制链接
+          </button>
+        </div>
+      </div>
+      <div class="invite-permissions">
+        <div class="permission-row">
+          <span class="avatar avatar-teal">屿</span>
+          <div><strong>陈屿</strong><small>chenyu@example.com</small></div>
+          <span class="role-select">可编辑</span>
+        </div>
+        <button class="permission-row permission-add" type="button" data-action="invite-by-email">
+          <span class="avatar avatar-ghost"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></span>
+          <div><strong>邀请新的同伴</strong><small>通过链接加入，无需注册</small></div>
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </button>
+      </div>
+      <p class="invite-disclaimer"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>链接在本机生成，发给同伴即可一起编辑。</p>
+    </div>
+  </dialog>
+
+<dialog class="modal" id="activity-dialog" aria-labelledby="activity-dialog-title">
+    <div class="modal-card modal-card-sm">
+      <button class="modal-close" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      <div class="modal-head">
+        <p class="eyebrow">ADD TO DAY</p>
+        <h2 id="activity-dialog-title">给这天加一点什么？</h2>
+        <p id="activity-day-hint">正在编辑 Day 1。</p>
+      </div>
+      <form id="activity-form" class="modal-form">
+        <fieldset class="form-field">
+          <legend>安排类型</legend>
+          <div class="type-choices">
+            <label><input type="radio" name="type" value="spot" checked><span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>景点</span></label>
+            <label><input type="radio" name="type" value="food"><span><svg class="icon" aria-hidden="true"><use href="#icon-bowl"></use></svg>吃饭</span></label>
+            <label><input type="radio" name="type" value="transit"><span><svg class="icon" aria-hidden="true"><use href="#icon-train"></use></svg>交通</span></label>
+            <label><input type="radio" name="type" value="stay"><span><svg class="icon" aria-hidden="true"><use href="#icon-bed"></use></svg>住宿</span></label>
+          </div>
+        </fieldset>
+        <div class="form-row">
+          <label class="form-field">
+            <span>几点</span>
+            <input name="time" type="time" value="15:00" required>
+          </label>
+          <label class="form-field">
+            <span>名称</span>
+            <input name="title" type="text" placeholder="例如：去玉林路散步" maxlength="30" required autocomplete="off">
+          </label>
+        </div>
+        <label class="form-field">
+          <span>地点或备注 <em>选填</em></span>
+          <input name="note" type="text" placeholder="可以写地址、预约信息，或一点小提醒" maxlength="60" autocomplete="off">
+        </label>
+        <div class="modal-actions">
+          <p class="modal-hint">保存后会出现在当前这天的路线里。</p>
+          <button class="btn btn-primary" type="submit">加进路线 <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/plan.js" defer></script>
+</body>
+</html>

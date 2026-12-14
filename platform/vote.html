@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="拾行 AI — 成员对地点投票，系统统计支持度，并给出三套可比较的行程方案。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>投票与方案 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="vote">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">03 / DECIDE</p>
+          <h1 class="display-lg">投票之前，<br>先看清分歧。</h1>
+          <p class="page-lede">每个人手里的票都会算进支持度。系统再按预算、满意度和体验给出三套方案，选一套就能生成路线。</p>
+        </div>
+        <a class="btn btn-ghost" href="team.html">
+          修改偏好
+          <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>
+        </a>
+      </header>
+
+      <div class="panel-cols">
+        <section>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>地点投票 <small id="vote-summary">4 人参与</small></h2>
+              <span class="panel-note" id="vote-hint">按喜欢 / 必须安排 / 暂时保留 / 不感兴趣投票</span>
+            </div>
+            <div class="vote-list" id="vote-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>候选方案 <small>选一套生成路线</small></h2>
+              <span class="panel-note" id="proposal-note">三套方案都满足预算上限</span>
+            </div>
+            <div class="proposal-grid" id="proposal-grid"></div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel">
+            <div class="panel-head"><h2>投票进度</h2></div>
+            <div class="stat-row">
+              <div class="stat-box"><strong id="stat-voted">0</strong><span>我已投票</span></div>
+              <div class="stat-box"><strong id="stat-top">—</strong><span>支持率最高</span></div>
+              <div class="stat-box"><strong id="stat-split">0</strong><span>存在分歧</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>怎么算支持度</h2></div>
+            <ul class="analysis-list">
+              <li class="analysis-row"><b>01</b><div><strong>喜欢 = 1 票</strong><p>愿意去，但不是非去不可。</p></div></li>
+              <li class="analysis-row"><b>02</b><div><strong>必须安排 = 2 票</strong><p>优先级最高，路线会优先覆盖。</p></div></li>
+              <li class="analysis-row"><b>03</b><div><strong>暂时保留 = 0 票</strong><p>这次不去，但留在灵感库里。</p></div></li>
+              <li class="analysis-row is-warn"><b>04</b><div><strong>不感兴趣 = 减分</strong><p>支持度会下降，排路线时让位。</p></div></li>
+            </ul>
+          </div>
+
+          <div class="next-bar">
+            <div>
+              <p class="eyebrow">NEXT / ROUTE</p>
+              <strong>把方案变成逐日路线</strong>
+            </div>
+            <a class="btn btn-primary btn-sm" href="plan.html?id=chengdu" id="route-link">生成路线 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <noscript>
+    <div class="no-js-notice">拾行 AI 需要开启 JavaScript 才能使用页面交互。请允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/studio.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/vote.js" defer></script>
+</body>
+</html>

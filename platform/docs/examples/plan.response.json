@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "requestId": "req_plan_001",
+  "data": {
+    "id": "plan_quanzhou_001",
+    "title": "泉州，绕一圈",
+    "destination": "泉州",
+    "region": "福建",
+    "status": "planning",
+    "startDate": "2027-02-10",
+    "endDate": "2027-02-14",
+    "daysCount": 5,
+    "nights": 4,
+    "members": [
+      {
+        "id": "usr_001",
+        "name": "林之遥",
+        "role": "owner",
+        "online": true
+      }
+    ],
+    "budget": {
+      "currency": "CNY",
+      "transportCents": 0,
+      "stayCents": 0,
+      "foodCents": 0,
+      "ticketCents": 0,
+      "people": 2
+    },
+    "checklist": [
+      {
+        "id": "chk_id_card",
+        "label": "带好身份证",
+        "done": false
+      },
+      {
+        "id": "chk_power_bank",
+        "label": "充电宝充满电",
+        "done": false
+      }
+    ],
+    "days": [
+      {
+        "id": "day_001",
+        "date": "2027-02-10",
+        "title": "抵达与安顿",
+        "activities": [
+          {
+            "id": "act_001",
+            "time": "18:20",
+            "durationMinutes": 60,
+            "type": "food",
+            "title": "西街 · 吃一碗面线糊",
+            "note": "加一份醋肉，吃完沿街走回民宿。",
+            "location": "西街",
+            "tag": "刚加入",
+            "confirmed": false
+          }
+        ]
+      }
+    ],
+    "tip": "先把最想去的两三个地方放进来，其余的留到路上再决定。",
+    "createdAt": "2026-12-10T12:00:00+08:00",
+    "updatedAt": "2026-12-10T12:00:00+08:00"
+  },
+  "meta": {
+    "source": "mock",
+    "generatedAt": "2026-12-10T12:00:00+08:00"
+  }
+}

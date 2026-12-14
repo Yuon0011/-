@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f2f4ee">
-  <meta name="description" content="拾行 AI — 成员对地点投票，系统统计支持度，并给出三套可比较的行程方案。">
+  <meta name="description" content="成员对地点投票，根据团队偏好计算单日方案。">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <title>投票与方案 · 拾行 AI</title>
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -23,7 +23,7 @@
         <div>
           <p class="eyebrow">03 / DECIDE</p>
           <h1 class="display-lg">投票之前，<br>先看清分歧。</h1>
-          <p class="page-lede">每个人手里的票都会算进支持度。系统再按预算、满意度和体验给出三套方案，选一套就能生成路线。</p>
+          <p class="page-lede">必须安排、排除会影响单日规划。喜欢和保留只影响本页支持度，基础票数为示例。</p>
         </div>
         <a class="btn btn-ghost" href="team.html">
           修改偏好
@@ -36,18 +36,11 @@
           <div class="panel">
             <div class="panel-head">
               <h2>地点投票 <small id="vote-summary">4 人参与</small></h2>
-              <span class="panel-note" id="vote-hint">按喜欢 / 必须安排 / 暂时保留 / 不感兴趣投票</span>
+              <span class="panel-note" id="vote-hint">按喜欢 / 必须安排 / 暂时保留 / 排除投票</span>
             </div>
             <div class="vote-list" id="vote-list"></div>
           </div>
 
-          <div class="panel">
-            <div class="panel-head">
-              <h2>候选方案 <small>选一套生成路线</small></h2>
-              <span class="panel-note" id="proposal-note">三套方案都满足预算上限</span>
-            </div>
-            <div class="proposal-grid" id="proposal-grid"></div>
-          </div>
         </section>
 
         <aside>
@@ -64,19 +57,13 @@
             <div class="panel-head"><h2>怎么算支持度</h2></div>
             <ul class="analysis-list">
               <li class="analysis-row"><b>01</b><div><strong>喜欢 = 1 票</strong><p>愿意去，但不是非去不可。</p></div></li>
-              <li class="analysis-row"><b>02</b><div><strong>必须安排 = 2 票</strong><p>优先级最高，路线会优先覆盖。</p></div></li>
-              <li class="analysis-row"><b>03</b><div><strong>暂时保留 = 0 票</strong><p>这次不去，但留在灵感库里。</p></div></li>
-              <li class="analysis-row is-warn"><b>04</b><div><strong>不感兴趣 = 减分</strong><p>支持度会下降，排路线时让位。</p></div></li>
+              <li class="analysis-row"><b>02</b><div><strong>必须安排 = 2 票</strong><p>加入本次必去清单。</p></div></li>
+              <li class="analysis-row"><b>03</b><div><strong>暂时保留 = 0 票</strong><p>仅记录意见。</p></div></li>
+              <li class="analysis-row is-warn"><b>04</b><div><strong>排除 = 本次不去</strong><p>与成员必去冲突时需先协调。</p></div></li>
             </ul>
           </div>
 
-          <div class="next-bar">
-            <div>
-              <p class="eyebrow">NEXT / ROUTE</p>
-              <strong>把方案变成逐日路线</strong>
-            </div>
-            <a class="btn btn-primary btn-sm" href="plan.html?id=chengdu" id="route-link">生成路线 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
-          </div>
+          <div id="planner"></div>
         </aside>
       </div>
     </div>
@@ -94,6 +81,7 @@
   <script src="assets/js/shared/trip-store.js" defer></script>
   <script src="assets/js/shared/studio.js" defer></script>
   <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/services/planning.js" defer></script>
   <script src="assets/js/pages/vote.js" defer></script>
 </body>
 </html>

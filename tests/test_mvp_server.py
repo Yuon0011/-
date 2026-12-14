@@ -1,6 +1,7 @@
 import json
 import threading
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -50,6 +51,33 @@ class MVPServerTests(unittest.TestCase):
         status, data = self.get_json("/health")
         self.assertEqual(status, 200)
         self.assertEqual(data["status"], "ok")
+
+    def test_platform_assets_and_isolation(self):
+        for path in ("team.html", "vote.html", "plan.html", "assets/js/services/planning.js",
+                     "assets/css/product.css"):
+            with urlopen(self.base_url + "/platform/" + path, timeout=3) as response:
+                self.assertEqual(response.status, 200)
+                self.assertTrue(response.read())
+        for path in ("../web/index.html", "docs/api-contract.draft.md"):
+            with self.assertRaises(HTTPError) as ctx:
+                urlopen(self.base_url + "/platform/" + path, timeout=3)
+            with ctx.exception as error:
+                self.assertEqual(error.code, 404)
+
+    def test_algorithm_error_is_structured(self):
+        with patch("shixing_algorithms.mvp_server.plan_trip_json", side_effect=RuntimeError("internal")), self.assertLogs():
+            status, body = self.post_json("/api/plan", {})
+        self.assertEqual(status, 500)
+        self.assertEqual(body["error"]["code"], "PLANNING_ERROR")
+        self.assertNotIn("internal", str(body))
+
+    def test_infeasible_is_not_an_http_error(self):
+        payload = json.loads((ROOT / "examples/mvp_demo_request.json").read_text(encoding="utf-8"))
+        payload["constraints"]["budget"] = 0
+        status, body = self.post_json("/api/plan", payload)
+        self.assertEqual(status, 200)
+        self.assertFalse(body["success"])
+        self.assertTrue(body["diagnostics"]["failure_reason"])
 
     def test_index_page(self):
         with urlopen(self.base_url + "/", timeout=3) as response:

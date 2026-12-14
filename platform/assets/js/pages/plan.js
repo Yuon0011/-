@@ -6,6 +6,11 @@
   const U = SX.utils;
   const D = SX.data;
   const $ = U.$;
+  if (U.getParam('source') === 'algorithm') {
+    SX.planning.showResult(document.getElementById('main'));
+    document.getElementById('main').classList.add('result-ready');
+    return;
+  }
 
   const planId = U.getParam('id') || 'chengdu';
   const plan = SX.tripStore.getPlan(planId);

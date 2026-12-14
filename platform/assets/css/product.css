@@ -1498,3 +1498,11 @@
   background: rgba(255, 253, 248, 0.94);
   border-color: var(--ink);
 }
+/* Single-day planning */
+.algorithm-view #main:not(.result-ready) { visibility: hidden; }
+#day-form, #computed { display: grid; gap: 16px; margin-block: 20px; }
+#day-form label { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+#day-form input, #day-form select { padding:8px; border:1px solid currentColor; border-radius:6px; max-width:100%; }
+#computed { max-width:800px; margin-inline:auto; overflow-wrap:anywhere; }
+#computed .computed-stop { border-top:1px solid #ccc; padding-top:14px; }
+#computed h2 { margin-top:12px; }

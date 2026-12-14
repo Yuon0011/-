@@ -7,10 +7,9 @@
   const studio = SX.studio;
 
   const SHOW = ['renmin', 'wuhou', 'kuanzhai', 'panda', 'qingcheng', 'dongjiao', 'jiuyan', 'jianshe'];
-  const VOTE_LABELS = { like: '喜欢', must: '必须安排', hold: '暂时保留', no: '不感兴趣' };
+  const VOTE_LABELS = { like: '喜欢', must: '必须安排', hold: '暂时保留', no: '排除' };
 
   const voteList = U.$('#vote-list');
-  const proposalGrid = U.$('#proposal-grid');
 
   const renderVotes = () => {
     const state = studio.state();
@@ -50,33 +49,7 @@
     U.$('#stat-voted').textContent = String(voted);
     U.$('#stat-top').textContent = top ? `${top.support.score}%` : '—';
     U.$('#stat-split').textContent = String(split);
-    U.$('#vote-summary').textContent = `${4 + (voted ? 0 : 0)} 人参与 · 我已投 ${voted}`;
-  };
-
-  const renderProposals = () => {
-    const chosen = studio.state().chosen;
-    proposalGrid.innerHTML = studio.PROPOSALS.map((proposal) => `
-      <article class="proposal-card ${proposal.id === chosen ? 'is-chosen' : ''}" data-proposal="${proposal.id}">
-        <span class="proposal-tag">${proposal.tag}</span>
-        <h3>${U.escapeHTML(proposal.name)}</h3>
-        <p class="panel-note">${U.escapeHTML(proposal.desc)}</p>
-        <div class="proposal-metrics">
-          <div class="proposal-metric"><span>人均预算</span><strong>¥${proposal.budget}</strong></div>
-          <div class="proposal-metric"><span>行程天数</span><strong>${proposal.days} 天</strong></div>
-          <div class="proposal-metric"><span>覆盖地点</span><strong>${proposal.spots} 个</strong></div>
-          <div class="proposal-metric"><span>路上时间</span><strong>${proposal.transit} 分钟</strong></div>
-          <div class="proposal-metric"><span>满足度</span><strong>${proposal.satisfaction}%</strong></div>
-        </div>
-        <button class="btn ${proposal.id === chosen ? 'btn-primary' : 'btn-soft'} btn-sm" type="button" data-choose="${proposal.id}">
-          ${proposal.id === chosen ? '已选中这套' : '选中这套'}
-        </button>
-      </article>`).join('');
-
-    const current = studio.PROPOSALS.find((item) => item.id === chosen);
-    if (current) {
-      U.$('#proposal-note').textContent = `当前方案：${current.name} · 人均 ¥${current.budget}`;
-      U.$('#route-link').href = `plan.html?id=chengdu&proposal=${current.id}`;
-    }
+    U.$('#vote-summary').textContent = `示例票数 · 我已投 ${voted}`;
   };
 
   voteList.addEventListener('click', (event) => {
@@ -87,15 +60,5 @@
     renderVotes();
   });
 
-  proposalGrid.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-choose]');
-    if (!button) return;
-    studio.patch({ chosen: button.dataset.choose });
-    renderProposals();
-    const proposal = studio.PROPOSALS.find((item) => item.id === button.dataset.choose);
-    U.showToast(`已选「${proposal.name}」，可以生成路线了。`);
-  });
-
   renderVotes();
-  renderProposals();
 })();

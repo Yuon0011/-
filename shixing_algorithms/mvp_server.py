@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,9 @@ from .service import plan_trip_json
 
 
 DEFAULT_WEB_ROOT = Path(__file__).resolve().parents[1] / "web"
+PLATFORM = DEFAULT_WEB_ROOT.parent / "platform"
+STATIC_TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css",
+                ".js": "text/javascript", ".svg": "image/svg+xml"}
 MAX_BODY_BYTES = 2 * 1024 * 1024
 
 
@@ -43,6 +47,16 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802 - 标准库处理器要求的方法名
         path = urlsplit(self.path).path
+        if path.startswith("/platform/"):
+            relative = path.removeprefix("/platform/") or "team.html"
+            file = (PLATFORM / relative).resolve()
+            if (file.is_relative_to(PLATFORM) and file.suffix in STATIC_TYPES
+                    and (file.parent == PLATFORM or file.is_relative_to(PLATFORM / "assets"))
+                    and file.is_file()):
+                self._send_bytes(file.read_bytes(), STATIC_TYPES[file.suffix])
+            else:
+                self._error("NOT_FOUND", "资源不存在", 404)
+            return
         if path == "/health":
             self._send_json({"status": "ok", "service": "travel-planning-mvp"})
             return
@@ -86,7 +100,15 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
         if not isinstance(payload, dict):
             self._error("INVALID_REQUEST", "请求 JSON 顶层必须是对象", 400)
             return
-        result = plan_trip_json(payload)
+        try:
+            result = plan_trip_json(payload)
+        except OverflowError:
+            self._error("INVALID_REQUEST", "数值超出可处理范围", 400)
+            return
+        except Exception:
+            logging.exception("Planning failed")
+            self._error("PLANNING_ERROR", "算法服务暂时异常，请稍后重试", 500)
+            return
         status = 400 if "error" in result else 200
         self._send_json(result, status)
 
@@ -108,6 +130,7 @@ def create_server(host: str = "127.0.0.1", port: int = 8000, *, web_root: Path |
 
 def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
     server = create_server(host, port)
+    print(f"多人协作入口 http://{host}:{server.server_address[1]}/platform/team.html")
     print(f"旅游规划演示服务已启动: http://{host}:{server.server_address[1]}/")
     print("按 Ctrl+C 停止")
     try:

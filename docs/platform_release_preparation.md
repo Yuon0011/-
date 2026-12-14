@@ -10,7 +10,7 @@
 |---|---|---|
 |`integration/platform-planner`|`21f2c7d`|原有整合分支，保留不动|
 |`integration/platform-mvp-base`|`a3d75bd`|从 `3ca75c1` 正常 merge `b82425e`，使用 `--no-ff`|
-|`integration/platform-planner-release`|`e1efc64`|包含联调提交 `56a4012` 及本地准备报告|
+|`integration/platform-planner-release`|`56a4012` + 本地报告提交|功能联调提交为 `56a4012`；其后仅有本地审查文档提交|
 
 merge-tree 预演返回无冲突树 `c3a175fad1860c4239bbbc00a4ffbd5b23ed17c9`。实际 merge 无冲突。cherry-pick 无冲突，生成新提交 `56a4012`，没有改写原提交。
 
@@ -24,8 +24,8 @@ merge-tree 预演返回无冲突树 `c3a175fad1860c4239bbbc00a4ffbd5b23ed17c9`�
 原始 platform 固定提交包含 75 个文件。release 分支逐路径检查，75 个文件全部存在，没有缺失。基础分支的 `platform/` 子树与原始 `b82425e` 的子树完全相同。
 
 `56a4012`（release 分支的联调提交）相对基础分支只包含联调提交的 12 个文件。
-当前 release HEAD 是 `e1efc64`，它的父提交为 `56a4012`，额外只增加本报告；因此完整 HEAD
-差异是“12 个联调文件 + 1 个本地审查报告”，不把报告计入功能变更。
+其后仅增加本地审查文档提交；因此完整分支差异是“12 个联调文件 + 本地审查报告”，不把
+报告计入功能变更。报告提交的 SHA 会随本报告修订而变化，不能作为联调补丁标识。
 
 |路径|变化|
 |---|---|
@@ -74,7 +74,8 @@ merge-tree 预演返回无冲突树 `c3a175fad1860c4239bbbc00a4ffbd5b23ed17c9`�
 
 ## 推荐 PR
 
-建议的源分支是 `integration/platform-planner-release`（当前 HEAD `e1efc64`）。建议目标是与
+建议的源分支是 `integration/platform-planner-release`（功能联调提交 `56a4012`，其后仅有本地
+报告提交）。建议目标是与
 `integration/platform-mvp-base` 对应的共享基础分支。该目标目前只存在本地，团队共享基础
 分支后再创建 PR，可以让 PR 只显示 12 个联调文件；本地准备报告可单独保留或按团队审查
 要求处理。若团队决定先把双方基础历史合入 `main`，则以包含双方历史的 `main` 作为目标，
@@ -82,11 +83,11 @@ merge-tree 预演返回无冲突树 `c3a175fad1860c4239bbbc00a4ffbd5b23ed17c9`�
 
 ## 最后一次只读核验
 
-- 当前真实 release HEAD：`e1efc648bd5defd79daae07c98940c3aa328333d`；`56a4012` 是其父提交和实际联调提交，报告此前将父提交误写成 HEAD，现已修正。
+- 核验开始时真实 release HEAD 为 `e1efc648bd5defd79daae07c98940c3aa328333d`；其父提交 `56a4012` 才是实际联调提交。随后本报告再次修订，只会新增文档提交；功能补丁标识仍固定为 `56a4012`。
 - `21f2c7d` 与 `56a4012` 的 stable patch-id 均为 `f5497c7cf3ea8cb732821a1fff5b9b8b0f92c958`，cherry-pick 补丁内容一致。
 - `b82425e` 和 `3ca75c1` 均是 `integration/platform-mvp-base@a3d75bd` 的祖先。实际存在的分支名是 `integration/platform-mvp-base`；没有另建 `integration/platform-planner-base`。
 - `integration/platform-mvp-base` 的两个父提交正是 `3ca75c1` 与 `b82425e`；release 的功能父提交正是 `56a4012`。
-- `56a4012` 相对基础分支的功能差异恰为 12 个文件；当前 HEAD 的第 13 个差异仅是本报告。
+- `56a4012` 相对基础分支的功能差异恰为 12 个文件；分支其后的第 13 个差异仅是本报告。
 - `alns.py`、`evaluator.py`、`exhaustive.py`、`joint_selection.py`、`planner.py`、`preferences.py`、`route_optimization.py`、`service.py` 的基础分支与 release Git blob 全部一致。
 - 工作区没有已跟踪文件修改或删除；原先未跟踪的 `docs/github_integration_release.md` 仍存在且未被纳入提交。
 - Edge 测试状态保持如实记录：此前同一代码版本通过；本轮环境未能复跑，不能视为本轮复测通过。

@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "placeId": "wuhou",
+        "name": "武侯祠",
+        "city": "成都",
+        "category": "人文",
+        "tags": [
+          "三国",
+          "红墙竹影",
+          "园林"
+        ],
+        "mention": "武侯祠",
+        "needsReview": true,
+        "priceCents": 5000,
+        "recommendedDurationMinutes": 120
+      },
+      {
+        "placeId": "jinli",
+        "name": "锦里古街",
+        "city": "成都",
+        "category": "人文",
+        "tags": [
+          "灯笼",
+          "街巷",
+          "小吃"
+        ],
+        "mention": "锦里",
+        "needsReview": true,
+        "priceCents": null,
+        "recommendedDurationMinutes": null
+      },
+      {
+        "placeId": "renmin",
+        "name": "人民公园 · 鹤鸣茶社",
+        "city": "成都",
+        "category": "休闲",
+        "tags": [
+          "茶馆",
+          "园林",
+          "盖碗茶"
+        ],
+        "mention": "鹤鸣茶社",
+        "needsReview": true,
+        "priceCents": null,
+        "recommendedDurationMinutes": null
+      }
+    ],
+    "total": 3,
+    "text": "先去武侯祠，门票50元，游玩2小时。再逛锦里，最后到鹤鸣茶社喝茶。",
+    "inputType": "text",
+    "warnings": []
+  },
+  "meta": {
+    "source": "mock",
+    "generatedAt": "2026-12-17T16:16:21+08:00",
+    "engine": "local"
+  },
+  "requestId": "req_ai_example"
+}

@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "requestId": "req_places_001",
+  "data": {
+    "items": [
+      {
+        "id": "place_tea_house",
+        "name": "人民公园 · 鹤鸣茶社",
+        "city": "成都",
+        "categories": ["city", "culture"],
+        "summary": "竹椅一摆，盖碗茶一冲。成都的下午，就该在这里被浪费掉。",
+        "location": {
+          "lat": 30.6574,
+          "lng": 104.0551,
+          "distanceKm": 1.2
+        },
+        "rating": 4.8,
+        "recommendedDurationMinutes": 120,
+        "priceCents": 1800,
+        "tags": ["本地人常去"],
+        "image": "assets/img/feature-tea.svg"
+      },
+      {
+        "id": "place_qingcheng",
+        "name": "青城山",
+        "city": "成都",
+        "categories": ["nature"],
+        "summary": "青城天下幽。前山访道观，后山听水声，各自安静。",
+        "location": {
+          "lat": 30.902,
+          "lng": 103.568,
+          "distanceKm": 68
+        },
+        "rating": 4.7,
+        "recommendedDurationMinutes": 360,
+        "priceCents": 8000,
+        "tags": [],
+        "image": "assets/img/spot-mountain.svg"
+      }
+    ],
+    "total": 2
+  },
+  "meta": {
+    "source": "mock",
+    "generatedAt": "2026-12-10T12:00:00+08:00"
+  }
+}

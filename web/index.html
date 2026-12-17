@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旅游规划演示</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { margin: 0; color: #1e293b; background: #f1f5f9; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 6px; } h2 { margin-top: 0; font-size: 1.1rem; }
+    .muted { color: #64748b; }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin: 14px 0; box-shadow: 0 2px 12px #0f172a12; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: .92rem; }
+    input, select, button { font: inherit; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; }
+    button { background: #2563eb; color: #fff; border: 0; cursor: pointer; margin-top: 14px; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { background: #e0f2fe; border-radius: 999px; padding: 6px 10px; font-size: .88rem; }
+    .error { color: #b91c1c; background: #fee2e2; padding: 10px; border-radius: 7px; }
+    .success { color: #166534; background: #dcfce7; padding: 10px; border-radius: 7px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+    .metric { font-size: 1.25rem; font-weight: 700; }
+    ul { padding-left: 22px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>旅游规划演示</h1>
+  <p class="muted">本页面使用人工构造的多人旅行示例数据，不抓取外部数据。后端调用现有核心算法。</p>
+
+  <section class="card">
+    <h2>旅行成员与偏好</h2>
+    <div id="members" class="chips"></div>
+    <p class="muted">示例成员偏好会用于计算景点和餐厅效用；候选地点、价格和交通矩阵固定在演示数据中。</p>
+  </section>
+
+  <section class="card">
+    <h2>规划条件</h2>
+    <form id="plan-form">
+      <div class="grid">
+        <label>预算（分）<input id="budget" type="number" min="0" step="1" value="4000"></label>
+        <label>出发时间（分钟）<input id="start-time" type="number" min="0" step="1" value="0"></label>
+        <label>结束时间（分钟）<input id="end-by" type="number" min="0" step="1" value="200"></label>
+        <label>最少景点数<input id="min-attractions" type="number" min="0" step="1" value="1"></label>
+        <label>最少餐厅数<input id="min-restaurants" type="number" min="0" step="1" value="1"></label>
+        <label>算法<select id="method"><option value="alns">ALNS</option><option value="greedy">贪心</option><option value="2opt">2-opt</option><option value="exhaustive">穷举</option></select></label>
+        <label>目标<select id="objective"><option value="min">最低成员满意度</option><option value="mean">平均满意度</option></select></label>
+        <label>必去地点（逗号分隔）<input id="required" placeholder="例如 museum"></label>
+        <label>排斥地点（逗号分隔）<input id="excluded" placeholder="例如 cafe"></label>
+      </div>
+      <button id="submit" type="submit">生成旅行方案</button>
+    </form>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <h2>规划结果</h2>
+    <div id="summary"></div>
+    <div id="details"></div>
+  </section>
+</main>
+<script>
+  // 明确标记：以下均为演示用人工数据，与 examples/mvp_demo_request.json 对应。
+  const nodes = ["hotel", "museum", "park", "food", "cafe"];
+  const makeMatrix = (base, step) => Object.fromEntries(nodes.map((source, i) => [
+    source, Object.fromEntries(nodes.filter(target => target !== source).map(target => [
+      target, base + Math.abs(i - nodes.indexOf(target)) * step
+    ]))
+  ]));
+  const DEFAULT_REQUEST = {
+    members: [
+      { id: "alice", weights: { culture: .9, nature: .6, food: .3 } },
+      { id: "bob", weights: { culture: .3, nature: .7, food: .9 } }
+    ],
+    places: [
+      { id: "museum", kind: "attraction", features: { culture: .95, nature: .2, food: .1 }, ticket_prices: [1000, 500], duration: 30, opens: 0, closes: 200 },
+      { id: "park", kind: "attraction", features: { culture: .2, nature: .9, food: .1 }, ticket_prices: [200, 200], duration: 20, opens: 0, closes: 200 },
+      { id: "food", kind: "restaurant", features: { culture: .1, nature: .2, food: .95 }, meal_price: 700, diners: 2, duration: 30, opens: 50, closes: 150 },
+      { id: "cafe", kind: "restaurant", features: { culture: .2, nature: .3, food: .7 }, meal_price: 400, diners: 2, duration: 20, opens: 0, closes: 200 }
+    ],
+    route: { start_id: "hotel", end_id: "hotel", start_time: 0, end_by: 200 },
+    travel: { times: makeMatrix(10, 3), costs: makeMatrix(100, 50) },
+    constraints: { budget: 4000, min_attractions: 1, min_restaurants: 1, required: [], excluded: [] },
+    algorithm: { method: "alns", objective: "min", seed: 7, max_iterations: 30, time_limit: 2 }
+  };
+
+  const escape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+  const splitIds = value => value.split(",").map(x => x.trim()).filter(Boolean);
+  const money = value => value == null ? "—" : `${value} 分`;
+  document.getElementById("members").innerHTML = DEFAULT_REQUEST.members.map(member =>
+    `<span class="chip"><b>${escape(member.id)}</b>：${Object.entries(member.weights).map(([k,v]) => `${escape(k)} ${v}`).join(" / ")}</span>`
+  ).join("");
+
+  function render(data) {
+    const result = document.getElementById("result");
+    result.hidden = false;
+    if (!data.success) {
+      const error = data.error || data.diagnostics || { message: "没有找到可行方案" };
+      document.getElementById("summary").innerHTML = `<div class="error">规划失败：${escape(error.message || error.failure_reason || "请检查输入")}</div>`;
+      document.getElementById("details").innerHTML = "";
+      return;
+    }
+    const sat = data.satisfaction;
+    const c = data.costs;
+    document.getElementById("summary").innerHTML = `
+      <div class="success">规划成功，约束满足：${data.constraints.satisfied ? "是" : "否"}</div>
+      <div class="grid">
+        <div>平均满意度<div class="metric">${sat.average.toFixed(4)}</div></div>
+        <div>最低成员满意度<div class="metric">${sat.minimum.toFixed(4)}</div></div>
+        <div>总费用<div class="metric">${money(c.total)}</div></div>
+        <div>路线时间<div class="metric">${data.route.travel_time} 分钟</div></div>
+      </div>`;
+    const visits = data.route.visits.map(v => `<tr><td>${escape(v.place_id)}</td><td>${v.arrival}</td><td>${v.waiting}</td><td>${v.start}</td><td>${v.departure}</td></tr>`).join("");
+    const members = sat.members.map(m => `<tr><td>${escape(m.member_id)}</td><td>${m.satisfaction.toFixed(4)}</td></tr>`).join("");
+    const reasons = data.recommendation_reasons.map(reason => `<li>${escape(reason)}</li>`).join("");
+    document.getElementById("details").innerHTML = `
+      <h3>推荐地点</h3><p>景点：${data.recommendations.attractions.map(escape).join("、") || "无"}<br>餐厅：${data.recommendations.restaurants.map(escape).join("、") || "无"}</p>
+      <h3>路线顺序</h3><p>${data.route.order.map(escape).join(" → ")}</p>
+      <table><thead><tr><th>地点</th><th>到达</th><th>等待</th><th>开始</th><th>离开</th></tr></thead><tbody>${visits}</tbody></table>
+      <h3>费用明细</h3><p>门票 ${money(c.attraction)}；餐饮 ${money(c.dining)}；交通 ${money(c.transport)}；总计 <b>${money(c.total)}</b>。</p>
+      <h3>成员满意度</h3><table><thead><tr><th>成员</th><th>满意度</th></tr></thead><tbody>${members}</tbody></table>
+      <h3>推荐理由</h3><ul>${reasons}</ul>`;
+  }
+
+  document.getElementById("plan-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = document.getElementById("submit");
+    button.disabled = true; button.textContent = "规划中…";
+    const payload = JSON.parse(JSON.stringify(DEFAULT_REQUEST));
+    payload.constraints.budget = Number(document.getElementById("budget").value);
+    payload.route.start_time = Number(document.getElementById("start-time").value);
+    payload.route.end_by = Number(document.getElementById("end-by").value);
+    payload.constraints.min_attractions = Number(document.getElementById("min-attractions").value);
+    payload.constraints.min_restaurants = Number(document.getElementById("min-restaurants").value);
+    payload.constraints.required = splitIds(document.getElementById("required").value);
+    payload.constraints.excluded = splitIds(document.getElementById("excluded").value);
+    payload.algorithm.method = document.getElementById("method").value;
+    payload.algorithm.objective = document.getElementById("objective").value;
+    try {
+      const response = await fetch("/api/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      render(await response.json());
+    } catch (error) {
+      render({ success: false, error: { message: `无法连接后端：${error.message}` } });
+    } finally {
+      button.disabled = false; button.textContent = "生成旅行方案";
+    }
+  });
+</script>
+</body>
+</html>

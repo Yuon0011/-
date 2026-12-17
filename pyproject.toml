@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shixing-algorithms"
+version = "0.1.0"
+description = "旅游AI项目核心算法模块"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["shixing_algorithms*", "shixing_ai*"]
+
+[tool.setuptools.package-data]
+shixing_ai = ["knowledge.json"]

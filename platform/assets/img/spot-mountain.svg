@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">青城山云雾插画</title>
+  <desc id="desc">层叠的青山被薄雾分开，一条石阶穿过树林通向山顶的道观。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce8de"/>
+      <stop offset="1" stop-color="#b7cfc1"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9bb7a5"/>
+      <stop offset="1" stop-color="#789888"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f907c"/>
+      <stop offset="1" stop-color="#4d7261"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#355f4f"/>
+      <stop offset="1" stop-color="#23493d"/>
+    </linearGradient>
+    <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".7" fill="#183b32" opacity=".1"/>
+      <circle cx="13" cy="14" r=".5" fill="#fffdf8" opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <circle cx="151" cy="92" r="52" fill="#f0d791" opacity=".55"/>
+
+  <path d="M-20 287c98-104 176-147 263-119 65 21 106 12 155-37 60-60 122-69 197-30 67 35 127 36 225 8v199H-20Z" fill="url(#m1)"/>
+  <path d="M-20 333c98-84 183-117 260-89 71 26 124 16 172-29 58-55 117-59 188-17 62 37 123 37 220 4v178H-20Z" fill="url(#m2)"/>
+  <path d="M-20 421c100-64 196-82 288-54 91 28 164 19 234-24 66-40 127-36 197 8 39 23 74 31 121 25v144H-20Z" fill="url(#m3)"/>
+
+  <g fill="#eef3e9" opacity=".5">
+    <path d="M-20 332c75-35 145-42 214-19 66 22 122 24 180 2 70-27 147-21 252 23-93-11-165-4-219 17-71 27-138 28-206 6-66-22-142-22-221-2ZM70 236c77-30 144-29 205 4 63 34 127 34 199 4 55-22 108-18 164 12-68-10-123-3-165 18-61 30-121 31-183 2-55-26-127-35-220-40Z"/>
+  </g>
+
+  <g transform="translate(602 206)">
+    <path d="M-44 76V39l22-18 22 17 2 38Z" fill="#f4efdf"/>
+    <path d="m-55 41 34-31 37 27-5 9-31-21-28 24Z" fill="#9a5539"/>
+    <path d="M-35 57h12v19h-12z" fill="#6d8b78"/>
+    <path d="M-47 76h94" stroke="#244b3e" stroke-width="2" opacity=".4"/>
+    <path d="M-60 18c4-8 10-11 18-11M39 28c6-5 12-6 18-3" fill="none" stroke="#fffdf7" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+  </g>
+
+  <path d="M244 520c23-42 47-77 75-104 30-29 61-47 88-72 33-31 53-61 68-96" fill="none" stroke="#d9c399" stroke-width="25" stroke-linecap="round" opacity=".8"/>
+  <path d="M244 520c23-42 47-77 75-104 30-29 61-47 88-72 33-31 53-61 68-96" fill="none" stroke="#bda479" stroke-width="2" stroke-dasharray="7 9" opacity=".55"/>
+  <g fill="none" stroke="#e9dfc6" stroke-width="2" opacity=".6">
+    <path d="M281 460h40M318 414h38M366 367h35M411 327h30M459 283h28"/>
+  </g>
+
+  <g fill="#1f4639">
+    <path d="M74 465c-4-50 0-86 14-117 4 38 12 68 26 91-3-33 6-59 22-79-2 41 6 72 23 98 12 19 17 42 15 70Z"/>
+    <path d="M157 498c-3-33 4-58 18-76 4 24 10 43 20 58-2-21 6-37 18-50-2 27 5 47 18 64 9 12 12 27 10 45Z" opacity=".8"/>
+    <path d="M701 466c-4-43 3-75 20-96 3 30 10 53 21 70-2-25 6-44 19-58-1 31 6 55 19 74 10 14 14 31 12 49Z" opacity=".85"/>
+    <path d="M766 491c-3-29 4-51 17-66 3 21 9 37 18 50-2-18 5-32 16-42-1 23 5 41 16 55 8 10 10 23 8 37Z" opacity=".6"/>
+  </g>
+  <g fill="#83a58c" opacity=".65">
+    <path d="M100 389c-24-18-33-41-26-67 23 10 35 32 36 67ZM185 422c-17-18-21-36-12-55 18 11 24 29 20 54ZM720 397c-20-20-24-42-13-64 20 14 25 35 21 64Z"/>
+  </g>
+
+  <g fill="#e7eedf" opacity=".4">
+    <path d="M0 459c80-23 149-21 208 7 55 26 108 26 158 2 64-30 126-27 193 8 64 34 131 36 241 6v38H0Z"/>
+  </g>
+  <rect width="800" height="520" fill="url(#grain)"/>
+</svg>

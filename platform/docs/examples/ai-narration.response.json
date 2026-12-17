@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "requestId": "req_ai_001",
+  "data": {
+    "text": "今天不赶路。先在人民公园把一杯茶喝到没味，再慢慢绕去武侯祠看竹影。",
+    "highlights": ["盖碗茶", "红墙竹影"],
+    "sources": []
+  },
+  "meta": {
+    "source": "mock",
+    "generatedAt": "2026-12-10T12:00:00+08:00"
+  }
+}

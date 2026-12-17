@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">武侯祠红墙竹影插画</title>
+  <desc id="desc">一面长长的红墙，青瓦屋檐，竹影落在墙上，墙边有一条石径。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7e3cf"/>
+      <stop offset="1" stop-color="#d9cfb2"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7583d"/>
+      <stop offset="1" stop-color="#92402e"/>
+    </linearGradient>
+    <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".7" fill="#183b32" opacity=".1"/>
+      <circle cx="13" cy="14" r=".6" fill="#fffdf8" opacity=".2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <circle cx="659" cy="86" r="65" fill="#eecb80" opacity=".35"/>
+
+  <path d="M0 122h800v304H0z" fill="url(#wall)"/>
+  <path d="M0 122h800v15H0z" fill="#7e3629" opacity=".55"/>
+  <path d="M0 408h800v18H0z" fill="#6f3227" opacity=".45"/>
+
+  <path d="M-20 122 44 80h712l64 42Z" fill="#344c42"/>
+  <path d="M-20 100 42 48h716l62 52Z" fill="#263d35"/>
+  <path d="m-20 100 62-52h716l62 52-8 10-61-45H49L-12 110Z" fill="#5e7566" opacity=".65"/>
+  <path d="M-20 121h840" stroke="#1f352d" stroke-width="5"/>
+  <g fill="#1f352d">
+    <circle cx="56" cy="74" r="6"/><circle cx="744" cy="74" r="6"/>
+  </g>
+
+  <g opacity=".55" fill="#522a23">
+    <path d="M117 131c36 72 32 151 22 277h-18c10-126 13-204-23-277ZM670 131c-28 73-24 156-18 277h18c-6-121-8-204 19-277ZM294 131c13 99 10 193 6 277h-12c4-84 7-179-6-277Z"/>
+    <path d="M384 131c-36 78-34 166-26 277h20c-8-111-5-199 27-277ZM536 131c29 68 27 162 19 277h-18c8-115 9-209-19-277Z"/>
+  </g>
+  <g opacity=".34" fill="#f3d4be">
+    <path d="M155 159c18 17 22 40 13 70-9-25-15-48-13-70ZM464 175c14 16 16 36 8 60-7-22-10-42-8-60Z"/>
+  </g>
+
+  <g fill="#356047" opacity=".9">
+    <path d="M736 520V185c0-44 15-71 45-83-12 31-16 59-12 86 8-43 28-69 60-78-23 27-35 56-36 88 8-25 22-41 43-48-18 23-25 44-22 62 6-17 18-27 35-30-15 17-21 34-18 52 7-12 17-19 31-22-12 14-16 29-12 45 6-9 14-14 25-16-9 11-12 22-9 34 4 17 5 47 4 92v153Z"/>
+    <path d="M703 520V237c0-36 12-57 36-66-10 25-13 48-10 70 6-35 23-56 49-63-19 22-29 46-29 72 7-20 18-33 34-39-14 19-20 36-18 51 5-14 15-22 28-24-12 14-17 28-15 43 6-10 14-16 25-18-10 12-13 24-10 37 5-8 12-12 20-13-7 9-9 18-7 28 3 14 4 39 3 76v58Z"/>
+  </g>
+  <g fill="#527a58" opacity=".55">
+    <path d="M776 198c-23-12-35-30-36-54 24 7 38 24 41 52ZM723 262c-18-10-26-24-25-42 18 6 28 19 29 40ZM785 314c-20-8-31-21-33-40 20 4 33 16 37 35Z"/>
+  </g>
+
+  <path d="M0 468c128-26 230-29 336-8 114 22 204 19 296-7 68-19 125-16 168 2v65H0Z" fill="#c3b291"/>
+  <path d="M0 489c125-18 234-17 339 3 102 19 194 15 284-8 66-17 126-13 177 8v28H0Z" fill="#b09f7c" opacity=".6"/>
+  <g fill="#8c7b5d" opacity=".32">
+    <ellipse cx="192" cy="470" rx="80" ry="5"/><ellipse cx="584" cy="486" rx="90" ry="4"/>
+  </g>
+
+  <g transform="translate(58 302)">
+    <path d="M0 148h110l-9 24H12Z" fill="#d5c7a9"/>
+    <path d="M20 35h64l8 109H12Z" fill="#8e8170" opacity=".75"/>
+    <path d="M13 35h80v10H13z" fill="#6f6354"/>
+    <path d="M53 12h6v23h-6z" fill="#5e5446" opacity=".55"/>
+  </g>
+
+  <g fill="#e8c37e" opacity=".6">
+    <circle cx="313" cy="193" r="2.4"/><circle cx="468" cy="275" r="2"/><circle cx="676" cy="339" r="2.5"/>
+  </g>
+  <rect width="800" height="520" fill="url(#grain)"/>
+</svg>

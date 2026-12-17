@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 500" role="img" aria-labelledby="title desc">
+  <title id="title">成都街巷与盖碗茶插画</title>
+  <desc id="desc">老茶馆的竹椅与木桌摆在街边，屋檐下挂着灯笼，远处是一棵大树。</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0e3ca"/>
+      <stop offset="1" stop-color="#dfcaa8"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7e3d2"/>
+      <stop offset="1" stop-color="#f4ead3"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r=".7" fill="#183b32" opacity=".1"/>
+      <circle cx="12" cy="13" r=".6" fill="#fffdf8" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="620" height="500" fill="url(#sky)"/>
+  <circle cx="503" cy="93" r="53" fill="#e8b36d" opacity=".72"/>
+  <path d="M0 150h620v250H0z" fill="url(#wall)"/>
+  <path d="M0 150h620v11H0z" fill="#b98b60" opacity=".6"/>
+  <g fill="#7b9b83" opacity=".55">
+    <path d="M28 163c30-34 57-44 81-30 18-37 49-48 85-29 26-19 50-14 73 15Z"/>
+    <path d="M459 162c13-42 38-64 76-66 31 2 52 22 61 66Z"/>
+  </g>
+
+  <g transform="translate(0 95)">
+    <path d="M-20 54h660v-11L579 6H-2Z" fill="#4a3428"/>
+    <path d="M-20 54h660v-11L579 6H-2Z" fill="#634838" opacity=".45"/>
+    <path d="M-2 43h581" stroke="#a57c5f" stroke-width="2" opacity=".4"/>
+    <g fill="#3f2d24">
+      <path d="M50 7h14v47H50zM117 7h14v47h-14zM184 7h14v47h-14zM251 7h14v47h-14zM318 7h14v47h-14zM385 7h14v47h-14zM452 7h14v47h-14zM519 7h14v47h-14z"/>
+    </g>
+  </g>
+
+  <g transform="translate(89 256)">
+    <path d="M0 70V14h136v56" fill="#e9d7b8"/>
+    <path d="M-9 15h154v9H-9z" fill="#8b5e3e"/>
+    <path d="M0 70h136v13H0z" fill="#bf9a70"/>
+    <rect x="14" y="33" width="46" height="37" fill="#7d9c89"/>
+    <rect x="78" y="33" width="44" height="37" fill="#7d9c89"/>
+    <path d="M37 33v37M14 50h46M100 33v37M78 50h44" stroke="#587263" stroke-width="1.7" opacity=".7"/>
+    <path d="M-17 24h72M60 24h72" stroke="#a47a52" stroke-width="3"/>
+    <path d="M14 24v-9h33v9M88 24v-9h32v9" fill="#f6ebd2" stroke="#a47a52" stroke-width="2"/>
+    <text x="24" y="16" fill="#7d5b3e" font-family="Noto Serif SC, serif" font-size="6" letter-spacing="1">鹤鸣茶社</text>
+  </g>
+
+  <g fill="#bb5d3e">
+    <ellipse cx="353" cy="82" rx="18" ry="22"/>
+    <path d="M335 82h36M353 60v-9" stroke="#6b4632" stroke-width="2"/>
+    <path d="M341 103v9M365 103v9" stroke="#af4f33" stroke-width="2"/>
+  </g>
+  <g fill="#e8c37d">
+    <circle cx="353" cy="82" r="4"/>
+  </g>
+
+  <g transform="translate(263 323)">
+    <ellipse cx="0" cy="91" rx="100" ry="13" fill="#9e7f5a" opacity=".16"/>
+    <path d="M-94 51V27h188v24" fill="none" stroke="#7d5a3e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-94 52h188" stroke="#a97d57" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-84 51v36M84 51v36" stroke="#6f5038" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(-42 0)">
+      <path d="M-23 50c-2-20 5-31 23-31s25 11 23 31Z" fill="#f2e9d7" stroke="#557a68" stroke-width="1.5"/>
+      <path d="M-27 50h54" stroke="#557a68" stroke-width="2"/>
+      <path d="M-16 19c5-5 27-5 32 0" fill="none" stroke="#557a68" stroke-width="1.5"/>
+      <path d="M-2 13h4v6h-4z" fill="#557a68"/>
+      <path d="M-12 55c3 5 23 5 26 0" fill="none" stroke="#557a68" stroke-width="1.5"/>
+      <ellipse cx="1" cy="58" rx="25" ry="4" fill="#f7f1e4"/>
+    </g>
+    <g transform="translate(48 7) scale(.86)">
+      <path d="M-23 50c-2-20 5-31 23-31s25 11 23 31Z" fill="#f2e9d7" stroke="#557a68" stroke-width="1.5"/>
+      <path d="M-27 50h54" stroke="#557a68" stroke-width="2"/>
+      <path d="M-16 19c5-5 27-5 32 0" fill="none" stroke="#557a68" stroke-width="1.5"/>
+      <path d="M-2 13h4v6h-4z" fill="#557a68"/>
+      <ellipse cx="1" cy="58" rx="25" ry="4" fill="#f7f1e4"/>
+    </g>
+    <g transform="translate(-123 22)">
+      <path d="M-28 37v-31h10v31M18 37v-31h10v31M-28 6h56" fill="none" stroke="#8a6748" stroke-width="3"/>
+      <path d="M-45 38h91v8h-91z" fill="#b9895f"/>
+    </g>
+    <g transform="translate(129 25)">
+      <path d="M-28 37v-31h10v31M18 37v-31h10v31M-28 6h56" fill="none" stroke="#8a6748" stroke-width="3"/>
+      <path d="M-45 38h91v8h-91z" fill="#b9895f"/>
+    </g>
+  </g>
+
+  <g fill="#315845" opacity=".85">
+    <path d="M536 176c-6-66 2-111 22-144 5 45 13 81 28 110-5-48 6-86 28-118 1 50 7 91 24 121-3-35 6-61 23-82-3 54 6 87 28 120 13 20 18 46 16 82Z"/>
+  </g>
+  <g fill="#6f9075" opacity=".7">
+    <path d="M520 188c-22-11-35-27-39-49 22 5 36 20 42 43ZM573 141c20-17 39-22 58-14-11 21-29 30-54 29ZM549 224c-19-4-32-14-39-30 19 0 32 9 41 26Z"/>
+  </g>
+
+  <path d="M-20 472c105-28 196-32 276-13 84 20 160 19 238-2 57-15 108-9 146 8v55H-20Z" fill="#cdb794"/>
+  <path d="M-20 493c97-18 184-19 264-4 87 16 167 16 247 1 52-10 102-4 149 12v18H-20Z" fill="#bda47f" opacity=".55"/>
+  <g fill="#8e7b5d" opacity=".35">
+    <ellipse cx="173" cy="461" rx="66" ry="5"/><ellipse cx="470" cy="481" rx="74" ry="4"/>
+  </g>
+  <rect width="620" height="500" fill="url(#grain)"/>
+</svg>

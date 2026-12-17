@@ -1,0 +1,282 @@
+/* 导览：按兴趣与讲解长度生成文本，带语音播报进度和现场提问。 */
+(() => {
+  'use strict';
+
+  const SX = window.SX;
+  const U = SX.utils;
+  const studio = SX.studio;
+
+  const PLACES = {
+    wuhou: { img: 'assets/img/spot-temple.svg', alt: '武侯祠红墙与竹影的插画' },
+    renmin: { img: 'assets/img/spot-tea.svg', alt: '人民公园茶社的插画' },
+    panda: { img: 'assets/img/spot-panda.svg', alt: '竹林里的大熊猫插画' },
+    dongjiao: { img: 'assets/img/spot-industrial.svg', alt: '东郊记忆红砖厂房的插画' },
+  };
+
+  const MODE_LABEL = { short: '简短', standard: '标准', deep: '深度' };
+  const fromPlan = new URLSearchParams(location.search).get('source') === 'algorithm';
+  let stops = Object.keys(PLACES);
+  if (fromPlan) {
+    try {
+      const result = JSON.parse(sessionStorage.getItem('planning.singleDay.v1'));
+      if (!result?.success || !result.constraints?.satisfied || !result.route.order.length ||
+          !result.route.order.every(id => studio.place(id))) throw Error();
+      stops = result.route.order;
+      U.$('.page-head a').href = 'plan.html?source=algorithm';
+    } catch {
+      U.$('#main').innerHTML = '<div class="container panel"><a href="team.html">请先生成同行路线</a></div>';
+      return;
+    }
+  }
+  U.$('#guide-count').textContent = (fromPlan ? '本次路线' : '示例路线') + ' · ' + stops.length + ' 站';
+  const QA_KINDS = [
+    { kind: 'history', label: '这里有什么历史？' },
+    { kind: 'best', label: '最值得看什么？' },
+    { kind: 'nearby', label: '附近还有什么？' },
+    { kind: 'story', label: '讲个有趣的故事？' },
+  ];
+
+  let placeId = stops[0];
+  let mode = 'standard';
+  let interest = '历史';
+  let playing = false;
+  let timer = null;
+  let elapsed = 0;
+  let duration = 30;
+
+  const body = U.$('#guide-body');
+  const placeList = U.$('#place-list');
+  const interestTabs = U.$('#interest-tabs');
+  const modeTabs = U.$('#mode-tabs');
+  const log = U.$('#qa-log');
+
+  let revision = 0;
+  let narrationText = '';
+  function requestNarration(question) {
+    const index = stops.indexOf(placeId);
+    if (location.protocol === 'file:') {
+      const kind = QA_KINDS.find(item => item.label === question)?.kind;
+      const text = question ? studio.answer(placeId, kind) :
+        studio.narration(placeId, mode, interest).paragraphs.map(p => p.text).join(' ');
+      return {data: {text, sources: ['studio.js']}, meta: {engine: 'preview'}};
+    }
+    return SX.ai.request('narration', {
+      planId: fromPlan ? 'plan_single_day' : 'plan_chengdu_001',
+      dayId: 'day_001', city: '成都', tone: '轻松、具体、不要导游腔',
+      context: {
+        activities: [studio.place(placeId).name], food: [], interests: [interest], mode, question,
+        previous: stops[index - 1], next: stops[index + 1],
+      },
+    });
+  }
+
+  const renderPlace = () => {
+    const item = studio.place(placeId);
+    const picture = PLACES[placeId];
+    U.$('#guide-img').src = picture?.img || 'assets/img/dest-chengdu.svg';
+    U.$('#guide-img').alt = picture?.alt || '成都城市插画';
+    U.$('#guide-name').textContent = item.name;
+    U.$('#guide-meta').textContent = `示例 · ${item.category} · ${item.open} · 建议 ${item.duration} · ${item.ticket ? `门票 ¥${item.ticket}` : '免费'}`;
+
+    placeList.innerHTML = stops.map((id) => {
+      const place = studio.place(id);
+      const active = id === placeId;
+      return `
+        <button class="member-card ${active ? 'is-active' : ''}" type="button" data-place="${id}" aria-pressed="${active}">
+          <span class="avatar avatar-${active ? 'amber' : 'ghost'}">${U.escapeHTML(place.name.slice(0, 1))}</span>
+          <div>
+            <strong>${U.escapeHTML(place.name)}</strong>
+            <small>${U.escapeHTML(place.category)} · ${U.escapeHTML(place.duration)}</small>
+          </div>
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </button>`;
+    }).join('');
+
+    const interests = ['综合'].concat(item.interests);
+    if (!interests.includes(interest)) interest = interests[1] || '综合';
+    interestTabs.innerHTML = interests.map((name) => `
+      <button class="guide-tab ${name === interest ? 'is-active' : ''}" type="button" data-interest="${U.escapeHTML(name)}" aria-selected="${name === interest}">${U.escapeHTML(name === '综合' ? '综合讲解' : name)}</button>`).join('');
+  };
+
+  const renderBody = async () => {
+    const current = ++revision;
+    resetAudio();
+    log.replaceChildren();
+    narrationText = '';
+    const play = U.$('#audio-play');
+    play.disabled = true;
+    body.textContent = '正在查找讲解资料…';
+    try {
+      const {data, meta} = await requestNarration();
+      if (current !== revision) return;
+      narrationText = data.text;
+      body.replaceChildren();
+      const text = document.createElement('p');
+      text.textContent = narrationText;
+      const source = document.createElement('small');
+      const label = {preview: '静态预览', local: '本地讲解', model: '模型讲解', fallback: '模型不可用，已切换本地讲解'};
+      source.textContent = label[meta.engine] + ' · 示例资料 ' + data.sources.join('、');
+      body.append(text, source);
+      duration = Math.max(1, Math.round(narrationText.length * 0.24));
+      paintAudio();
+      play.disabled = !window.speechSynthesis;
+    } catch (error) {
+      if (current === revision) body.textContent = error.message;
+    }
+  };
+
+  const renderMode = () => {
+    modeTabs.querySelectorAll('[data-mode]').forEach((tab) => {
+      const active = tab.dataset.mode === mode;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+  };
+
+  const renderContext = () => {
+    const item = studio.place(placeId);
+    const index = stops.indexOf(placeId);
+    const rows = [
+      { b: '01', title: '上一站', text: studio.place(stops[index - 1])?.name || '行程起点' },
+      { b: '02', title: '当前', text: item.name + '，建议停留 ' + item.duration },
+      { b: '03', title: '下一站', text: studio.place(stops[index + 1])?.name || '行程终点' },
+    ];
+    U.$('#context-list').innerHTML = rows.map((row) => `
+      <li class="analysis-row"><b>${row.b}</b><div><strong>${U.escapeHTML(row.title)}</strong><p>${U.escapeHTML(row.text)}</p></div></li>`).join('');
+  };
+
+  const formatTime = (seconds) => {
+    const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const ss = String(Math.floor(seconds % 60)).padStart(2, '0');
+    return `${mm}:${ss}`;
+  };
+
+  const paintAudio = () => {
+    const ratio = duration ? Math.min(1, elapsed / duration) : 0;
+    U.$('#audio-progress').style.width = `${ratio * 100}%`;
+    U.$('#audio-time').textContent = `${formatTime(elapsed)} / ${formatTime(duration)}`;
+  };
+
+  let speech = null;
+  const resetAudio = () => {
+    speech = null;
+    window.clearInterval(timer);
+    timer = null;
+    playing = false;
+    elapsed = 0;
+    paintAudio();
+    U.$('#audio-play').innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+    U.$('#audio-play').setAttribute('aria-label', '播放讲解');
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  };
+
+  const toggleAudio = () => {
+    const button = U.$('#audio-play');
+    if (playing) {
+      window.clearInterval(timer);
+      playing = false;
+      button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+      button.setAttribute('aria-label', '继续播放');
+      window.speechSynthesis.pause();
+      return;
+    }
+
+    playing = true;
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-pause"></use></svg>';
+    button.setAttribute('aria-label', '暂停讲解');
+
+    if (speech) {
+      window.speechSynthesis.resume();
+    } else {
+      const utterance = new SpeechSynthesisUtterance(narrationText);
+      speech = utterance;
+      utterance.lang = 'zh-CN';
+      utterance.onend = () => {
+        if (speech === utterance) resetAudio();
+      };
+      utterance.onerror = () => {
+        if (speech !== utterance) return;
+        resetAudio();
+        U.showToast('语音播放失败，请检查浏览器中文语音支持。');
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+    timer = window.setInterval(() => {
+      elapsed = Math.min(duration, elapsed + 0.5);
+      paintAudio();
+    }, 500);
+  };
+
+  const ask = async question => {
+    const current = revision;
+    const answer = document.createElement('div');
+    answer.className = 'qa-item is-answer';
+    answer.textContent = '正在查找…';
+    const prompt = document.createElement('div');
+    prompt.className = 'qa-item';
+    prompt.textContent = question;
+    log.prepend(prompt, answer);
+    try {
+      const {data} = await requestNarration(question);
+      if (revision === current) answer.textContent = [data.text, ...data.sources].join(' · ');
+    } catch (error) {
+      answer.textContent = error.message;
+    }
+  };
+
+  placeList.addEventListener('click', (event) => {
+    const card = event.target.closest('[data-place]');
+    if (!card) return;
+    placeId = card.dataset.place;
+    resetAudio();
+    renderPlace();
+    renderBody();
+    renderContext();
+  });
+
+  modeTabs.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-mode]');
+    if (!button) return;
+    mode = button.dataset.mode;
+    renderMode();
+    renderBody();
+    U.showToast(`已切换到${MODE_LABEL[mode]}讲解。`);
+  });
+
+  interestTabs.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-interest]');
+    if (!button) return;
+    interest = button.dataset.interest;
+    renderPlace();
+    renderBody();
+  });
+
+  U.$('#audio-play').addEventListener('click', toggleAudio);
+
+  U.$('#qa-chips').innerHTML = QA_KINDS.map((item) => `
+    <button class="qa-chip" type="button" data-qa="${item.kind}">${U.escapeHTML(item.label)}</button>`).join('');
+
+  U.$('#qa-chips').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-qa]');
+    if (!button) return;
+    const item = QA_KINDS.find((entry) => entry.kind === button.dataset.qa);
+    ask(item.label);
+  });
+
+  U.$('#qa-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = U.$('#qa-input');
+    const value = input.value.trim();
+    if (!value) {
+      U.showToast('先写下想问的问题。');
+      return;
+    }
+    ask(value);
+    input.value = '';
+  });
+
+  renderPlace();
+  renderBody();
+  renderContext();
+  U.$('#audio-note').textContent = window.speechSynthesis ? '语音 · 本机合成' : '语音 · 当前浏览器不支持合成';
+})();

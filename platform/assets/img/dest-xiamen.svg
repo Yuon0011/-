@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">厦门海岸与灯塔插画</title>
+  <desc id="desc">暖色晚霞下的海岸，红顶小楼、白色灯塔、帆船和飞鸟。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2ddc9"/>
+      <stop offset=".5" stop-color="#f6e9d8"/>
+      <stop offset="1" stop-color="#d8e9e4"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fcac9"/>
+      <stop offset="1" stop-color="#5f9b9d"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bc7b58"/>
+      <stop offset="1" stop-color="#8f563d"/>
+    </linearGradient>
+    <pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="4" r=".8" fill="#183b32" opacity=".1"/>
+      <circle cx="12" cy="13" r=".6" fill="#fffdf8" opacity=".24"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="594" cy="157" r="69" fill="#eaa568"/>
+  <circle cx="594" cy="157" r="102" fill="#ebb981" opacity=".2"/>
+
+  <g fill="#fffdf7" opacity=".72">
+    <path d="M91 128c12-22 44-24 58-4 18-9 42 2 43 24H78c-2-10 3-16 13-20Z"/>
+    <path d="M357 89c8-14 28-15 37-2 12-6 27 1 28 15h-70c0-6 1-9 5-13Z"/>
+    <path d="M624 255c9-15 30-16 40-3 13-6 29 1 30 16h-76c0-6 1-9 6-13Z" opacity=".55"/>
+  </g>
+
+  <g fill="none" stroke="#6b8d8c" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M170 193c6-7 13-7 19 0M192 181c5-5 10-5 15 0M655 315c6-6 12-6 18 0M681 306c4-4 8-4 12 0"/>
+  </g>
+
+  <path d="M-20 350c74-52 143-66 219-43 84 26 155 26 230 4 99-29 198-16 391 44v245H-20Z" fill="url(#sea)"/>
+  <path d="M-20 398c112-22 207-23 302-2 102 23 186 23 299 4 79-14 160-7 239 17" fill="none" stroke="#d6e8df" stroke-width="3" opacity=".52"/>
+  <path d="M55 455c88-18 162-19 239-3M464 430c79-14 153-12 231 4M213 511c75-14 143-13 217 1M574 516c49-8 96-6 145 4" fill="none" stroke="#e4f0e8" stroke-width="2.2" opacity=".45"/>
+
+  <path d="M-20 522c91-35 193-45 292-25 95 19 172 18 253-7 105-32 194-26 295 7v123H-20Z" fill="#e8dcc2"/>
+  <path d="M-20 514c82-20 156-21 225-3 76 20 143 23 216 11 99-17 179-9 265 22l94 39v37H-20Z" fill="#f2ead8" opacity=".8"/>
+
+  <path d="M453 600c-16-73-8-119 26-160 35-42 81-62 122-107l34-37h185v304Z" fill="url(#cliff)"/>
+  <path d="M472 600c-12-63-3-107 29-144 33-38 75-58 115-99" fill="none" stroke="#a76b4d" stroke-width="4" opacity=".55"/>
+  <g fill="#3f6e5c">
+    <path d="M620 365c-3-37 0-64 15-88 5 28 12 50 25 67-2-25 6-46 22-61-2 32 5 57 19 77 10 14 14 33 12 57Z" opacity=".8"/>
+    <path d="M552 394c-3-24 0-43 9-58 4 18 9 33 17 44-2-17 4-31 14-41-1 22 4 39 13 52 7 10 9 23 7 39Z" opacity=".6"/>
+  </g>
+
+  <g transform="translate(665 348)">
+    <path d="M-27 92 0-8l27 100Z" fill="#f7f1df" stroke="#25483e" stroke-width="2"/>
+    <path d="M-17 36h34M-24 65h48M-7 0h14" stroke="#d46d4b" stroke-width="8"/>
+    <path d="M-39 92h78v10h-78z" fill="#f7f1df"/>
+    <path d="M-24 8h48l-7 12h-34z" fill="#e9b25f"/>
+    <path d="M-35 103h70" stroke="#183b32" stroke-width="3" opacity=".4"/>
+  </g>
+
+  <g transform="translate(119 387)">
+    <path d="M-69 83V42l15-24h55l13 20 3 45Z" fill="#f8f0dd"/>
+    <path d="m-80 46 21-38 50-1 22 33-8 7-19-24-50 1-10 29Z" fill="#be5f42"/>
+    <rect x="-49" y="50" width="16" height="23" rx="1" fill="#83a398"/>
+    <rect x="-18" y="49" width="34" height="25" fill="#e9c57e" opacity=".8"/>
+    <path d="M-1 49v25M-18 61h34" stroke="#9f7550" stroke-width="1.6" opacity=".6"/>
+    <path d="M-57 27h11v9h-11zM40 41h9v9h-9z" fill="#f7e9d2" opacity=".7"/>
+  </g>
+
+  <g transform="translate(329 480)">
+    <path d="m0 42 28-4 10 9H5Z" fill="#7b553d"/>
+    <path d="M30 38V2l46 25Z" fill="#fff8e8" stroke="#315849" stroke-width="1.8"/>
+    <path d="M30 38 70 25 58 42Z" fill="#e6c382"/>
+    <path d="M30 2v36" stroke="#315849" stroke-width="2"/>
+  </g>
+  <path d="M307 527c34 6 71 6 108 0M521 558c28 4 55 4 83 0" stroke="#f8f1df" stroke-width="2" opacity=".5"/>
+
+  <g fill="#315849" opacity=".8">
+    <path d="M52 342c-2-22 0-39 8-53 3 17 8 31 16 41-1-16 4-28 14-37-1 20 4 35 13 47 6 9 8 21 6 36Z"/>
+  </g>
+  <rect width="800" height="600" fill="url(#grain)"/>
+</svg>

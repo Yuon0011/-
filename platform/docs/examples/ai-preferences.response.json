@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "data": {
+    "member": {
+      "id": "m1",
+      "weights": {
+        "美食": 0,
+        "历史": 1,
+        "自然": 0,
+        "摄影": 1,
+        "娱乐": 0,
+        "建筑": 0
+      }
+    },
+    "budgetCents": 50000,
+    "required": [
+      "wuhou"
+    ],
+    "excluded": [
+      "jinli"
+    ],
+    "avoid": [
+      "爬山"
+    ],
+    "transport": "地铁",
+    "pace": "轻松型",
+    "warnings": []
+  },
+  "meta": {
+    "source": "mock",
+    "generatedAt": "2026-12-17T16:16:21+08:00",
+    "engine": "local"
+  },
+  "requestId": "req_ai_example"
+}

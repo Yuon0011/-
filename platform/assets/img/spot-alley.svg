@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">宽窄巷子插画</title>
+  <desc id="desc">青瓦屋顶的巷子向远处收窄，屋檐下挂着一排红灯笼，石板路反着柔光。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8e4d5"/>
+      <stop offset="1" stop-color="#f2e7d1"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9aa8d"/>
+      <stop offset="1" stop-color="#d9ccb1"/>
+    </linearGradient>
+    <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="4" r=".7" fill="#183b32" opacity=".1"/>
+      <circle cx="13" cy="14" r=".5" fill="#fffdf8" opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+  <circle cx="642" cy="75" r="48" fill="#eec377" opacity=".38"/>
+
+  <path d="M-20 0h280l155 283H-20Z" fill="#ddd0b7"/>
+  <path d="M820 0H570L393 283h427Z" fill="#d4c5aa"/>
+  <path d="M260 0h300L532 283H345Z" fill="#e8dcc3"/>
+
+  <path d="m-20 70 285 5 158 234H-20Z" fill="#3c5549"/>
+  <path d="m-20 108 276 4 151 213H-20Z" fill="#273f36"/>
+  <path d="m820 70-270 5-152 234h422Z" fill="#3c5549"/>
+  <path d="m820 108-264 4-146 213h410Z" fill="#273f36"/>
+  <path d="m260 30 300-7v30l-300 10Z" fill="#4a6050"/>
+  <path d="M329 57h142l55 226H302Z" fill="#e3d6be"/>
+
+  <path d="M-20 368 327 296l161 8-124 216H-20Z" fill="url(#ground)"/>
+  <path d="M820 368 491 296l-161 8 124 216h366Z" fill="url(#ground)"/>
+  <g stroke="#a99778" stroke-width="2" opacity=".45">
+    <path d="m-20 421 429-93M-20 468l452-99M820 421 370 326M820 468 346 367M-20 503l447-93M820 503 350 411"/>
+  </g>
+
+  <g>
+    <path d="M31 191h115l13 148H17Z" fill="#9e6b49"/>
+    <path d="M31 191h115l3 12H29Z" fill="#6e4732"/>
+    <rect x="46" y="215" width="82" height="55" rx="2" fill="#e8d5b5"/>
+    <path d="M87 215v55M46 242h82" stroke="#7e5a3e" stroke-width="2" opacity=".6"/>
+    <path d="M35 284h107l4 18H32Z" fill="#7b563b" opacity=".6"/>
+  </g>
+  <g>
+    <path d="M625 197h120l19 142H611Z" fill="#a06d4a"/>
+    <path d="M625 197h120l3 12H622Z" fill="#6e4732"/>
+    <rect x="645" y="221" width="80" height="51" fill="#e8d5b5"/>
+    <path d="M685 221v51M645 247h80" stroke="#7e5a3e" stroke-width="2" opacity=".6"/>
+  </g>
+  <g>
+    <path d="M190 145h104l26 195H167Z" fill="#915f42"/>
+    <path d="M190 145h104l4 11H187Z" fill="#5f3f2d"/>
+    <path d="M213 176h68l8 79h-83Z" fill="#efdfc2" opacity=".8"/>
+    <path d="M247 176v79M213 215h76" stroke="#8a6345" stroke-width="1.6" opacity=".5"/>
+    <path d="M197 270h91l5 20h-100Z" fill="#7c573d" opacity=".45"/>
+  </g>
+  <g>
+    <path d="M495 148h105l17 192H479Z" fill="#966345"/>
+    <path d="M495 148h105l3 11H492Z" fill="#5f3f2d"/>
+    <path d="M518 179h64l8 68h-80Z" fill="#efdfc2" opacity=".8"/>
+    <path d="M550 179v68M518 213h72" stroke="#8a6345" stroke-width="1.6" opacity=".5"/>
+  </g>
+
+  <g>
+    <path d="M300 147h145l20 174H281Z" fill="#b27852"/>
+    <path d="M300 147h145l3 10H297Z" fill="#7b5138"/>
+    <path d="M323 180h98l12 84h-112Z" fill="#f0e0c2"/>
+    <path d="M376 180v84M323 220h107" stroke="#8b6547" stroke-width="1.7" opacity=".55"/>
+    <path d="M338 280h66l6 24h-77Z" fill="#62432f"/>
+    <path d="M338 280v24M365 280v24M394 280v24" stroke="#bc9d78" stroke-width="4" opacity=".7"/>
+  </g>
+
+  <g>
+    <path d="M357 0v24h12V0M381 0v24h12V0" fill="#7c4c34"/>
+    <path d="M346 24h70v9h-70z" fill="#5b3727"/>
+    <path d="M352 33c8 10 8 23 0 34h58c-8-11-8-24 0-34Z" fill="#c84f37"/>
+    <path d="M352 67h58v6h-58zM361 73v8M400 73v8" stroke="#8f3828" stroke-width="2"/>
+    <path d="M381 81v11" stroke="#e6bb76" stroke-width="2"/>
+  </g>
+
+  <g fill="#c04c35">
+    <ellipse cx="139" cy="137" rx="22" ry="29"/>
+    <path d="M117 137h44M139 108V94" stroke="#63402f" stroke-width="2"/>
+    <path d="M124 166v9M154 166v9" stroke="#8f3828" stroke-width="2"/>
+    <ellipse cx="690" cy="141" rx="21" ry="27"/>
+    <path d="M669 141h42M690 114v-11" stroke="#63402f" stroke-width="2"/>
+    <path d="M675 168v8M705 168v8" stroke="#8f3828" stroke-width="2"/>
+  </g>
+  <g fill="#e8bd6d">
+    <circle cx="139" cy="137" r="4"/><circle cx="690" cy="141" r="4"/>
+  </g>
+
+  <g transform="translate(465 377)">
+    <path d="M-10 0h20l8 58h-36Z" fill="#334a3f" opacity=".75"/>
+    <path d="M-15 58h30v10h-30z" fill="#9d7a54"/>
+    <circle cx="0" cy="-13" r="13" fill="#d5b68b"/>
+    <path d="M-10 56c-9 21-19 33-30 40M10 56c9 21 19 33 30 40" stroke="#334a3f" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+  <g transform="translate(283 404) scale(.8)">
+    <path d="M-10 0h20l8 58h-36Z" fill="#334a3f" opacity=".6"/>
+    <path d="M-15 58h30v10h-30z" fill="#9d7a54"/>
+    <circle cx="0" cy="-13" r="13" fill="#d5b68b"/>
+    <path d="M-10 56c-9 21-19 33-30 40M10 56c9 21 19 33 30 40" stroke="#334a3f" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <g fill="#f1e6cf" opacity=".4">
+    <path d="M0 0h280L119 283H0ZM800 0H570L683 283h117Z"/>
+  </g>
+  <rect width="800" height="520" fill="url(#grain)"/>
+</svg>

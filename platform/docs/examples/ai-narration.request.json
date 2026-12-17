@@ -1,0 +1,10 @@
+{
+  "planId": "plan_chengdu_001",
+  "dayId": "day_001",
+  "city": "成都",
+  "tone": "轻松、具体、不要导游腔",
+  "context": {
+    "activities": ["人民公园 · 鹤鸣茶社", "武侯祠"],
+    "food": ["红油抄手", "甜水面"]
+  }
+}

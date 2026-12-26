@@ -12,7 +12,8 @@ from math import isfinite
 from typing import Any, Mapping
 
 from .joint_selection import JointCandidate
-from .planner import TripPlan, TripRequest, plan_trip
+from .feasibility import INVALID_INPUT, PROVEN_INFEASIBLE, SEARCH_TIMEOUT, precheck
+from .planner import TripPlan, TripRequest, _build_problem, plan_trip
 from .preferences import Member, Place
 from .route_optimization import RoutePlace
 
@@ -209,7 +210,13 @@ def _constraint_output(plan: TripPlan, request: TripRequest) -> dict[str, Any]:
     }
 
 
-def _response(plan: TripPlan, request: TripRequest, metadata: Mapping[str, Any]) -> dict[str, Any]:
+def _response(
+    plan: TripPlan,
+    request: TripRequest,
+    metadata: Mapping[str, Any],
+    *,
+    feasibility: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     visits = [
         {
             "place_id": visit.place_id,
@@ -221,6 +228,13 @@ def _response(plan: TripPlan, request: TripRequest, metadata: Mapping[str, Any])
         for visit in plan.visits
     ]
     member_ids = [member.id for member in metadata["members"]]
+    diagnostics = {
+        "iterations": plan.iterations,
+        "archive_size": plan.archive_size,
+        "failure_reason": plan.failure_reason,
+    }
+    if feasibility is not None:
+        diagnostics["feasibility"] = dict(feasibility)
     return {
         "success": plan.success,
         "method": plan.method,
@@ -255,11 +269,7 @@ def _response(plan: TripPlan, request: TripRequest, metadata: Mapping[str, Any])
         },
         "constraints": _constraint_output(plan, request),
         "recommendation_reasons": list(plan.recommendation_reasons),
-        "diagnostics": {
-            "iterations": plan.iterations,
-            "archive_size": plan.archive_size,
-            "failure_reason": plan.failure_reason,
-        },
+        "diagnostics": diagnostics,
     }
 
 
@@ -273,8 +283,40 @@ def plan_trip_json(payload: Mapping[str, Any]) -> dict[str, Any]:
         raw = _mapping(payload, "请求")
         request, metadata = _parse_request(raw)
         options = metadata["options"]
+        # 预检在 ALNS/基线搜索之前执行；它只证明必要条件无解，
+        # 预检通过仍标记 UNKNOWN，保持求解器负责最终可行性判断。
+        problem, _ = _build_problem(request)
+        feasibility = precheck(problem)
+        feasibility_data = feasibility.as_dict()
+        if feasibility.status == PROVEN_INFEASIBLE:
+            failed = TripPlan(
+                False,
+                options["method"],
+                options["objective"],
+                failure_reason=feasibility.message,
+            )
+            return _response(failed, request, metadata, feasibility=feasibility_data)
+        if feasibility.status == INVALID_INPUT:
+            failed = TripPlan(
+                False,
+                options["method"],
+                options["objective"],
+                failure_reason=feasibility.message,
+            )
+            return _response(failed, request, metadata, feasibility=feasibility_data)
         plan = plan_trip(request, **options)
-        return _response(plan, request, metadata)
+        # 原始 ALNS 的时间截止返回仍由核心模块决定；在服务契约中把它显式归类，
+        # 不把搜索超时误报成数学无解。
+        if (not plan.success and plan.failure_reason
+                and ("时间上限" in plan.failure_reason or "超时" in plan.failure_reason)):
+            feasibility_data = dict(feasibility_data)
+            feasibility_data.update({
+                "status": SEARCH_TIMEOUT,
+                "reason_code": "SEARCH_TIMEOUT",
+                "message": plan.failure_reason,
+                "search_skipped": False,
+            })
+        return _response(plan, request, metadata, feasibility=feasibility_data)
     except (RequestFormatError, ValueError) as exc:
         return {
             "success": False,

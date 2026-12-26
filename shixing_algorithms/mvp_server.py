@@ -14,6 +14,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from shixing_ai.api import handle_post as handle_ai_post
+
+from .ai_integration import handle_ai_plan
+from .plan_comparison import compare_plans_json
 from .service import plan_trip_json
 
 
@@ -73,11 +77,13 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802 - 标准库处理器要求的方法名
         path = urlsplit(self.path).path
-        if path.startswith("/api/v1/ai/"):
-            from shixing_ai.api import handle_post
-            handle_post(self)
+        if path == "/api/v1/ai/plan":
+            handle_ai_plan(self)
             return
-        if path != "/api/plan":
+        if path.startswith("/api/v1/ai/"):
+            handle_ai_post(self)
+            return
+        if path not in ("/api/plan", "/api/v1/plans/compare"):
             self._error("NOT_FOUND", "接口不存在", 404)
             return
         raw_length = self.headers.get("Content-Length")
@@ -105,7 +111,10 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
             self._error("INVALID_REQUEST", "请求 JSON 顶层必须是对象", 400)
             return
         try:
-            result = plan_trip_json(payload)
+            if path == "/api/v1/plans/compare":
+                result = compare_plans_json(payload)
+            else:
+                result = plan_trip_json(payload)
         except OverflowError:
             self._error("INVALID_REQUEST", "数值超出可处理范围", 400)
             return
@@ -113,7 +122,7 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
             logging.exception("Planning failed")
             self._error("PLANNING_ERROR", "算法服务暂时异常，请稍后重试", 500)
             return
-        status = 400 if "error" in result else 200
+        status = 400 if "error" in result or result.get("status") == "INVALID_INPUT" else 200
         self._send_json(result, status)
 
     def log_message(self, format: str, *args: Any) -> None:

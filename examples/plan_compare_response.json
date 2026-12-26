@@ -1,0 +1,87 @@
+{
+  "status": "SUCCESS",
+  "plans": [
+    {
+      "strategy": "balanced",
+      "strategyLabel": "均衡方案",
+      "strategies": ["balanced", "mean", "min"],
+      "strategyLabels": ["均衡方案", "平均满意度优先", "最低满意度优先"],
+      "route": {
+        "order": ["museum", "food"],
+        "visits": [
+          {"place_id": "museum", "arrival": 13, "waiting": 0, "start": 13, "departure": 43},
+          {"place_id": "food", "arrival": 59, "waiting": 0, "start": 59, "departure": 89}
+        ],
+        "travel_time": 48,
+        "waiting_time": 0,
+        "stay_time": 60,
+        "end_arrival": 108
+      },
+      "costs": {
+        "attraction": 1500,
+        "dining": 1400,
+        "transport": 800,
+        "total": 3700,
+        "currency_unit": "minor",
+        "breakdown": {"attraction": 1500, "dining": 1400, "transport": 800}
+      },
+      "meanSatisfaction": 0.41096491228070176,
+      "minimumSatisfaction": 0.4052631578947369,
+      "memberSatisfaction": [
+        {"member_id": "alice", "satisfaction": 0.41666666666666663},
+        {"member_id": "bob", "satisfaction": 0.4052631578947369}
+      ],
+      "interestCoverage": 0.6868421052631579,
+      "attractionCount": 1,
+      "restaurantCount": 1,
+      "travelMinutes": 48,
+      "waitingMinutes": 0,
+      "visitMinutes": 60,
+      "budgetRemaining": 300,
+      "constraints": {
+        "satisfied": true,
+        "required": {"ids": [], "satisfied": true},
+        "excluded": {"ids": [], "satisfied": true},
+        "minimum_counts": {"attractions": 1, "restaurants": 1, "satisfied": true},
+        "budget": {"limit": 4000, "used": 3700, "remaining": 300, "satisfied": true},
+        "time_window": {"start_time": 0, "end_by": 200, "route_end_arrival": 108, "satisfied": true}
+      },
+      "recommendationReasons": [
+        "采用 alns 方法，按平均成员满意度优先并用统一评价器复核硬约束。",
+        "选择 1 个景点和 1 个餐厅，满足最低数量、必去、排斥和预算约束。",
+        "平均满意度为 0.4110，最低成员满意度为 0.4053。",
+        "总费用为 3700 分，其中景点 1500 分、餐饮 1400 分、交通 800 分。",
+        "路线交通 48 分钟、等待 0 分钟，访问顺序为 museum → food。",
+        "平均满意度优先 与该方案路线和时间安排完全相同，已合并展示。",
+        "最低满意度优先 与该方案路线和时间安排完全相同，已合并展示。"
+      ],
+      "solverStatus": "SUCCESS",
+      "elapsedMs": 1
+    }
+  ],
+  "strategyRuns": [
+    {"strategy": "balanced", "strategyLabel": "均衡方案", "solverStatus": "SUCCESS", "elapsedMs": 1, "resultIndex": 0, "failureReason": null},
+    {"strategy": "mean", "strategyLabel": "平均满意度优先", "solverStatus": "SUCCESS", "elapsedMs": 1, "resultIndex": 0, "failureReason": null},
+    {"strategy": "min", "strategyLabel": "最低满意度优先", "solverStatus": "SUCCESS", "elapsedMs": 1, "resultIndex": 0, "failureReason": null}
+  ],
+  "diagnostics": {
+    "strategies": ["balanced", "mean", "min"],
+    "strategyTimeLimit": 0.2,
+    "totalTimeLimit": 0.8,
+    "seed": 7,
+    "maxIterations": 3,
+    "feasibility": {
+      "status": "UNKNOWN",
+      "reason_code": "PRECHECK_PASSED",
+      "message": "必要条件预检未证明无解，将交由选点和路线搜索继续判断。",
+      "constraint": "necessary_conditions",
+      "lower_bound": null,
+      "available": null,
+      "deficit": null,
+      "affected_places": [],
+      "suggestions": [],
+      "search_skipped": false
+    },
+    "elapsedMs": 3
+  }
+}

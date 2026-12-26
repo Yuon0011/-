@@ -1,0 +1,642 @@
+{
+  "members": [
+    {
+      "id": "m1",
+      "weights": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 0,
+        "����": 0
+      }
+    },
+    {
+      "id": "m2",
+      "weights": {
+        "��ʳ": 0,
+        "��ʷ": 1,
+        "��Ȼ": 0,
+        "��Ӱ": 0,
+        "����": 0,
+        "����": 1
+      }
+    },
+    {
+      "id": "m3",
+      "weights": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 0,
+        "����": 0
+      }
+    },
+    {
+      "id": "m4",
+      "weights": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 0,
+        "����": 1,
+        "����": 0
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "renmin",
+      "features": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 1,
+        "��Ӱ": 1,
+        "����": 0,
+        "����": 0
+      },
+      "opens": 390,
+      "closes": 1320,
+      "duration": 90,
+      "kind": "attraction",
+      "ticket_prices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "wuhou",
+      "features": {
+        "��ʳ": 0,
+        "��ʷ": 1,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 0,
+        "����": 1
+      },
+      "opens": 480,
+      "closes": 1080,
+      "duration": 120,
+      "kind": "attraction",
+      "ticket_prices": [
+        5000,
+        5000,
+        5000,
+        5000
+      ]
+    },
+    {
+      "id": "jinli",
+      "features": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 0,
+        "����": 0
+      },
+      "opens": 0,
+      "closes": 1440,
+      "duration": 90,
+      "kind": "attraction",
+      "ticket_prices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "kuanzhai",
+      "features": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 0,
+        "����": 1
+      },
+      "opens": 0,
+      "closes": 1440,
+      "duration": 120,
+      "kind": "attraction",
+      "ticket_prices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "panda",
+      "features": {
+        "��ʳ": 0,
+        "��ʷ": 0,
+        "��Ȼ": 1,
+        "��Ӱ": 1,
+        "����": 0,
+        "����": 0
+      },
+      "opens": 450,
+      "closes": 1080,
+      "duration": 240,
+      "kind": "attraction",
+      "ticket_prices": [
+        5500,
+        5500,
+        5500,
+        5500
+      ]
+    },
+    {
+      "id": "qingcheng",
+      "features": {
+        "��ʳ": 0,
+        "��ʷ": 1,
+        "��Ȼ": 1,
+        "��Ӱ": 0,
+        "����": 0,
+        "����": 0
+      },
+      "opens": 480,
+      "closes": 1050,
+      "duration": 300,
+      "kind": "attraction",
+      "ticket_prices": [
+        8000,
+        8000,
+        8000,
+        8000
+      ]
+    },
+    {
+      "id": "dongjiao",
+      "features": {
+        "��ʳ": 0,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 1,
+        "����": 0
+      },
+      "opens": 600,
+      "closes": 1320,
+      "duration": 120,
+      "kind": "attraction",
+      "ticket_prices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "jiuyan",
+      "features": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 1,
+        "����": 0
+      },
+      "opens": 1080,
+      "closes": 1440,
+      "duration": 120,
+      "kind": "attraction",
+      "ticket_prices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "yulin",
+      "features": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 1,
+        "����": 1,
+        "����": 0
+      },
+      "opens": 900,
+      "closes": 1440,
+      "duration": 90,
+      "kind": "attraction",
+      "ticket_prices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "museum",
+      "features": {
+        "��ʳ": 0,
+        "��ʷ": 1,
+        "��Ȼ": 0,
+        "��Ӱ": 0,
+        "����": 0,
+        "����": 1
+      },
+      "opens": 540,
+      "closes": 1020,
+      "duration": 120,
+      "kind": "attraction",
+      "ticket_prices": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "jianshe",
+      "features": {
+        "��ʳ": 1,
+        "��ʷ": 0,
+        "��Ȼ": 0,
+        "��Ӱ": 0,
+        "����": 0,
+        "����": 0
+      },
+      "opens": 660,
+      "closes": 1380,
+      "duration": 60,
+      "kind": "restaurant",
+      "meal_price": 3500,
+      "diners": 4
+    }
+  ],
+  "route": {
+    "start_id": "hotel",
+    "end_id": "hotel",
+    "start_time": 510,
+    "end_by": 1350
+  },
+  "travel": {
+    "times": {
+      "hotel": {
+        "hotel": 0,
+        "dongjiao": 12,
+        "jianshe": 14,
+        "jinli": 16,
+        "jiuyan": 18,
+        "kuanzhai": 20,
+        "museum": 22,
+        "panda": 24,
+        "qingcheng": 26,
+        "renmin": 28,
+        "wuhou": 30,
+        "yulin": 32
+      },
+      "dongjiao": {
+        "hotel": 12,
+        "dongjiao": 0,
+        "jianshe": 12,
+        "jinli": 14,
+        "jiuyan": 16,
+        "kuanzhai": 18,
+        "museum": 20,
+        "panda": 22,
+        "qingcheng": 24,
+        "renmin": 26,
+        "wuhou": 28,
+        "yulin": 30
+      },
+      "jianshe": {
+        "hotel": 14,
+        "dongjiao": 12,
+        "jianshe": 0,
+        "jinli": 12,
+        "jiuyan": 14,
+        "kuanzhai": 16,
+        "museum": 18,
+        "panda": 20,
+        "qingcheng": 22,
+        "renmin": 24,
+        "wuhou": 26,
+        "yulin": 28
+      },
+      "jinli": {
+        "hotel": 16,
+        "dongjiao": 14,
+        "jianshe": 12,
+        "jinli": 0,
+        "jiuyan": 12,
+        "kuanzhai": 14,
+        "museum": 16,
+        "panda": 18,
+        "qingcheng": 20,
+        "renmin": 22,
+        "wuhou": 24,
+        "yulin": 26
+      },
+      "jiuyan": {
+        "hotel": 18,
+        "dongjiao": 16,
+        "jianshe": 14,
+        "jinli": 12,
+        "jiuyan": 0,
+        "kuanzhai": 12,
+        "museum": 14,
+        "panda": 16,
+        "qingcheng": 18,
+        "renmin": 20,
+        "wuhou": 22,
+        "yulin": 24
+      },
+      "kuanzhai": {
+        "hotel": 20,
+        "dongjiao": 18,
+        "jianshe": 16,
+        "jinli": 14,
+        "jiuyan": 12,
+        "kuanzhai": 0,
+        "museum": 12,
+        "panda": 14,
+        "qingcheng": 16,
+        "renmin": 18,
+        "wuhou": 20,
+        "yulin": 22
+      },
+      "museum": {
+        "hotel": 22,
+        "dongjiao": 20,
+        "jianshe": 18,
+        "jinli": 16,
+        "jiuyan": 14,
+        "kuanzhai": 12,
+        "museum": 0,
+        "panda": 12,
+        "qingcheng": 14,
+        "renmin": 16,
+        "wuhou": 18,
+        "yulin": 20
+      },
+      "panda": {
+        "hotel": 24,
+        "dongjiao": 22,
+        "jianshe": 20,
+        "jinli": 18,
+        "jiuyan": 16,
+        "kuanzhai": 14,
+        "museum": 12,
+        "panda": 0,
+        "qingcheng": 12,
+        "renmin": 14,
+        "wuhou": 16,
+        "yulin": 18
+      },
+      "qingcheng": {
+        "hotel": 26,
+        "dongjiao": 24,
+        "jianshe": 22,
+        "jinli": 20,
+        "jiuyan": 18,
+        "kuanzhai": 16,
+        "museum": 14,
+        "panda": 12,
+        "qingcheng": 0,
+        "renmin": 12,
+        "wuhou": 14,
+        "yulin": 16
+      },
+      "renmin": {
+        "hotel": 28,
+        "dongjiao": 26,
+        "jianshe": 24,
+        "jinli": 22,
+        "jiuyan": 20,
+        "kuanzhai": 18,
+        "museum": 16,
+        "panda": 14,
+        "qingcheng": 12,
+        "renmin": 0,
+        "wuhou": 12,
+        "yulin": 14
+      },
+      "wuhou": {
+        "hotel": 30,
+        "dongjiao": 28,
+        "jianshe": 26,
+        "jinli": 24,
+        "jiuyan": 22,
+        "kuanzhai": 20,
+        "museum": 18,
+        "panda": 16,
+        "qingcheng": 14,
+        "renmin": 12,
+        "wuhou": 0,
+        "yulin": 12
+      },
+      "yulin": {
+        "hotel": 32,
+        "dongjiao": 30,
+        "jianshe": 28,
+        "jinli": 26,
+        "jiuyan": 24,
+        "kuanzhai": 22,
+        "museum": 20,
+        "panda": 18,
+        "qingcheng": 16,
+        "renmin": 14,
+        "wuhou": 12,
+        "yulin": 0
+      }
+    },
+    "costs": {
+      "hotel": {
+        "hotel": 0,
+        "dongjiao": 500,
+        "jianshe": 600,
+        "jinli": 700,
+        "jiuyan": 800,
+        "kuanzhai": 900,
+        "museum": 1000,
+        "panda": 1100,
+        "qingcheng": 1200,
+        "renmin": 1300,
+        "wuhou": 1400,
+        "yulin": 1500
+      },
+      "dongjiao": {
+        "hotel": 500,
+        "dongjiao": 0,
+        "jianshe": 500,
+        "jinli": 600,
+        "jiuyan": 700,
+        "kuanzhai": 800,
+        "museum": 900,
+        "panda": 1000,
+        "qingcheng": 1100,
+        "renmin": 1200,
+        "wuhou": 1300,
+        "yulin": 1400
+      },
+      "jianshe": {
+        "hotel": 600,
+        "dongjiao": 500,
+        "jianshe": 0,
+        "jinli": 500,
+        "jiuyan": 600,
+        "kuanzhai": 700,
+        "museum": 800,
+        "panda": 900,
+        "qingcheng": 1000,
+        "renmin": 1100,
+        "wuhou": 1200,
+        "yulin": 1300
+      },
+      "jinli": {
+        "hotel": 700,
+        "dongjiao": 600,
+        "jianshe": 500,
+        "jinli": 0,
+        "jiuyan": 500,
+        "kuanzhai": 600,
+        "museum": 700,
+        "panda": 800,
+        "qingcheng": 900,
+        "renmin": 1000,
+        "wuhou": 1100,
+        "yulin": 1200
+      },
+      "jiuyan": {
+        "hotel": 800,
+        "dongjiao": 700,
+        "jianshe": 600,
+        "jinli": 500,
+        "jiuyan": 0,
+        "kuanzhai": 500,
+        "museum": 600,
+        "panda": 700,
+        "qingcheng": 800,
+        "renmin": 900,
+        "wuhou": 1000,
+        "yulin": 1100
+      },
+      "kuanzhai": {
+        "hotel": 900,
+        "dongjiao": 800,
+        "jianshe": 700,
+        "jinli": 600,
+        "jiuyan": 500,
+        "kuanzhai": 0,
+        "museum": 500,
+        "panda": 600,
+        "qingcheng": 700,
+        "renmin": 800,
+        "wuhou": 900,
+        "yulin": 1000
+      },
+      "museum": {
+        "hotel": 1000,
+        "dongjiao": 900,
+        "jianshe": 800,
+        "jinli": 700,
+        "jiuyan": 600,
+        "kuanzhai": 500,
+        "museum": 0,
+        "panda": 500,
+        "qingcheng": 600,
+        "renmin": 700,
+        "wuhou": 800,
+        "yulin": 900
+      },
+      "panda": {
+        "hotel": 1100,
+        "dongjiao": 1000,
+        "jianshe": 900,
+        "jinli": 800,
+        "jiuyan": 700,
+        "kuanzhai": 600,
+        "museum": 500,
+        "panda": 0,
+        "qingcheng": 500,
+        "renmin": 600,
+        "wuhou": 700,
+        "yulin": 800
+      },
+      "qingcheng": {
+        "hotel": 1200,
+        "dongjiao": 1100,
+        "jianshe": 1000,
+        "jinli": 900,
+        "jiuyan": 800,
+        "kuanzhai": 700,
+        "museum": 600,
+        "panda": 500,
+        "qingcheng": 0,
+        "renmin": 500,
+        "wuhou": 600,
+        "yulin": 700
+      },
+      "renmin": {
+        "hotel": 1300,
+        "dongjiao": 1200,
+        "jianshe": 1100,
+        "jinli": 1000,
+        "jiuyan": 900,
+        "kuanzhai": 800,
+        "museum": 700,
+        "panda": 600,
+        "qingcheng": 500,
+        "renmin": 0,
+        "wuhou": 500,
+        "yulin": 600
+      },
+      "wuhou": {
+        "hotel": 1400,
+        "dongjiao": 1300,
+        "jianshe": 1200,
+        "jinli": 1100,
+        "jiuyan": 1000,
+        "kuanzhai": 900,
+        "museum": 800,
+        "panda": 700,
+        "qingcheng": 600,
+        "renmin": 500,
+        "wuhou": 0,
+        "yulin": 500
+      },
+      "yulin": {
+        "hotel": 1500,
+        "dongjiao": 1400,
+        "jianshe": 1300,
+        "jinli": 1200,
+        "jiuyan": 1100,
+        "kuanzhai": 1000,
+        "museum": 900,
+        "panda": 800,
+        "qingcheng": 700,
+        "renmin": 600,
+        "wuhou": 500,
+        "yulin": 0
+      }
+    }
+  },
+  "constraints": {
+    "budget": 410000,
+    "required": [
+      "renmin",
+      "wuhou",
+      "dongjiao",
+      "jiuyan"
+    ],
+    "excluded": [],
+    "min_attractions": 1,
+    "min_restaurants": 1
+  },
+  "algorithm": {
+    "method": "alns",
+    "objective": "min",
+    "seed": 7
+  }
+}

@@ -25,7 +25,7 @@ from .route_preview import preview_route_json
 
 DEFAULT_WEB_ROOT = Path(__file__).resolve().parents[1] / "web"
 PLATFORM = DEFAULT_WEB_ROOT.parent / "platform"
-STATIC_TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css",
+STATIC_TYPES = {".json":"application/json; charset=utf-8",".html": "text/html; charset=utf-8", ".css": "text/css",
                 ".js": "text/javascript", ".svg": "image/svg+xml"}
 MAX_BODY_BYTES = 2 * 1024 * 1024
 

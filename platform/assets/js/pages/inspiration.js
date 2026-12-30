@@ -13,6 +13,11 @@
   const textArea = U.$('#import-text');
   const linkArea = U.$('#import-link');
   const fileInput = U.$('#import-file');
+  const vision = document.createElement('input');
+  vision.type='checkbox';
+  const consent = document.createElement('label');
+  consent.append(vision,' 允许把单张截图发给服务器配置的外部视觉模型（默认本地识别）');
+  fileInput.closest('label')?.after(consent);
   const fileLabel = U.$('#import-file-label');
   const parseList = U.$('#parse-list');
   const parseSummary = U.$('#parse-summary');
@@ -116,7 +121,11 @@
         data = {items: items.map(p => ({...p, placeId: p.id, mention: p.name,
           priceCents: null, recommendedDurationMinutes: null})), warnings: ['静态预览未匹配到地点']};
       } else {
-        ({data} = await SX.ai.request('parse', payload));
+        if (payload.images && vision.checked) {
+          if(payload.images.length!==1) throw Error('视觉模型一次仅支持一张，请取消勾选改用本地多图解析');
+          vision.checked=false;
+          ({data}=await SX.ai.request('vision',{city:payload.city,imageBase64:payload.images[0],consent:true}));
+        } else ({data} = await SX.ai.request('parse', payload));
       }
       if (current !== revision) return;
       if (data.items.some(i=>i.placeId==='renmin' && i.mention==='人民公园')) {

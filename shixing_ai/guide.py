@@ -17,7 +17,7 @@ def retrieve(place, query, count):
         return ["关联游览点有" + "、".join(related) + "，出发前请核对实际距离。"] if related else []
     if not selected and query in ("轻松","标准","轻松、具体、不要导游腔"):
         query = "综合 " + query
-    return [hit["text"] for hit in search(place["id"], query)[:count]]
+    return [hit["text"] for hit in search(place["id"], query,"fusion")[:count]]
 
 
 def narration(payload):
@@ -78,7 +78,11 @@ def narration(payload):
         generated, method = model.generate(facts, tone, question, mode, provider)
         if generated:
             positions = [generated.find(item["name"]) for item in facts]
-            if min(positions) >= 0 and positions == sorted(positions) and not re.search(r"\d|门票|票价|营业|元钱", generated):
+            support = "".join(item["name"]+"".join(item["notes"]) for item in facts)
+            chars = {c for c in generated if c.isalnum()}
+            grounded = len(chars.intersection(support)) / max(len(chars),1) >= .65
+            unrelated = any(p["name"] in generated and p["name"] not in support for p in PLACES.values())
+            if grounded and not unrelated and min(positions) >= 0 and positions == sorted(positions) and not re.search(r"\d|门票|票价|营业|元钱", generated):
                 text = generated
             else:
                 method = "fallback"

@@ -33,24 +33,23 @@ def normalize(text):
 
 names = {}
 for place in PLACES.values():
-    for name in [place["name"], *place["aliases"]]:
-        if not name.startswith("place_"):
-            names[normalize(name)] = place
-PATTERN = re.compile("|".join(map(re.escape, sorted(names, key=len, reverse=True))))
-BY_ID = {alias: p for p in PLACES.values() for alias in [p["id"], *p["aliases"]]}
+    catalog = names.setdefault(place["city"], {})
+    for name in [place["id"],place["name"],*place["aliases"]]:
+        catalog[normalize(name)] = place
+patterns = {city:re.compile("|".join(map(re.escape, sorted(
+    (key for key in catalog if not key.isascii()), key=len, reverse=True))))
+    for city,catalog in names.items()}
 
 
 def lookup(value, city):
-    place = BY_ID.get(value) or names.get(normalize(value))
-    if place and city.removesuffix("市") == place["city"]:
-        return place
+    return names.get(city.removesuffix("市"), {}).get(normalize(value))
 
 
 def matches(text, city):
-    if city.removesuffix("市") != "成都":
-        return
-    for match in PATTERN.finditer(text):
-        yield match, names[match.group()]
+    key = city.removesuffix("市")
+    if key in patterns:
+        for match in patterns[key].finditer(text):
+            yield match, names[key][match.group()]
 
 
 def cents(amount):
@@ -82,7 +81,7 @@ def parse(payload):
         hits = list(matches(line, city))
         for i, (match, place) in enumerate(hits):
             prefix = line[:match.start()]
-            if re.search(r"(北京|上海|西安|郑州|重庆|武汉|广州|深圳|南京|杭州|昆明|南充)市?(?:的)?$", prefix):
+            if (foreign := re.search(r"(北京|上海|西安|郑州|重庆|武汉|广州|深圳|南京|杭州|昆明|南充)市?(?:的)?$", prefix)) and foreign[1] != city.removesuffix("市"):
                 warnings.append(f'{match.group()}疑似其他城市的同名地点，已跳过，请核实城市')
                 continue
             stop = hits[i + 1][0].start() if i + 1 < len(hits) else len(line)

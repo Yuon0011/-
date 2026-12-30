@@ -22,6 +22,13 @@ def dispatch(path, payload):
     method = "local"
     if path == PREFIX + "narration":
         data, method = narration(payload)
+    elif path == PREFIX + "vision":
+        from .vision import vision
+        data = vision(payload)
+        method = "vision"
+    elif path == PREFIX + "catalog":
+        from .retrieval import PLACES
+        data = {"places":[{k:p[k] for k in ("id","city","name")} for p in PLACES.values()]}
     elif path == PREFIX + "graph":
         data = query_graph(payload)
     elif path == PREFIX + "suggest":

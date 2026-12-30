@@ -58,13 +58,23 @@
 
   let revision = 0;
   let narrationText = '';
-  const history = new Map();
+  const memoryKey = 'sx.guide.'+(studio.room?.code||'demo')+'.'+(studio.room?.seat||'m1');
+  const history = new Map(JSON.parse(sessionStorage.getItem(memoryKey)||'[]'));
+  const clear = document.createElement('button');
+  clear.textContent='清除本站对话';
+  clear.className='btn';
+  clear.onclick=()=>{history.delete(placeId);sessionStorage.setItem(memoryKey,JSON.stringify([...history])); log.replaceChildren();};
+  modeTabs.after(clear);
   const provider = document.createElement('select');
   provider.setAttribute('aria-label','讲解模型');
   for (const [id,label] of [['default','服务默认'],['local','本地资料'],['qwen','Qwen'],['deepseek','DeepSeek']]) {
     provider.add(new Option(label,id));
   }
-  modeTabs.after(provider);
+  const graph = document.createElement('a');
+  graph.href='knowledge.html';
+  graph.textContent='探索知识图谱与评测';
+  graph.className='btn';
+  modeTabs.after(provider,graph);
   provider.onchange = () => {resetAudio();renderBody();};
   function requestNarration(question) {
     const index = stops.indexOf(placeId);
@@ -293,6 +303,7 @@
       if (revision !== current) return;
       if (!/^(详细点|然后呢|接着说|还有呢)/.test(question))
         history.set(placeId,[...(history.get(placeId)||[]),question.slice(0,120)].slice(-3));
+      sessionStorage.setItem(memoryKey,JSON.stringify([...history]));
       answer.textContent = [data.text, ...data.sources].join(' · ');
       if (window.speechSynthesis) {
         const read = document.createElement('button');

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shixing-algorithms"
-version = "0.1.0"
+version = "0.6.0"
 description = "旅游AI项目核心算法模块"
 requires-python = ">=3.10"
 dependencies = []

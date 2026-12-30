@@ -1,5 +1,10 @@
 # 拾行 AI · 单日规划与随行讲解
 
+## V0.6 成员 D
+[语义模型安装与验收](docs/d06.md) · [逐题数据](platform/assets/d06.json)
+
+启动服务后打开 http://127.0.0.1:8000/platform/knowledge.html 查看多城市图谱与五组检索对照。规划仍为成都示例。
+
 [V0.4 开发与验收清单](docs/tasks.md) · [计划书 V0.2 功能核对与复测方法](docs/report-v02.md) · [三策略 JSON](docs/planner_product_api.md) · [前端入口](platform/README.md)
 
 本版是成都四人单日原型。使用 Python 3.10+ 在源码根目录启动，已用 Python 3.12 复测。

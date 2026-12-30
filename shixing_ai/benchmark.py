@@ -17,15 +17,18 @@ CASES = [
 
 
 def run():
+    modes=["keyword","vector","hybrid"]
+    if os.getenv("SHIXING_BGE_DIR"):
+        modes.extend(["semantic","fusion"])
     rows=[]
     for pid,q,gold in CASES:
         row=dict(id=pid,question=q,expected=gold,first="综合")
-        for mode in ("keyword","vector","hybrid"):
+        for mode in modes:
             row[mode]=search(pid,q,mode)[0]["topic"]
         rows.append(row)
     result=dict(chunks=len(DOCS),edges=len(EDGES),rows=rows,
                 hits={m:sum(r[m]==r["expected"] for r in rows)
-                      for m in ("first","keyword","vector","hybrid")})
+                      for m in modes})
     if os.getenv("SHIXING_TEST_FONT"):
         from PIL import Image,ImageDraw,ImageFont
         font=ImageFont.truetype(os.environ["SHIXING_TEST_FONT"],46)

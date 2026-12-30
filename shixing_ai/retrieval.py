@@ -1,5 +1,5 @@
 """Small-corpus character TF-IDF index and typed graph, rebuilt on process start."""
-import math
+import math, os, logging
 import re
 from collections import Counter
 from difflib import SequenceMatcher
@@ -33,8 +33,17 @@ EDGES = [(p["id"],rel,target) for p in PLACES.values()
 
 
 def search(pid, query, method="hybrid"):
-    if method not in ("keyword","vector","hybrid"):
+    if method not in ("keyword","vector","hybrid","semantic","fusion"):
         raise Invalid("未知检索方式")
+    dense = {}
+    if method in ("semantic","fusion") and os.getenv("SHIXING_BGE_DIR"):
+        try:
+            from .semantic import scores
+            dense = scores(pid,query,DOCS)
+        except Exception:
+            logging.warning("BGE unavailable, using character index")
+    if method == "semantic" and not dense:
+        raise Invalid("中文语义模型不可用","BGE_UNAVAILABLE",503)
     q = vector(query)
     hits = []
     for key,t,n,v in INDEX:
@@ -42,8 +51,9 @@ def search(pid, query, method="hybrid"):
             continue
         sim = sum(x*v.get(k,0) for k,x in q.items())
         match = int(bool(re.search(TOPICS.get(t,re.escape(t)),query)))
-        score = {"keyword":match, "vector":sim, "hybrid":match*0.65+sim*0.35}[method]
-        hits.append(dict(topic=t,text=n,score=round(score,5),source=f"knowledge.json#{pid}/notes/{t}"))
+        fusion = .45*match+.2*sim+.35*dense.get(t,0) if dense else .65*match+.35*sim
+        score = {"fusion":fusion,"semantic":dense.get(t,0),"keyword":match, "vector":sim, "hybrid":match*0.65+sim*0.35}[method]
+        hits.append(dict(topic=t,text=n,backend="bge" if dense else "character",score=round(score,5),source=f"knowledge.json#{pid}/notes/{t}"))
     return sorted(hits,key=lambda h:-h["score"])
 
 
@@ -56,7 +66,16 @@ def query_graph(body):
         raise Invalid("未知关系")
     edges = [dict(subject=a,relation=b,target=c) for a,b,c in EDGES
              if (a==pid or (b=="related" and c==pid)) and (not rel or b==rel)]
-    hits = search(pid,string(body["query"],"query",300),body.get("method","hybrid")) if "query" in body else []
+    hits = search(pid,string(body["query"],"query",300),body.get("method","fusion")) if "query" in body else []
+    depth = body.get("depth",1)
+    if type(depth) is not int or not 1<=depth<=3:
+        raise Invalid("depth 取值 1 至 3")
+    visited = {pid}
+    if rel in (None,"related"):
+        for _ in range(depth-1):
+            visited.update(x[k] for x in edges if x["relation"]=="related" for k in ("subject","target"))
+            edges = [dict(subject=a,relation=b,target=c) for a,b,c in EDGES
+                     if (b=="related" and (a in visited or c in visited)) or (not rel and a in visited)]
     return {"edges":edges,"hits":hits}
 
 

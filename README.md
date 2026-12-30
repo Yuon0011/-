@@ -1,5 +1,7 @@
 # 拾行 AI · 单日规划与随行讲解
 
+[DeepSeek 一键对照评测](docs/deepseek-eval.md)
+
 ## V0.6 成员 D
 [语义模型安装与验收](docs/d06.md) · [逐题数据](platform/assets/d06.json)
 

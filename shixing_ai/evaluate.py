@@ -52,15 +52,15 @@ def extraction(aliases):
             "recall": round(hits / expected, 3), "f1": round(2 * hits / (predicted + expected), 3)}
 
 
-from .model import usage
+from .model import usage, reason, DEEPSEEK_MODEL
 
-def evaluate_guide():
+def evaluate_guide(provider="local"):
     results = []
     for place, topic, words in QUESTIONS:
         start = time.monotonic()
         data, engine = narration({"planId": "plan_eval", "dayId": "day_1", "city": "成都", "tone": "自然",
-                                  "context": {"activities": [place], "interests": [topic], "mode": "short"}})
-        results.append({"usage": usage.get(), "place": place, "engine": engine, "elapsedMs": round((time.monotonic() - start) * 1000),
+                                  "context": {"provider":provider,"activities": [place], "interests": [topic], "mode": "short"}})
+        results.append({"reason":reason.get(),"topic":topic,"usage": usage.get(), "place": place, "engine": engine, "elapsedMs": round((time.monotonic() - start) * 1000, 3),
                         "topicHit": any(word in data["text"] for word in words),
                         "sourceHit": data["sources"] == ["knowledge.json#" + place], "text": data["text"]})
     return results
@@ -80,13 +80,11 @@ def main():
                   "preferences": {"exact": exact, "cases": len(PREFS)}, "local": evaluate_guide()}
     if args.models:
         for provider in ("QWEN", "DEEPSEEK"):
-            config = {"SHIXING_" + key: os.getenv(provider + "_" + key, "")
-                      for key in ("CHAT_URL", "MODEL", "API_KEY")}
-            if not all(config.values()):
-                report[provider] = {"status": "skipped", "reason": "missing configuration"}
+            name = os.getenv(provider+"_MODEL") or (DEEPSEEK_MODEL if provider=="DEEPSEEK" else "")
+            if not name or not os.getenv(provider+"_API_KEY") or (provider=="QWEN" and not os.getenv("QWEN_CHAT_URL")):
+                report[provider] = {"status":"skipped","reason":"missing configuration"}
                 continue
-            with patch.dict(os.environ, config):
-                report[provider] = {"model": config["SHIXING_MODEL"], "results": evaluate_guide()}
+            report[provider] = {"model":name,"results":evaluate_guide(provider.lower())}
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

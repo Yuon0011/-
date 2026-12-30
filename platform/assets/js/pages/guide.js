@@ -153,6 +153,8 @@
       const label = {preview: '静态预览', local: '本地讲解', model: '模型讲解', fallback: '模型不可用，已切换本地讲解'};
       source.textContent = '预计 '+Math.ceil(narrationText.length/speed)+' 秒 · '+label[meta.engine] + ' · 示例资料 ' + data.sources.join('、');
       body.append(text, source);
+      if (meta.fallbackReason) source.textContent += ' · 回退原因 '+meta.fallbackReason;
+      if (meta.usage) source.textContent += ' · 输入 '+meta.usage.inputTokens+' / 输出 '+meta.usage.outputTokens+' Token';
       duration = Math.max(1, Math.ceil(narrationText.length / speed));
       paintAudio();
       play.disabled = !window.speechSynthesis;

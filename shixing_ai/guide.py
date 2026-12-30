@@ -44,6 +44,7 @@ def narration(payload):
     query = question or " ".join(interests or saved) or tone
     count = 1 if question else {"short": 1, "standard": 2, "deep": 4}[mode]
     model.usage.set(None)
+    model.reason.set(None)
     facts, highlights, sources, missing = [], [], [], []
     seen = set()
     for activity in activities:
@@ -86,6 +87,7 @@ def narration(payload):
                 text = generated
             else:
                 method = "fallback"
+                model.reason.set("validation")
         if previous and not question and mode != "short":
             text = f'刚才那一站是{previous["name"]}。' + text
         if following and not question:

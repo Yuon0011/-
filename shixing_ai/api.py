@@ -43,6 +43,9 @@ def dispatch(path, payload):
         raise Invalid("AI 接口不存在", "NOT_FOUND", 404)
     meta = {"source": "mock", "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
             "engine": method}
+    if path == PREFIX + "narration" and method == "fallback":
+        from .model import reason
+        meta["fallbackReason"] = reason.get() or "unavailable"
     if usage.get():
         meta["usage"] = usage.get()
     return {"success": True, "data": data, "meta": meta}

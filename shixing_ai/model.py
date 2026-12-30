@@ -2,21 +2,30 @@
 import json
 import os
 from http.client import HTTPException
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
 from contextvars import ContextVar
 
+reason = ContextVar("reason", default=None)
+DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
+DEEPSEEK_MODEL = "deepseek-flash"
 usage = ContextVar("usage", default=None)
 
 
 def generate(facts, tone, question, mode, provider="default"):
+    reason.set(None)
     usage.set(None)
     if provider=="local":
         return None, "local"
     prefix = "SHIXING" if provider=="default" else provider.upper()
     url,name,key = [os.getenv(prefix+"_"+suffix) for suffix in ("CHAT_URL","MODEL","API_KEY")]
+    if provider == "deepseek":
+        url = url or DEEPSEEK_URL
+        name = name or DEEPSEEK_MODEL
     if provider!="default" and not all((url,name,key)):
+        reason.set("missing_config")
         return None,"fallback"
     if not any((url, name, key)):
         return None, "local"
@@ -33,6 +42,8 @@ def generate(facts, tone, question, mode, provider="default"):
         {"role": "system", "content": system},
         {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
     ]}
+    if provider == "deepseek" and url == DEEPSEEK_URL:
+        body["thinking"] = {"type":"disabled"}
     try:
         req = Request(url, data=json.dumps(body).encode(), headers={
             "Content-Type": "application/json", "Authorization": "Bearer " + key,
@@ -52,7 +63,12 @@ def generate(facts, tone, question, mode, provider="default"):
                     pass
                 usage.set(dict(inputTokens=counts[0],outputTokens=counts[1],cost=cost))
         if not text or len(text) > 3000:
+            reason.set("invalid_output")
             return None, "fallback"
         return text, "model"
+    except HTTPError as exc:
+        reason.set("http_"+str(exc.code))
+        return None, "fallback"
     except (AttributeError, IndexError, KeyError, TypeError, ValueError, OSError, HTTPException):
+        reason.set("network_or_format")
         return None, "fallback"

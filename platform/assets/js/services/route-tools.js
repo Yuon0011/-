@@ -23,6 +23,10 @@
     panel.className = 'day-editor';
     panel.innerHTML = `<summary>调整站点与顺序</summary>
       <p class="panel-note">点击“临时关闭”可自动查找同类替代点，找不到时尝试跳过。确认后原三策略对比会收起，关闭记录保留至下次生成路线。也可以手动增删站点或调整顺序。</p>
+      <fieldset><legend>行中调整 · 从最后完成站出发</legend>
+      <label>当前位置 <select data-done></select></label>
+      <label>当前时间 <input type="time" data-now></label>
+      <button type="button" data-replan>重排剩余路线</button></fieldset>
       <ol></ol>
       <div><select aria-label="可新增地点"></select><button type="button" data-add>加入末尾</button></div>
       <div><button type="button" data-preview>核对调整</button><button type="button" data-apply hidden>确认应用</button></div>
@@ -33,7 +37,19 @@
     const closed = data.closed || [];
     const excluded = [...payload.constraints.excluded, ...closed];
     const draft = [...data.route.order];
-    const list = panel.querySelector('ol'), choices = panel.querySelector('select');
+    const list = panel.querySelector('ol'), choices = panel.querySelector('select[aria-label]');
+    const done = panel.querySelector('[data-done]'), now = panel.querySelector('[data-now]');
+    const locked = data.progress?.completed.length || 0;
+    for (let i=locked;i<draft.length;i++) done.add(new Option(i ? '已完成 '+title(draft[i-1]) : '酒店出发',i));
+    now.value = clock(data.progress?.now ?? payload.route.start_time);
+    done.onchange = () => {
+      draft.splice(0,draft.length,...data.route.order);
+      now.value = clock(Math.max(data.progress?.now || 0, Number(done.value) ?
+        data.route.visits[Number(done.value)-1].departure : payload.route.start_time));
+      refresh();
+    };
+    now.oninput = () => refresh();
+    panel.querySelector('[data-replan]').onclick = () => check(undefined,true);
     const preview = panel.querySelector('[data-preview]'), apply = panel.querySelector('[data-apply]');
     const add = panel.querySelector('[data-add]'), message = panel.querySelector('p[role]');
     let revision = 0;
@@ -51,6 +67,7 @@
           button.type = 'button';
           button.textContent = action;
           button.disabled = step ? !draft[i + step] : required.includes(id);
+          if (i < Number(done.value) || (step === -1 && i === Number(done.value))) button.disabled = true;
           button.onclick = () => {
             draft.splice(i, 1);
             if (step) draft.splice(i + step, 0, id);
@@ -61,7 +78,7 @@
         const report = document.createElement('button');
         report.type = 'button';
         report.textContent = '临时关闭';
-        report.disabled = !preview.disabled;
+        report.disabled = !preview.disabled || i < Number(done.value);
         report.onclick = () => check(id);
         row.append(report);
         list.append(row);
@@ -74,14 +91,19 @@
     }
     add.onclick = () => { draft.push(choices.value); refresh(); };
     preview.onclick = () => check();
-    async function check(closedPlaceId) {
+    async function check(closedPlaceId, optimize=false) {
       const current = ++revision;
       preview.disabled = true;
       apply.hidden = true;
       message.textContent = '正在复核时间与费用…';
       try {
         const constraints = {...payload.constraints, excluded};
-        const result = await calculate({...payload, constraints, order: draft, closedPlaceId}, '/api/v1/plans/preview');
+        const n = Number(done.value);
+        const minute = now.valueAsNumber/60000;
+        if (!Number.isInteger(minute) || minute < (data.progress?.now || 0)) throw Error('请核实当前时间');
+        const progress = n || optimize || data.progress || minute !== payload.route.start_time ?
+          {completed:data.route.order.slice(0,n), starts:data.route.visits.slice(0,n).map(v=>v.start), now:minute, optimize} : undefined;
+        const result = await calculate({...payload, constraints, order: draft, closedPlaceId, progress}, '/api/v1/plans/preview');
         if (revision !== current) return;
         const change = result.change;
         const reason = change ? title(closedPlaceId) + '关闭，' +
@@ -92,7 +114,7 @@
           '　返程 ' + clock(data.route.end_arrival) + ' → ' + clock(result.route.end_arrival);
         apply.hidden = false;
         apply.onclick = () => {
-          const snapshot = change ? {payload, comparison:null} : data.snapshot;
+          const snapshot = change || progress ? {payload, comparison:null} : data.snapshot;
           const blocked = change ? [...closed, closedPlaceId] : closed;
           try { choose({...result, snapshot, closed: blocked, manual: true}); }
           catch (e) { message.textContent = e.message; }

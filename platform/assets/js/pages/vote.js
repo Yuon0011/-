@@ -9,6 +9,7 @@
   const SHOW = studio.PLACES.map(p => p.id);
   const voter = U.$('#voter');
   for (const member of studio.MEMBERS) voter.add(new Option(member.name, member.id));
+  if (studio.room) { voter.value = studio.room.seat; voter.disabled = true; }
   voter.addEventListener('change', () => renderVotes());
   const VOTE_LABELS = { like: '喜欢', must: '必须安排', hold: '暂时保留', no: '排除' };
 

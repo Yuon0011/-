@@ -124,7 +124,7 @@ if (out) fs.mkdirSync(out, {recursive:true});
     for (const budget of [339,340]) {
       for (let i=1; i<=4; i++) {
         await page.click('[data-member=m' + i + ']');
-        await page.fill('#pref-budget', i===1 ? String(budget) : '0');
+        await page.fill('#pref-budget', String(budget / 4));
         await page.locator('#pref-budget').blur();
       }
       const r = await compare();

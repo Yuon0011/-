@@ -15,6 +15,10 @@ python -m shixing_algorithms.mvp_server --port 8000
 
 [成员 D 模块与评测](shixing_ai/README.md) · [JSON 接口](platform/docs/api-contract.draft.md) · [算法接口](docs/service_api.md)
 
+## V0.3 必做功能联调
+
+[房间、个人预算、用餐、交通导入、剩余路线重排和验收步骤](docs/required-v03.md)。保留原单机模式，也可在团队页创建或加入四人房间。在线模式请先提交个人修改，再由团长生成并发布路线。
+
 ## 核心算法 V1.0
 
 V1.0 提供一个不依赖外部 API 的统一入口 `plan_trip()`，把成员偏好、景点与餐厅费用、交通矩阵和时间约束串成完整方案。默认搜索方法是原始 A 组 ALNS；B/C/D 保留在实验模块，不替换默认方案。

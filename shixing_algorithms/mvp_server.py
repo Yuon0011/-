@@ -1,7 +1,7 @@
 """旅游规划 MVP 的轻量 HTTP 服务。
 
 仅使用 Python 标准库，提供健康检查、JSON 规划接口和静态演示页。
-该模块不包含认证、限流或数据库，适合本地演示而非直接生产部署。
+仅房间接口提供成员凭证与持久化，适合本地演示而非直接生产部署。
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 from shixing_ai.api import handle_post as handle_ai_post
 
+from .rooms import room
 from .ai_integration import handle_ai_plan
 from .plan_comparison import compare_plans_json
 from .service import plan_trip_json
@@ -84,7 +85,7 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
         if path.startswith("/api/v1/ai/"):
             handle_ai_post(self)
             return
-        if path not in ("/api/plan", "/api/v1/plans/compare", "/api/v1/plans/preview"):
+        if path not in ("/api/v1/rooms", "/api/plan", "/api/v1/plans/compare", "/api/v1/plans/preview"):
             self._error("NOT_FOUND", "接口不存在", 404)
             return
         raw_length = self.headers.get("Content-Length")
@@ -112,6 +113,10 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
             self._error("INVALID_REQUEST", "请求 JSON 顶层必须是对象", 400)
             return
         try:
+            if path == "/api/v1/rooms":
+                status, result = room(payload)
+                self._send_json(result, status)
+                return
             if path == "/api/v1/plans/preview":
                 result = preview_route_json(payload)
             elif path == "/api/v1/plans/compare":

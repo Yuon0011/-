@@ -4,7 +4,8 @@
 
   const SX = window.SX;
   const U = SX.utils;
-  const KEY = 'shixing_studio_v1';
+  const room = JSON.parse(sessionStorage.getItem('sx.room') || 'null');
+  const KEY = room ? 'sx.' + room.code + room.seat : 'shixing_studio_v1';
 
   const PLACES = [
     {
@@ -406,6 +407,10 @@
   };
 
   const save = (next) => {
+    if (room && JSON.stringify([state().prefs,state().ballots]) !== JSON.stringify([next.prefs,next.ballots])) {
+      sessionStorage.setItem('sx.dirty','1');
+      window.dispatchEvent(new Event('sxdirty'));
+    }
     U.storage.set(KEY, next);
     return next;
   };
@@ -592,7 +597,7 @@
 
   SX.studio = {
     PLACES,
-    MEMBERS,
+    room, MEMBERS,
     PROPOSALS,
     EVENTS,
     INTERESTS,

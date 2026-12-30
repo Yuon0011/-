@@ -1,5 +1,8 @@
 """以原请求的约束复核手动路线。预览不写入状态，也不重新搜索未编辑的站点。"""
 
+from dataclasses import replace
+from itertools import islice, permutations
+
 from .alns import evaluate_order
 from .planner import _build_problem, _plan_from_solution
 from .service import _parse_request, _response
@@ -28,6 +31,49 @@ def _closed_stop(problem, order, closed):
                                             -s.evaluation.total_cost))
 
 
+def remaining(problem, order, progress, closed):
+    """Keep the visited prefix and start the remaining leg from the last completed POI."""
+    if not isinstance(progress, dict):
+        raise ValueError("progress 必须为对象")
+    done, now = progress.get("completed"), progress.get("now")
+    starts = progress.get("starts")
+    if (not isinstance(done, list) or order[:len(done)] != done or len(done) >= len(order)
+            or not isinstance(starts, list) or len(starts) != len(done)
+            or any(type(t) is not int or not 0 <= t <= 1440 for t in starts)
+            or type(now) is not int or not problem.start_time <= now <= 1440):
+        raise ValueError("请锁定原路线开头已完成的站点，至少保留一站，检查当前时间")
+    if closed in done:
+        raise ValueError("已完成站点不能关闭")
+    frozen = dict(zip(done, starts))
+    stops = {p.id: p for p in problem.places}
+    last = done[-1] if done else problem.start_id
+    if done and now < starts[-1] + stops[last].duration:
+        raise ValueError("当前时间早于已完成站点的离开时间")
+    # Wait at the next stop until an actual departure at now could have reached it.
+    adjusted = tuple(replace(p, opens=max(p.opens, frozen.get(p.id, 0))) for p in problem.places)
+    tail = order[len(done):]
+    candidates = permutations(tail) if progress.get("optimize") and not closed else [tail]
+    best = None
+    for suffix in islice(candidates, 720):
+        first = suffix[0]
+        # All possible replacements for the first stop must also observe the delay.
+        timed = tuple(replace(p, opens=max(p.opens, now + problem.travel_times[last, p.id]))
+                      if p.id not in frozen and (p.id == first or first == closed) else p
+                      for p in adjusted)
+        current = replace(problem, places=timed)
+        sequence = done + list(suffix)
+        sol = (_closed_stop(current, sequence, closed) if closed is not None
+               else evaluate_order(current, sequence))
+        if not sol:
+            continue
+        rank = (sol.evaluation.travel_time + sol.evaluation.waiting_time, sol.evaluation.total_cost)
+        if best is None or rank < best[0]:
+            best = rank, sol, current
+    if best is None:
+        return None, problem
+    return best[1], best[2]
+
+
 def preview_route_json(payload):
     try:
         request, metadata = _parse_request(payload)
@@ -42,8 +88,11 @@ def preview_route_json(payload):
         if set(request.excluded) & set(order):
             raise ValueError("调整后包含已排除地点")
         closed = payload.get("closedPlaceId")
-        solution = (_closed_stop(problem, order, closed) if closed is not None
-                    else evaluate_order(problem, order))
+        if "progress" in payload:
+            solution, problem = remaining(problem, order, payload["progress"], closed)
+        else:
+            solution = (_closed_stop(problem, order, closed) if closed is not None
+                        else evaluate_order(problem, order))
         if solution is None:
             return {"success": False, "error": {
                 "code": "ORDER_INFEASIBLE",
@@ -52,6 +101,12 @@ def preview_route_json(payload):
                                    objective=metadata["options"]["objective"])
         result = _response(plan, request, metadata)
         result["recommendation_reasons"] = ["按指定顺序重新核对每站时间、交通费、团队预算与地点约束。"]
+        if "progress" in payload:
+            progress = payload["progress"]
+            if [v.start for v in plan.visits[:len(progress["completed"])]] != progress["starts"]:
+                raise ValueError("已完成站点时间与原路线不一致")
+            result["progress"] = {**progress, "optimize": False}
+            result["recommendation_reasons"] = ["已锁定完成站点；延误计入等待，保留原票价与交通费。"]
         if closed is not None:
             inserted = next((i for i in solution.order if i not in order), None)
             result["change"] = {"closedPlaceId": closed, "replacementId": inserted}

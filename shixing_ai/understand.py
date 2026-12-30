@@ -20,7 +20,7 @@ INTERESTS = {
     "建筑": "建筑|园林|老街|古建|院落",
 }
 INTENT = re.compile(
-    r"(?P<negative>不(?:感兴趣|想|要|喜欢|爱|去|吃|能|看|乐意)|讨厌|避开|排除|跳过|别去|拒绝)"
+    r"(?P<negative>不(?:愿意|愿|感兴趣|想|要|喜欢|爱|去|吃|能|看|乐意)|讨厌|避开|排除|跳过|别去|拒绝)"
     r"|(?P<required>必去|一定要|必须|务必|想去|想看)|(?P<positive>喜欢|偏爱|想要)"
 )
 BUDGET = re.compile(r"(?:预算|人均|每人|不超过|最多花|上限)[为是约在有到共:\s]*(?:不超过|最多|控制在)?\s*[¥￥]?\s*(\d{1,8}(?:\.\d{1,2})?)(?![\d.])")
@@ -71,6 +71,10 @@ def parse(payload):
         line = normalize(line)
         hits = list(matches(line, city))
         for i, (match, place) in enumerate(hits):
+            prefix = line[:match.start()]
+            if re.search(r"(北京|上海|西安|郑州|重庆|武汉|广州|深圳|南京|杭州|昆明|南充)市?(?:的)?$", prefix):
+                warnings.append(f'{match.group()}疑似其他城市的同名地点，已跳过，请核实城市')
+                continue
             stop = hits[i + 1][0].start() if i + 1 < len(hits) else len(line)
             details = line[match.end():stop]
             prices = re.findall(r"(?:门票|人均|票价|消费|¥|￥)[:约为¥￥]*(\d{1,7}(?:\.\d{1,2})?)(?![\d.])", details)
@@ -95,7 +99,7 @@ def parse(payload):
                 warnings.append(message)
     return {"items": list(items.values()), "total": len(items), "text": raw,
             "inputType": "image" if image else "text",
-            "warnings": warnings if items else ["当前地点库未匹配到地点，请确认城市和名称"]}
+            "warnings": warnings if items or warnings else ["当前地点库未匹配到地点，请确认城市和名称"]}
 
 
 def intent(prefix):
@@ -127,7 +131,7 @@ def preferences(payload):
             elif choice == "required" or clause[match.end():].startswith("必去"):
                 required.append(place["id"])
         for item in ["爬山", "排队", "早起", "门票贵", "辣", "海鲜", "花生", "香菜"]:
-            if re.search(r"(?:不想|不要|不吃|不能吃|避免|避开|讨厌|怕|忌).{0,4}" + item, clause):
+            if re.search(r"(?:不想|不喜欢|不愿|不要|不吃|不能吃|避免|避开|讨厌|怕|忌|过敏).{0,4}" + item, clause) or re.search(item + r"(?:严重)?过敏", clause):
                 avoid.append(item)
     required = list(dict.fromkeys(required))
     excluded = list(dict.fromkeys(excluded))

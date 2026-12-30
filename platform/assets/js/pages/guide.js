@@ -118,12 +118,21 @@
       narrationText = data.text;
       body.replaceChildren();
       const text = document.createElement('p');
+      const seconds = {short:15,standard:35,deep:60}[mode] || 35;
+      const speed = Number(localStorage.getItem('sx.charsPerSec')) || 4;
+      const chunks = narrationText.match(/[^。！？]+[。！？]?/g) || [];
+      let fitted = '';
+      for (const chunk of chunks) {
+        if (fitted && (fitted+chunk).length > seconds*speed) break;
+        fitted += chunk;
+      }
+      narrationText = fitted || narrationText;
       text.textContent = narrationText;
       const source = document.createElement('small');
       const label = {preview: '静态预览', local: '本地讲解', model: '模型讲解', fallback: '模型不可用，已切换本地讲解'};
-      source.textContent = label[meta.engine] + ' · 示例资料 ' + data.sources.join('、');
+      source.textContent = '预计 '+Math.ceil(narrationText.length/speed)+' 秒 · '+label[meta.engine] + ' · 示例资料 ' + data.sources.join('、');
       body.append(text, source);
-      duration = Math.max(1, Math.round(narrationText.length * 0.24));
+      duration = Math.max(1, Math.ceil(narrationText.length / speed));
       paintAudio();
       play.disabled = !window.speechSynthesis;
     } catch (error) {
@@ -197,8 +206,15 @@
       const utterance = new SpeechSynthesisUtterance(narrationText);
       speech = utterance;
       utterance.lang = 'zh-CN';
-      utterance.onend = () => {
-        if (speech === utterance) resetAudio();
+      utterance.onend = (event) => {
+        if (speech === utterance) {
+          if (event?.elapsedTime > 0) {
+            const actual = event.elapsedTime;
+            localStorage.setItem('sx.charsPerSec',Math.min(9,Math.max(1,narrationText.length/actual)));
+            U.$('#audio-note').textContent = '本次播报 '+actual.toFixed(1)+' 秒';
+          }
+          resetAudio();
+        }
       };
       utterance.onerror = () => {
         if (speech !== utterance) return;

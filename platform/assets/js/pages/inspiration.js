@@ -127,6 +127,7 @@
       });
       renderParsed();
       if (!parsed.length) parseList.textContent = data.warnings.join(' ');
+      else if (data.warnings.length) parseSummary.textContent += ' · '+data.warnings.join(' ');
       if (data.inputType === 'image') {
         const ocr = document.createElement('p');
         ocr.className = 'panel-note';

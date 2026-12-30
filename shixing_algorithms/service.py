@@ -87,6 +87,10 @@ def _parse_request(payload: Mapping[str, Any]) -> tuple[TripRequest, dict[str, A
             dict(weights),
         ))
 
+    options_in = _mapping(payload.get("constraints", {}), "constraints")
+    window = options_in.get("mealWindow", "auto")
+    if window not in ("auto", "lunch", "dinner"):
+        raise RequestFormatError("mealWindow 应为 auto、lunch 或 dinner")
     places_data = _list(_required(payload, "places", "请求"), "places")
     if not places_data:
         raise RequestFormatError("places 不能为空")
@@ -102,6 +106,11 @@ def _parse_request(payload: Mapping[str, Any]) -> tuple[TripRequest, dict[str, A
         duration = _int(_required(item, "duration", label), f"{label}.duration")
         opens = _int(_required(item, "opens", label), f"{label}.opens")
         closes = _int(_required(item, "closes", label), f"{label}.closes")
+        if kind == "restaurant" and window != "auto":
+            lo, hi = (660, 840) if window == "lunch" else (1020, 1200)
+            opens, closes = max(opens, lo), min(closes, hi)
+            if opens + duration > closes:
+                opens = closes
         if opens > closes:
             raise RequestFormatError(f"{label}.opens 不能晚于 closes")
         route_places.append(RoutePlace(place_id, kind, duration, opens, closes))
@@ -132,10 +141,28 @@ def _parse_request(payload: Mapping[str, Any]) -> tuple[TripRequest, dict[str, A
 
     constraints = _mapping(payload.get("constraints", {}), "constraints")
     budget = _int(_required(constraints, "budget", "constraints"), "constraints.budget")
+    if constraints.get("splitEqually") is True:
+        limits = [_int(m.get("limitCents"), "members.limitCents") for m in members_data]
+        budget = min(budget, min(limits) * len(limits))
     min_attractions = _int(constraints.get("min_attractions", 1), "constraints.min_attractions")
     min_restaurants = _int(constraints.get("min_restaurants", 1), "constraints.min_restaurants")
     required = tuple(_string(v, "constraints.required[]") for v in _list(constraints.get("required", []), "constraints.required"))
     excluded = tuple(_string(v, "constraints.excluded[]") for v in _list(constraints.get("excluded", []), "constraints.excluded"))
+
+    dietary = {_string(v, "dietary[]") for v in _list(constraints.get("dietary", []), "dietary")}
+    if dietary:
+        blocked = []
+        for item in places_data:
+            if item["kind"] != "restaurant":
+                continue
+            confirmed = {_string(v, "confirmedAvoid[]") for v in
+                         _list(item.get("confirmedAvoid", []), "confirmedAvoid")}
+            if not dietary <= confirmed:
+                blocked.append(item["id"])
+        if set(blocked).intersection(required) or len(blocked) + min_restaurants > sum(
+                item["kind"] == "restaurant" for item in places_data):
+            raise RequestFormatError("餐厅尚未确认全部忌口，请重新核实")
+        excluded = tuple(dict.fromkeys((*excluded, *blocked)))
 
     algorithm = _mapping(payload.get("algorithm", {}), "algorithm")
     method = algorithm.get("method", "alns")

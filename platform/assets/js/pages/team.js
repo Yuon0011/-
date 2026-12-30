@@ -6,12 +6,12 @@
   const U = SX.utils;
   const studio = SX.studio;
 
-  const AVOID = ['爬山', '排队', '早起', '门票贵'];
+  const AVOID = ['爬山', '排队', '早起', '门票贵', '辣', '花生', '海鲜', '香菜'];
 
   const memberGrid = U.$('#member-grid');
   const editor = U.$('#pref-editor');
   const analysisList = U.$('#analysis-list');
-  let selectedId = studio.MEMBERS[0].id;
+  let selectedId = studio.room?.seat || studio.MEMBERS[0].id;
 
   const selectedMember = () => studio.MEMBERS.find((member) => member.id === selectedId) || studio.MEMBERS[0];
 
@@ -116,6 +116,7 @@
     const card = event.target.closest('[data-member]');
     if (!card) return;
     clearPreview();
+    if (studio.room && card.dataset.member !== studio.room.seat) return U.showToast('在线房间只能编辑自己的偏好');
     selectedId = card.dataset.member;
     description.value = sessionStorage.getItem('pref.original.' + selectedId) || '';
     rerender();

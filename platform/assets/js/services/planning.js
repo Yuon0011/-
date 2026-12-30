@@ -39,17 +39,34 @@
       for (const name of [...pref.must, ...pref.excluded]) {
         if (!studio.PLACES.some(p => p.name === name)) throw Error('请重新确认地点 ' + name);
       }
-      return {id: member.id, weights: dimensions(pref.interests)};
+      const weights = dimensions(pref.interests);
+      for (const place of studio.PLACES) {
+        if (studio.support(place.id, member.id).mine === 'like') weights['like:'+place.id] = 1;
+      }
+      return {id: member.id, weights, limitCents:cents};
     });
     if (end <= start) throw Error('结束时间须晚于出发时间');
     const places = studio.PLACES.map(candidate);
+    const likes = [...new Set(members.flatMap(m => Object.keys(m.weights).filter(k=>k.startsWith('like:'))))];
+    for (const k of likes) {
+      for (const m of members) m.weights[k] ??= 0;
+      for (const p of places) p.features[k] = Number(k === 'like:'+p.id);
+    }
+    const avoid = studio.MEMBERS.flatMap(m=>studio.memberPrefs(m).avoid);
+    const meal = places.find(p=>p.kind==='restaurant');
+    const restrictions = ['辣','海鲜','花生','香菜'].filter(i=>avoid.includes(i));
+    if (restrictions.length) {
+      if (!document.querySelector('#meal-confirm')?.checked && document.querySelector('#day-form'))
+        throw Error('请先核实餐厅是否能满足忌口：'+restrictions.join('、')+'。无法确认请勿安排。');
+      meal.confirmedAvoid = restrictions;
+    }
     // 固定 ID 顺序生成双向示例边，不依赖页面展示顺序或地图像素。
     const nodes = ['hotel', ...places.map(p => p.id).sort()];
     const matrix = (base, step) => Object.fromEntries(nodes.map((a, i) => [a,
       Object.fromEntries(nodes.map((b, j) => [b, i === j ? 0 : base + step * Math.abs(i - j)]))]));
     return {members, places, route: {start_id: 'hotel', end_id: 'hotel', start_time: start, end_by: end},
       travel: {times: matrix(10, 2), costs: matrix(400, 100)},
-      constraints: {budget, required: [...required], excluded, min_attractions: 1, min_restaurants: 1},
+      constraints: {budget, dietary:restrictions, splitEqually:true, required: [...required], excluded, min_attractions: 1, min_restaurants: 1},
       algorithm: {method: 'alns', objective, seed: 7}};
   }
 
@@ -92,14 +109,20 @@
   function mount(root) {
     root.innerHTML = `<form class="panel" id="day-form">
       <p class="eyebrow">成都 · 周六 · 单日示例</p><h2>生成同行路线</h2>
-      <p class="panel-note">按四人预算合计、兴趣和必去点计算。投票中的必须安排和排除会生效。节奏、交通偏好和避忌仅供讨论。</p>
+      <p class="panel-note">全程均摊，按最低个人上限控制。喜欢票增加一个该地点专属兴趣权重，保留票中立，必去和排除为硬约束。</p>
       <p class="panel-note">成都教学样例 · 价格、营业时间及交通均为模拟值。门票按人计，建设巷每人 35 元，酒店往返。</p>
       <label>出发 <input type="time" name="begin" value="08:30" required></label>
       <label>返回截止 <input type="time" name="end" value="22:30" required></label>
+      <details><summary>使用已有交通数据（可选）</summary>
+        <label>上传含 source、times 和 costs 的 JSON <input type="file" name="traffic" accept=".json"></label>
+        <small>需含酒店与全部地点间的分钟数和团队费用（分）。未上传则采用模拟值。</small></details>
+      <label>用餐 <select name="meal"><option value="auto">营业时段内</option><option value="lunch">午餐 11–14 点</option><option value="dinner">晚餐 17–20 点</option></select></label>
+      <label><input type="checkbox" id="meal-confirm"> 已与餐厅核实全员忌口（模拟演示需手动确认）</label>
       <label>目标 <select name="objective"><option value="compare">同时比较三种策略</option><option value="min">优先照顾最低满意度</option><option value="mean">优先平均满意度</option></select></label>
       <button class="btn btn-primary" type="submit">生成方案</button>
       <p role="alert" style="color:#a63223"></p></form>`;
     const form = root.querySelector('form');
+    document.addEventListener('click',e=>{if(e.target.closest('[data-pref=avoid],#ai-confirm')) form.querySelector('#meal-confirm').checked=false;});
     form.onsubmit = async event => {
       event.preventDefault();
       const button = form.querySelector('button'), status = form.querySelector('[role=alert]');
@@ -107,9 +130,23 @@
       button.disabled = true;
       button.textContent = '正在计算…';
       try {
+        if (studio.room && sessionStorage.getItem('sx.dirty')) throw Error('请先提交偏好与投票');
         const {begin, end, objective} = form.elements;
         const compare = objective.value === 'compare';
         const payload = buildRequest(minutes(begin.value), minutes(end.value), compare ? 'mean' : objective.value);
+        const file = form.elements.traffic.files[0];
+        if (file) {
+          if (file.size>250000) throw Error('交通文件过大');
+          const t = JSON.parse(await file.text());
+          if (typeof t?.source!=='string' || !t.source.trim()) throw Error('请注明交通来源');
+          const nodes = Object.keys(payload.travel.times);
+          for (const a of nodes) for (const b of nodes) for (const field of ['times','costs']) {
+            const n = t[field]?.[a]?.[b];
+            if (a!==b && (!Number.isSafeInteger(n) || n<0)) throw Error('缺少或无效的交通数据 '+a+' → '+b);
+          }
+          payload.travel = {source:t.source,times:t.times,costs:t.costs};
+        }
+        payload.constraints.mealWindow = form.elements.meal.value;
         if (compare) payload.comparison = {strategies: ['balanced', 'mean', 'min'], seed: 7,
           max_iterations: 200, strategy_time_limit: 3, total_time_limit: 9};
         const result = await calculate(payload, compare ? window.PLAN_COMPARE_API_URL || '/api/v1/plans/compare' : endpoint, compare);
@@ -128,6 +165,7 @@
 
   function ensureCurrent({payload}) {
     const fresh = buildRequest(payload.route.start_time, payload.route.end_by, payload.algorithm.objective);
+    fresh.constraints.mealWindow = payload.constraints.mealWindow;
     for (const field of ['members', 'constraints', 'places']) {
       if (JSON.stringify(payload[field]) !== JSON.stringify(fresh[field]))
         throw Error('成员偏好或投票已改变，请回到团队页重新计算。');
@@ -212,9 +250,11 @@
       if (data.closed?.length) line('p', '本次行程已关闭的站点 · ' + data.closed.map(title).join('、'), 'panel-note');
       if (data.snapshot) window.SX.routeTools.render(root, data, {choose, calculate, money, clock, title});
       line('p', '平均满意度 ' + satisfaction.average.toFixed(3) + '　最低满意度 ' + satisfaction.minimum.toFixed(3));
+      if (data.snapshot?.payload.travel.source) line('p','交通矩阵来源 · '+data.snapshot.payload.travel.source+'（用户提供，未联网核实）');
+      if (data.snapshot?.payload.constraints.splitEqually) line('p','人均约 '+money(Math.ceil(costs.total/data.snapshot.payload.members.length))+' · 四人均摊');
       line('h2', money(costs.total) + ' / 团队预算 ' + money(constraints.budget.limit));
       line('p', '门票 ' + money(costs.attraction) + '　餐饮 ' + money(costs.dining) + '　交通 ' + money(costs.transport));
-      line('p', '交通 ' + route.travel_time + ' 分钟 · 等待 ' + route.waiting_time + ' 分钟 · 价格与交通为示例', 'panel-note');
+      line('p', '交通 ' + route.travel_time + ' 分钟 · 等待 ' + route.waiting_time + ' 分钟 · 价格为示例，交通默认模拟', 'panel-note');
       line('h2', clock(constraints.time_window.start_time) + '　酒店出发');
       for (const v of route.visits) {
         const kind = data.recommendations.restaurants.includes(v.place_id) ? '用餐' : '游览';

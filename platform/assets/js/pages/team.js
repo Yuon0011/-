@@ -51,7 +51,7 @@
       <div class="pref-group">
         <span>人均预算 <em>元</em></span>
         <div class="pref-budget">
-          <input type="number" id="pref-budget" value="${Number(pref.budget) || 0}" min="0" step="100" aria-label="人均预算">
+          <input type="number" id="pref-budget" value="${Number(pref.budget) || 0}" min="0" step="0.01" aria-label="人均预算">
           <span class="pref-readout" id="pref-budget-readout">当前 ¥${Number(pref.budget) || 0} / 人</span>
         </div>
       </div>
@@ -78,6 +78,12 @@
         </div>
       </div>
 
+      <div class="pref-group">
+        <span>排除地点 <em>保留每位成员的选择，冲突需协商</em></span>
+        <div class="pref-chips">
+          ${spots.map(place => chip(place.name, 'excluded', place.name, pref.excluded.includes(place.name), 'is-off')).join('')}
+        </div>
+      </div>
       <div class="pref-group">
         <span>不想参与 <em>可多选</em></span>
         <div class="pref-chips">
@@ -110,8 +116,8 @@
     const card = event.target.closest('[data-member]');
     if (!card) return;
     clearPreview();
-    description.value = '';
     selectedId = card.dataset.member;
+    description.value = sessionStorage.getItem('pref.original.' + selectedId) || '';
     rerender();
   });
 
@@ -120,10 +126,11 @@
     if (!button) return;
     const member = selectedMember();
     const pref = studio.memberPrefs(member);
+    clearPreview();
     const key = button.dataset.pref;
     const value = button.dataset.value;
 
-    if (key === 'interests' || key === 'must' || key === 'avoid') {
+    if (key === 'interests' || key === 'must' || key === 'excluded' || key === 'avoid') {
       const list = pref[key].slice();
       const index = list.indexOf(value);
       if (index >= 0) list.splice(index, 1);
@@ -138,6 +145,7 @@
   editor.addEventListener('change', (event) => {
     if (event.target.id !== 'pref-budget') return;
     const member = selectedMember();
+    clearPreview();
     const value = Math.max(0, Number(event.target.value) || 0);
     studio.setPref(member.id, 'budget', value);
     U.$('#pref-budget-readout').textContent = `当前 ¥${value} / 人`;
@@ -166,7 +174,11 @@
     preview.textContent = '';
   }
 
-  description.addEventListener('input', clearPreview);
+  description.value = sessionStorage.getItem('pref.original.' + selectedId) || '';
+  description.addEventListener('input', () => {
+    clearPreview();
+    sessionStorage.setItem('pref.original.' + selectedId, description.value);
+  });
   prefForm.addEventListener('submit', async event => {
     event.preventDefault();
     clearPreview();
@@ -185,11 +197,11 @@
       if (data.pace) changes.pace = data.pace;
       const names = ids => ids.map(id => studio.PLACES.find(p => p.id === id)?.name).filter(Boolean);
       if (data.required.length) changes.must = names(data.required);
+      if (data.excluded.length) changes.excluded = names(data.excluded);
       const avoid = data.avoid.filter(label => AVOID.includes(label));
       if (avoid.length) changes.avoid = avoid;
-      const labels = {interests: '兴趣', budget: '预算（元）', must: '必去', avoid: '避开', pace: '节奏', transport: '交通'};
+      const labels = {interests: '兴趣', budget: '预算（元）', must: '必去', excluded: '排除', avoid: '避开', pace: '节奏', transport: '交通'};
       const lines = Object.entries(changes).map(([k, v]) => labels[k] + ' ' + v);
-      if (data.excluded.length) lines.push('请到投票页手动排除 ' + names(data.excluded).join('、'));
       if (data.avoid.length > avoid.length) lines.push('请与同伴单独确认忌口 ' + data.avoid.join('、'));
       preview.textContent = selectedMember().name + ' · ' + [...lines, ...data.warnings].join(' · ');
       if (Object.keys(changes).length && !data.required.some(id => data.excluded.includes(id))) {

@@ -37,7 +37,7 @@ foreach ($action in 'parse','preferences','narration') {
 
 所有请求均为 UTF-8 JSON 对象，最大 7 MiB。成功返回 success、requestId、data、meta。示例库统一标注 source 为 mock，engine 标识 local、rapidocr、model 或 fallback。错误返回 success=false、requestId 和 error.code、message、details，参数错误 400，未知路径 404，缺少 OCR 依赖或内部故障 500。文档里的 ID 与时间为示例。
 
-- parse 必须提供 city，text 与 imageBase64 二选一。正文最多 30000 字符。图片使用原始 Base64 字符串，去掉 data URL 前缀，解码后最多 5 MiB、1600 万像素、最长边 10000。模型在首次调用时加载。截图只在服务进程中解码、识别，支持印刷体攻略文字。空结果返回 warnings，未识别文字返回 OCR_EMPTY。价格和时长仅从地点后的显式表述抽取，缺失为 null，所有条目均标记 needsReview。
+- parse 必须提供 city，text 与 imageBase64 二选一。正文最多 30000 字符。图片使用原始 Base64 字符串，去掉 data URL 前缀，解码后最多 5 MiB、1600 万像素、最长边 10000。模型在首次调用时加载。截图只在服务进程中解码、识别，支持印刷体攻略文字。空结果返回 warnings，未识别文字返回 OCR_EMPTY。价格和时长仅从地点后的显式表述抽取，缺失为 null，所有条目均标记 needsReview。同一地点出现不同费用或不同时长时，将相关字段置空，在 warnings 和该条目的 reviewReasons 中提示人工核验。
 - preferences 每次传一个 memberId、city、text，描述最多 3000 字符。预算采用阿拉伯数字，支持小数。未识别或识别为团队预算时 budgetCents 为 null。多成员请分别调用。未识别到兴趣时请补选，避免全零权重进入 C。否定、歧义、忌口需人工核对。
 - narration 必填 planId、dayId、city、tone、context.activities。地点可传名称、别名或 ID，按行程顺序排列。context.food、interests 为可选字符串数组，mode 取 short、standard 或 deep。question 用于追问，previous 与 next 表示上、下一站。每个数组最多 40 项。时效性问题和未知地点会提示核实。planId 与 dayId 用于标识，由调用方提供实际活动内容。
 
@@ -45,7 +45,7 @@ foreach ($action in 'parse','preferences','narration') {
 
 [knowledge.json](knowledge.json) 按仓库 [studio.js](../platform/assets/js/shared/studio.js) 的 11 个成都地点整理和改写。节点以 id 标识，aliases 用于名称消歧，related 连接可关联游览的地点，notes 记录观察、历史、摄影、美食。关联边只提供游览建议。知识库为人工示例，开放时间、餐费和门票应由 B 核验。来源格式 knowledge.json#地点ID。新增地点时同步 C 的候选 ID 与前端字典。
 
-D 输出的 member.id、member.weights 与规划端六个中文维度一致。前端确认后把 budgetCents 转成个人预算元，原有 planning.js 汇总为 constraints.budget（分），把必去项与投票合并成 required。排除地点由用户在投票页确认，节奏、交通、忌口暂作沟通提示。解析结果的费用不会覆盖算法输入。讲解从本标签页已计算的 route.order 读取前后站，独立打开导览使用示例顺序。
+D 输出的 member.id、member.weights 与规划端六个中文维度一致。前端确认后把 budgetCents 转成个人预算元，原有 planning.js 汇总为 constraints.budget（分），把必去项与投票合并成 required。成员确认后的排除地点和排除票合并为 excluded，发生冲突时列出双方并停止提交。节奏、交通、忌口暂作沟通提示。解析结果的费用不会覆盖算法输入。讲解从本标签页已计算的 route.order 读取前后站，独立打开导览使用示例顺序。
 
 本地检索先限定城市和地点，再按兴趣、提问意图或关联边选片段。默认拼接原文。启用大模型需在启动服务前设置三个环境变量。
 

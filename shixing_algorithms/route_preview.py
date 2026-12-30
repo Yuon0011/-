@@ -1,0 +1,63 @@
+"""以原请求的约束复核手动路线。预览不写入状态，也不重新搜索未编辑的站点。"""
+
+from .alns import evaluate_order
+from .planner import _build_problem, _plan_from_solution
+from .service import _parse_request, _response
+
+
+def _closed_stop(problem, order, closed):
+    """仅替换关闭的站点。相同类型可选站按最低分、平均分和费用排序。"""
+    if not isinstance(closed, str) or closed not in order:
+        raise ValueError("请从原路线选择闭馆地点")
+    if closed in problem.required:
+        raise ValueError("闭馆站点为必去地点，请与成员协商后再调整必去条件")
+    index = order.index(closed)
+    kinds = {c.place.id: c.place.kind for c in problem.candidates}
+    before, after = order[:index], order[index+1:]
+    alternatives = []
+    for candidate, kind in kinds.items():
+        if kind != kinds[closed] or candidate in order or candidate in problem.excluded:
+            continue
+        solution = evaluate_order(problem, [*before, candidate, *after])
+        if solution:
+            alternatives.append(solution)
+    if not alternatives:
+        return evaluate_order(problem, before + after)
+    return max(alternatives, key=lambda s: (s.evaluation.min_satisfaction,
+                                            s.evaluation.mean_satisfaction,
+                                            -s.evaluation.total_cost))
+
+
+def preview_route_json(payload):
+    try:
+        request, metadata = _parse_request(payload)
+        problem, _ = _build_problem(request)
+        order = payload.get("order")
+        if not isinstance(order, list) or not order or not all(isinstance(i, str) for i in order):
+            raise ValueError("order 必须是非空的地点 ID 数组")
+        if len(set(order)) != len(order) or not set(order) <= {p.id for p in request.places}:
+            raise ValueError("请移除重复地点或未知地点")
+        if not set(request.required) <= set(order):
+            raise ValueError("调整后遗漏必去地点，请先与团队协商")
+        if set(request.excluded) & set(order):
+            raise ValueError("调整后包含已排除地点")
+        closed = payload.get("closedPlaceId")
+        solution = (_closed_stop(problem, order, closed) if closed is not None
+                    else evaluate_order(problem, order))
+        if solution is None:
+            return {"success": False, "error": {
+                "code": "ORDER_INFEASIBLE",
+                "message": "此顺序不可行，请核对门票与交通费、营业时间、返程截止和最低景点或餐厅数量。原路线已保留。"}}
+        plan = _plan_from_solution(solution, (solution,), problem, method="manual",
+                                   objective=metadata["options"]["objective"])
+        result = _response(plan, request, metadata)
+        result["recommendation_reasons"] = ["按指定顺序重新核对每站时间、交通费、团队预算与地点约束。"]
+        if closed is not None:
+            inserted = next((i for i in solution.order if i not in order), None)
+            result["change"] = {"closedPlaceId": closed, "replacementId": inserted}
+            result["recommendation_reasons"] = [
+                "仅替换闭馆站点，同类候选优先照顾最低满意度，其余站点顺序保留。"
+                if inserted else "没有可行的同类替代点，已跳过该站并复核剩余路线。"]
+        return result
+    except ValueError as exc:
+        return {"success": False, "error": {"code": "INVALID_REQUEST", "message": str(exc)}}

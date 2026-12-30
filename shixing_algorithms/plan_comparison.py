@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from time import monotonic
 from typing import Any, Mapping, Sequence
 
@@ -117,7 +118,9 @@ def _run_strategy(problem, strategy: str, *, seed: int, max_iterations: int, tim
 def _status_for_plan(plan: TripPlan) -> str:
     if plan.success:
         return "SUCCESS"
-    # 预检通过但搜索没有方案时只能报告搜索未完成，不能宣称数学无解。
+    # 只有 balanced 在遍历结束时明确区分穷尽和超时。
+    if plan.failure_reason == "穷举初始路线后无可行解":
+        return PROVEN_INFEASIBLE
     return SEARCH_TIMEOUT
 
 
@@ -234,6 +237,33 @@ def _deduplicate(plans: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     return result
 
 
+def _comparison_precheck(problem):
+    """先保留原有门票和餐费诊断，再证明有正交通费时的额外缺口。"""
+    first = precheck(problem)
+    if first.reason_code != "PRECHECK_PASSED":
+        return first
+    # 起终点不能是候选点，访问 k 个不同地点必然走 k+1 条非自环边。
+    required = set(problem.required)
+    attractions = sum(c.place.id in required and c.place.kind == "attraction" for c in problem.candidates)
+    visits = (max(attractions, problem.min_attractions)
+              + max(len(required) - attractions, problem.min_restaurants))
+    cheapest = min((cost for (a, b), cost in problem.travel_costs.items() if a != b), default=0)
+    if not visits or not cheapest:
+        return first
+    transport = (visits + 1) * cheapest
+    # 只在预检中临时扣除交通下界，搜索仍用完整原请求，避免重复收费。
+    second = precheck(replace(problem, budget=max(0, problem.budget - transport)))
+    if second.reason_code != "BUDGET_LOWER_BOUND_EXCEEDED" and transport <= problem.budget:
+        return first
+    minimum = transport + (second.lower_bound or 0)
+    return replace(second, status=PROVEN_INFEASIBLE, reason_code="TRANSPORT_BUDGET_LOWER_BOUND",
+                   constraint="mandatory_cost + minimum_transport ≤ budget",
+                   lower_bound=minimum, available=problem.budget, deficit=minimum - problem.budget,
+                   message=f"计入交通下界后至少需要 {minimum} 分，超过团队预算。",
+                   suggestions=("请提高预算或减少必去点，实际交通费用可能更高。",),
+                   search_skipped=True)
+
+
 def compare_plans_json(payload: Mapping[str, Any]) -> dict[str, Any]:
     """执行 balanced/mean/min 多策略规划并返回产品服务响应。"""
     try:
@@ -242,7 +272,7 @@ def compare_plans_json(payload: Mapping[str, Any]) -> dict[str, Any]:
         request, metadata = _parse_request(payload)
         strategies, comparison = _comparison_options(payload, metadata["options"])
         problem, _ = _build_problem(request)
-        feasibility = precheck(problem)
+        feasibility = _comparison_precheck(problem)
         feasibility_data = feasibility.as_dict()
         common = {
             "strategies": list(strategies),
@@ -328,6 +358,10 @@ def compare_plans_json(payload: Mapping[str, Any]) -> dict[str, Any]:
             overall = "SUCCESS"
         elif successful:
             overall = "PARTIAL_SUCCESS"
+        elif any(run["solverStatus"] == PROVEN_INFEASIBLE for run in runs):
+            overall = PROVEN_INFEASIBLE
+            feasibility_data.update(status=overall, reason_code="EXHAUSTED_ORDERS", search_skipped=False,
+                                    message="已检查全部候选顺序，未找到同时满足地点、预算和时间条件的路线。")
         elif runs and all(run["solverStatus"] == "SEARCH_TIMEOUT" for run in runs):
             overall = "SEARCH_TIMEOUT"
         else:

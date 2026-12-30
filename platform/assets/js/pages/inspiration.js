@@ -119,7 +119,8 @@
       }
       if (current !== revision) return;
       parsed = data.items.map(item => {
-        const notes = ['匹配到“' + item.mention + '”'];
+        const match = item.name.replace(/\s/g, '') === item.mention ? '全名匹配' : '别名匹配';
+        const notes = [match + '“' + item.mention + '”', ...(item.reviewReasons || [])];
         if (item.priceCents !== null) notes.push('参考 ¥' + (item.priceCents / 100).toFixed(2));
         if (item.recommendedDurationMinutes !== null) notes.push(item.recommendedDurationMinutes + ' 分钟');
         return {...item, id: item.placeId, source, note: notes.join(' · '), verify: true, confidence: null};
@@ -144,7 +145,8 @@
     const ideas = studio.state().ideas;
     const list = U.$('#idea-list');
     const verify = ideas.filter((idea) => idea.confidence < 85).length;
-    const sources = new Set(ideas.map((idea) => idea.source.type)).size;
+    const sources = new Set(ideas.flatMap(idea => (idea.sources || [idea.source]).map(s => s.type))).size;
+    U.$('#import-count').textContent = '已收藏 ' + ideas.length + ' 个不同地点';
 
     U.$('#stat-ideas').textContent = String(ideas.length);
     U.$('#stat-verify').textContent = String(verify);
@@ -160,7 +162,8 @@
         <span class="avatar avatar-${idea.confidence < 85 ? 'rose' : 'teal'}">${U.escapeHTML(idea.source.type.slice(0, 1))}</span>
         <div>
           <strong>${U.escapeHTML(idea.name)}</strong>
-          <small>${U.escapeHTML(idea.source.type)} · ${U.escapeHTML(idea.at)} · ${idea.confidence < 85 ? '待核实' : `可信度 ${idea.confidence}%`}</small>
+          <small>${U.escapeHTML((idea.sources || [idea.source]).map(s => s.type).join(' / '))} · ${U.escapeHTML(idea.at)} · ${idea.confidence < 85 ? '待核实' : `可信度 ${idea.confidence}%`}</small>
+          <small>${U.escapeHTML(idea.note || '')}</small>
         </div>
         <button class="icon-btn" type="button" data-remove-idea="${U.escapeHTML(idea.id)}" aria-label="移除"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
       </article>`).join('');
@@ -168,7 +171,7 @@
 
   const saveIdeas = (items) => {
     const today = new Date();
-    const at = `${today.getMonth() + 1}.${U.pad(today.getDate())}`;
+    const at = today.toLocaleDateString('zh-CN');
     const records = items.map((item, index) => ({
       id: `idea-${Date.now()}-${index}`,
       placeId: item.placeId,
@@ -179,10 +182,10 @@
       at,
     }));
     studio.addIdeas(records);
-    parsed = [];
+    parsed = parsed.filter(entry => !items.some(saved => saved.placeId === entry.placeId));
     renderParsed();
     renderIdeas();
-    U.showToast(`已加入 ${records.length} 个地点，可以带去协作了。`);
+    U.showToast(`已保存 ${records.length} 个地点，重复地点已合并。`);
   };
 
   tabs.forEach((tab) => {

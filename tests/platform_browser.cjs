@@ -9,7 +9,10 @@ const assert = require('node:assert/strict');
     page.setDefaultTimeout(10000);
     const errors = [];
     page.on('pageerror', e => { console.error(e.message); errors.push(e.message); });
-    const submit = () => page.locator('#day-form button').click();
+    const submit = async () => {
+      await page.selectOption('#day-form [name=objective]', 'min');
+      await page.locator('#day-form button').click();
+    };
     const alert = page.locator('#day-form [role=alert]');
     async function verify() {
       let body, payload;

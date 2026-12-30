@@ -53,18 +53,18 @@
               <div data-import-panel="image" hidden>
                 <label class="import-drop">
                   <svg class="icon" aria-hidden="true"><use href="#icon-image"></use></svg>
-                  <strong>把截图拖到这里，或点击选择</strong>
+                  <strong>点击选择一张攻略截图</strong>
                   <small id="import-file-label">支持 PNG / JPG，建议一次一张</small>
-                  <input type="file" id="import-file" accept="image/*" hidden>
+                  <input type="file" id="import-file" accept="image/png,image/jpeg" hidden>
                 </label>
               </div>
 
               <div data-import-panel="link" hidden>
-                <textarea id="import-link" class="import-link-input" placeholder="粘贴小红书 / 抖音 / 公众号链接，例如 https://www.xiaohongshu.com/explore/xxxx"></textarea>
+                <textarea id="import-link" class="import-link-input" placeholder="请粘贴攻略正文，并在末尾附上来源链接。不会自动抓取网页。"></textarea>
               </div>
 
               <div class="import-foot">
-                <span class="import-meta" id="import-meta">解析在本机完成，不会上传原文</span>
+                <span class="import-meta" id="import-meta">发送至项目服务解析，当前支持成都示例地点</span>
                 <div class="chip-row">
                   <button class="btn btn-ghost btn-sm" type="button" id="sample-btn">填入示例</button>
                   <button class="btn btn-primary btn-sm" type="button" id="parse-btn">

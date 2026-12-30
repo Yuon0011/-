@@ -1516,3 +1516,19 @@
 #computed { max-width:800px; margin-inline:auto; overflow-wrap:anywhere; }
 #computed .computed-stop { border-top:1px solid #ccc; padding-top:14px; }
 #computed h2 { margin-top:12px; }
+.strategy-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 205px),1fr)); gap:12px; }
+.strategy-grid button, .day-editor, .day-map { border:1px solid #bed2cd; border-radius:16px; padding:16px; margin:0; }
+.strategy-grid button { display:grid; gap:10px; text-align:left; background:#fffdf9; color:#244842; font-size:14px; line-height:1.6; }
+.strategy-grid button[aria-pressed="true"] { background:#eaf5ef; box-shadow:inset 0 0 0 2px #24665c; }
+.strategy-grid span:last-child { font-weight:bold; align-self:end; }
+.day-map { color:#176356; background:radial-gradient(#d2e6dc 1px,transparent 1px) 0 0 / 15px 15px #f6faf7; }
+.day-map svg { display:block; width:100%; max-width:520px; margin:auto; }
+.day-map figcaption { font-size:14px; line-height:1.8; }
+.day-editor summary { cursor:pointer; font-weight:600; }
+.day-editor ol { padding-left:22px; }
+.day-editor li, .day-editor div, .day-editor p { margin-top:10px; }
+.day-editor button, .day-editor select, #voter { background:#edf5f2; border:1px solid #cdded6; color:#224b43; border-radius:8px; padding:6px 9px; margin:3px; }
+.day-editor button:disabled { opacity:.45; cursor:default; }
+.day-editor button[data-apply] { background:#175747; color:white; }
+.day-editor [role=status] { white-space:pre-line; }
+#vote-conflicts, .plan-warning { color:#9f391d; }

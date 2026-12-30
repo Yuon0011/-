@@ -1,12 +1,16 @@
 # 拾行 AI · 单日规划与随行讲解
 
-在项目根目录使用 Python 3.10+ 启动完整联调服务。
+[计划书 V0.2 功能核对与复测方法](docs/report-v02.md) · [三策略 JSON](docs/planner_product_api.md) · [前端入口](platform/README.md)
+
+本版是成都四人单日原型。使用 Python 3.10+ 在源码根目录启动，已用 Python 3.12 复测。
 
 ```bash
 python -m shixing_algorithms.mvp_server --port 8000
 ```
 
 打开 [灵感库](http://127.0.0.1:8000/platform/inspiration.html) 解析成都攻略，在 [团队页](http://127.0.0.1:8000/platform/team.html) 确认成员偏好和必去点，生成方案后点击「按本次路线听讲解」。
+默认比较均衡、平均分优先、最低分优先。同路线与时间合并为一张卡片。可以在结果页调整顺序、增删地点或上报临时关闭，查看时间和费用变化后确认。请在同一标签页操作。根路径 / 是算法调试页，团队演示从 /platform/ 进入。
+
 图片识别需额外安装 `python -m pip install -r shixing_ai/requirements-ocr.txt`。文字、偏好和本地知识讲解只依赖 Python 标准库。
 
 [成员 D 模块与评测](shixing_ai/README.md) · [JSON 接口](platform/docs/api-contract.draft.md) · [算法接口](docs/service_api.md)

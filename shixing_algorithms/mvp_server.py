@@ -19,6 +19,7 @@ from shixing_ai.api import handle_post as handle_ai_post
 from .ai_integration import handle_ai_plan
 from .plan_comparison import compare_plans_json
 from .service import plan_trip_json
+from .route_preview import preview_route_json
 
 
 DEFAULT_WEB_ROOT = Path(__file__).resolve().parents[1] / "web"
@@ -83,7 +84,7 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
         if path.startswith("/api/v1/ai/"):
             handle_ai_post(self)
             return
-        if path not in ("/api/plan", "/api/v1/plans/compare"):
+        if path not in ("/api/plan", "/api/v1/plans/compare", "/api/v1/plans/preview"):
             self._error("NOT_FOUND", "接口不存在", 404)
             return
         raw_length = self.headers.get("Content-Length")
@@ -111,7 +112,9 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
             self._error("INVALID_REQUEST", "请求 JSON 顶层必须是对象", 400)
             return
         try:
-            if path == "/api/v1/plans/compare":
+            if path == "/api/v1/plans/preview":
+                result = preview_route_json(payload)
+            elif path == "/api/v1/plans/compare":
                 result = compare_plans_json(payload)
             else:
                 result = plan_trip_json(payload)

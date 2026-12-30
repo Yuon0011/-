@@ -7,6 +7,13 @@
   const D = SX.data;
 
   SX.tripStore.renderCards('#all-trip-grid');
+  if (sessionStorage.getItem('planning.singleDay.v1')) {
+    const link = document.createElement('a');
+    link.href = 'plan.html?source=algorithm';
+    link.className = 'btn btn-primary';
+    link.textContent = '查看本标签页最近生成的单日路线';
+    U.$('.trips-head').after(link);
+  }
 
   const updateStats = () => {
     const stats = document.querySelector('.trip-stats');

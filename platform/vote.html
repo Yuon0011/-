@@ -23,7 +23,7 @@
         <div>
           <p class="eyebrow">03 / DECIDE</p>
           <h1 class="display-lg">投票之前，<br>先看清分歧。</h1>
-          <p class="page-lede">必须安排、排除会影响单日规划。喜欢和保留只影响本页支持度，基础票数为示例。</p>
+          <p class="page-lede">必须安排、排除会影响单日规划。喜欢和保留只影响本页支持度，在本机切换成员分别投票，再次点击可撤票。</p>
         </div>
         <a class="btn btn-ghost" href="team.html">
           修改偏好
@@ -38,6 +38,8 @@
               <h2>地点投票 <small id="vote-summary">4 人参与</small></h2>
               <span class="panel-note" id="vote-hint">按喜欢 / 必须安排 / 暂时保留 / 排除投票</span>
             </div>
+            <label class="pref-group">当前投票人 <select id="voter"></select></label>
+            <p id="vote-conflicts" class="panel-note" role="status"></p>
             <div class="vote-list" id="vote-list"></div>
           </div>
 
@@ -47,7 +49,7 @@
           <div class="panel">
             <div class="panel-head"><h2>投票进度</h2></div>
             <div class="stat-row">
-              <div class="stat-box"><strong id="stat-voted">0</strong><span>我已投票</span></div>
+              <div class="stat-box"><strong id="stat-voted">0</strong><span>当前成员已投</span></div>
               <div class="stat-box"><strong id="stat-top">—</strong><span>支持率最高</span></div>
               <div class="stat-box"><strong id="stat-split">0</strong><span>存在分歧</span></div>
             </div>

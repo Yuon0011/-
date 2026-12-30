@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4ee">
+  <meta name="description" content="注册拾行 AI — 领一张通行证，把草稿、收藏和同行邀请收进同一个账号。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>注册 · 拾行 AI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div data-layout="header"></div>
+
+  <main id="main" class="auth-main">
+    <div class="container">
+      <div class="auth-shell">
+        <section class="auth-col" aria-labelledby="register-title">
+          <div class="auth-head">
+            <p class="eyebrow">05 / REGISTER</p>
+            <h1 id="register-title" class="display-lg">先占个位置，<br>路线慢慢排。</h1>
+            <p class="page-lede">注册后可以保存路线草稿、收藏地点并邀请同伴。本机模式，验证码会直接显示在页面上。</p>
+          </div>
+
+          <div class="auth-notice" data-session-notice hidden></div>
+
+          <div class="auth-card">
+            <form class="auth-form" id="register-form" novalidate>
+              <label class="form-field auth-field">
+                <span><b>01</b> 昵称</span>
+                <input name="nickname" type="text" maxlength="12" autocomplete="nickname" placeholder="请输入昵称" required>
+                <small class="field-error" data-error hidden></small>
+              </label>
+
+              <label class="form-field auth-field">
+                <span><b>02</b> 手机号</span>
+                <input name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="请输入手机号" required>
+                <small class="field-error" data-error hidden></small>
+              </label>
+
+              <label class="form-field auth-field">
+                <span><b>03</b> 验证码 <em class="code-hint" data-code-hint>未获取</em></span>
+                <div class="code-row">
+                  <input name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="请输入验证码" required>
+                  <button class="btn btn-code" type="button" data-send-code>获取验证码</button>
+                </div>
+                <small class="field-error" data-error hidden></small>
+              </label>
+
+              <label class="form-field auth-field">
+                <span><b>04</b> 设置密码</span>
+                <div class="pw-wrap">
+                  <input name="password" type="password" autocomplete="new-password" placeholder="密码8位以上" required>
+                  <button class="pw-toggle" type="button" data-pw-toggle aria-label="显示密码" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/><path class="pw-slash" d="M4 20 20 4"/></svg>
+                  </button>
+                </div>
+                <div class="pw-meter" data-pw-meter data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <small class="pw-hint" data-pw-label>密码强度</small>
+                <small class="field-error" data-error hidden></small>
+              </label>
+
+              <label class="form-field auth-field">
+                <span><b>05</b> 确认密码</span>
+                <div class="pw-wrap">
+                  <input name="confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码" required>
+                  <button class="pw-toggle" type="button" data-pw-toggle aria-label="显示密码" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/><path class="pw-slash" d="M4 20 20 4"/></svg>
+                  </button>
+                </div>
+                <small class="field-error" data-error hidden></small>
+              </label>
+
+              <label class="auth-terms" data-terms>
+                <input type="checkbox" name="terms" required>
+                <span>我已阅读并同意 <a href="#" data-terms-link="用户协议">《用户协议》</a> 和 <a href="#" data-terms-link="隐私政策">《隐私政策》</a>。</span>
+              </label>
+              <small class="field-error" data-terms-error hidden></small>
+
+              <button class="btn btn-primary auth-submit" type="submit" data-submit>
+                <span data-submit-text>注册</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+
+              <p class="auth-foot">已有账号？<a href="login.html">去登录</a></p>
+            </form>
+          </div>
+        </section>
+
+        <aside class="auth-pass" aria-label="通行证预览">
+          <div class="pass-head">
+            <div>
+              <p class="eyebrow">MEMBER PASS</p>
+              <h2>填上名字，<br>通行证就归你。</h2>
+            </div>
+            <p class="pass-serial">NO. 0517<br>2026 / 冬</p>
+          </div>
+          <p class="pass-sub">右边这张卡会跟着左边一起变：昵称、头像和加入日期都是实时的，提交后才算激活。</p>
+
+          <div class="pass-route" aria-hidden="true">
+            <div class="pass-node">
+              <em>FROM</em>
+              <strong>游客</strong>
+              <span>GUEST</span>
+            </div>
+            <div class="pass-route-line"></div>
+            <div class="pass-node">
+              <em>TO</em>
+              <strong data-pass-name>新同行者</strong>
+              <span>MEMBER</span>
+            </div>
+          </div>
+
+          <div class="pass-card">
+            <span class="pass-stamp" data-pass-stamp>待激活 / PENDING</span>
+            <div class="pass-card-top">
+              <strong>SHIXING AI · MEMBER PASS</strong>
+              <span>NO. 0517</span>
+            </div>
+            <div class="pass-card-body">
+              <span class="pass-avatar" data-pass-initial>新</span>
+              <div>
+                <strong class="pass-name" data-pass-name>新同行者</strong>
+                <div class="pass-meta">
+                  <span>编号 待分配</span>
+                  <span>加入 <b data-pass-date>今天</b></span>
+                  <span>常去 待定</span>
+                </div>
+              </div>
+            </div>
+            <div class="pass-barcode" aria-hidden="true"></div>
+            <p class="pass-digits">0517 · 3364 · 2088</p>
+          </div>
+
+          <ul class="pass-perks">
+            <li>
+              <b>01</b>
+              <div><strong>本机保存</strong><p>账号和草稿都写进浏览器，不上传服务器。</p></div>
+            </li>
+            <li>
+              <b>02</b>
+              <div><strong>邀请同伴</strong><p>一条链接把人拉进同一张路线图。</p></div>
+            </li>
+            <li>
+              <b>03</b>
+              <div><strong>收藏与清单</strong><p>想去的地方、要带的东西，各自归位。</p></div>
+            </li>
+          </ul>
+          <p class="pass-foot">SHIXING AI · LOCAL MODE</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="assets/js/shared/utils.js" defer></script>
+  <script src="assets/js/shared/data.js" defer></script>
+  <script src="assets/js/shared/session.js" defer></script>
+  <script src="assets/js/shared/trip-store.js" defer></script>
+  <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/pages/auth.js" defer></script>
+</body>
+</html>

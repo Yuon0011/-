@@ -54,6 +54,15 @@
               <span class="panel-note" id="pref-progress">4 / 4 已填写</span>
             </div>
             <div class="member-grid" id="member-grid"></div>
+            <form id="ai-pref" class="pref-group">
+              <label for="ai-description">用一句话填写当前成员的偏好（原文仅保留在本标签页）</label>
+              <div class="pref-budget">
+                <input id="ai-description" maxlength="3000" required placeholder="预算 500 元，喜欢历史和拍照，必去武侯祠">
+                <button class="btn btn-soft btn-sm" type="submit">提取偏好</button>
+              </div>
+              <p class="panel-note" role="status"></p>
+              <button class="btn btn-primary btn-sm" type="button" id="ai-confirm" hidden>确认应用</button>
+            </form>
             <div id="pref-editor"></div>
           </div>
         </section>
@@ -106,9 +115,8 @@
   <script src="assets/js/shared/trip-store.js" defer></script>
   <script src="assets/js/shared/studio.js" defer></script>
   <script src="assets/js/shared/layout.js" defer></script>
+  <script src="assets/js/services/ai.js" defer></script>
   <script src="assets/js/pages/team.js" defer></script>
   <script src="assets/js/services/planning.js" defer></script>
-  <script src="assets/js/services/ai.js" defer></script>
-  <script src="assets/js/services/ai-integration.js" defer></script>
 </body>
 </html>

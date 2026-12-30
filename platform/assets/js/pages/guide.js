@@ -21,10 +21,16 @@
       const result = JSON.parse(sessionStorage.getItem('planning.singleDay.v1'));
       if (!result?.success || !result.constraints?.satisfied || !result.route.order.length ||
           !result.route.order.every(id => studio.place(id))) throw Error();
+      if (result.snapshot) SX.planning.ensureCurrent(result.snapshot);
       stops = result.route.order;
       U.$('.page-head a').href = 'plan.html?source=algorithm';
+      if (result.snapshot) {
+        const adjust = U.$('a[href="adjust.html"]');
+        adjust.href = 'plan.html?source=algorithm#route-editor';
+        adjust.parentElement.querySelector('strong').textContent = '闭馆或改动站点时，先核对新路线';
+      }
     } catch {
-      U.$('#main').innerHTML = '<div class="container panel"><a href="team.html">请先生成同行路线</a></div>';
+      U.$('#main').innerHTML = '<div class="container panel"><a href="team.html">请返回团队页重新生成最新路线</a></div>';
       return;
     }
   }
@@ -207,6 +213,37 @@
     }, 500);
   };
 
+  const mic = U.$('#voice-input'), voiceState = U.$('#voice-state');
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (Speech) {
+    mic.hidden = false;
+    voiceState.textContent = '语音由浏览器识别，可能使用联网服务。请核对文字后再提问。';
+    mic.onclick = () => {
+      const current = revision;
+      resetAudio();
+      try {
+        const listener = new Speech();
+        listener.lang = 'zh-CN';
+        mic.disabled = true;
+        voiceState.textContent = '正在听，请说出问题…';
+        listener.onresult = event => {
+          if (current !== revision) return;
+          U.$('#qa-input').value = event.results[0][0].transcript;
+          voiceState.textContent = '请核对文字后再提问。';
+        };
+        listener.onerror = () => { voiceState.textContent = '语音识别不可用，请直接输入文字。'; };
+        listener.onend = () => {
+          mic.disabled = false;
+          if (voiceState.textContent.startsWith('正在听')) voiceState.textContent = '识别已结束，可继续输入文字。';
+        };
+        listener.start();
+      } catch {
+        mic.disabled = false;
+        voiceState.textContent = '无法使用麦克风，请直接输入文字。';
+      }
+    };
+  } else voiceState.textContent = '此浏览器不支持语音识别，请输入文字。';
+
   const ask = async question => {
     const current = revision;
     const answer = document.createElement('div');
@@ -218,7 +255,21 @@
     log.prepend(prompt, answer);
     try {
       const {data} = await requestNarration(question);
-      if (revision === current) answer.textContent = [data.text, ...data.sources].join(' · ');
+      if (revision !== current) return;
+      answer.textContent = [data.text, ...data.sources].join(' · ');
+      if (window.speechSynthesis) {
+        const read = document.createElement('button');
+        read.type = 'button';
+        read.className = 'qa-chip';
+        read.textContent = '朗读回答';
+        read.onclick = () => {
+          resetAudio();
+          const utterance = new SpeechSynthesisUtterance(data.text);
+          utterance.lang = 'zh-CN';
+          window.speechSynthesis.speak(utterance);
+        };
+        answer.append(read);
+      }
     } catch (error) {
       answer.textContent = error.message;
     }
@@ -228,6 +279,7 @@
     const card = event.target.closest('[data-place]');
     if (!card) return;
     placeId = card.dataset.place;
+    U.$('#qa-input').value = '';
     resetAudio();
     renderPlace();
     renderBody();

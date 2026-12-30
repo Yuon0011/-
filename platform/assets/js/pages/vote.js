@@ -6,16 +6,19 @@
   const U = SX.utils;
   const studio = SX.studio;
 
-  const SHOW = ['renmin', 'wuhou', 'kuanzhai', 'panda', 'qingcheng', 'dongjiao', 'jiuyan', 'jianshe'];
+  const SHOW = studio.PLACES.map(p => p.id);
+  const voter = U.$('#voter');
+  for (const member of studio.MEMBERS) voter.add(new Option(member.name, member.id));
+  voter.addEventListener('change', () => renderVotes());
   const VOTE_LABELS = { like: '喜欢', must: '必须安排', hold: '暂时保留', no: '排除' };
 
   const voteList = U.$('#vote-list');
 
   const renderVotes = () => {
-    const state = studio.state();
+    U.$('#vote-conflicts').textContent = studio.decisions().conflicts.join(' / ');
     voteList.innerHTML = SHOW.map((id) => {
       const place = studio.place(id);
-      const support = studio.support(id);
+      const support = studio.support(id, voter.value);
       const mine = support.mine;
       const width = Math.max(6, Math.min(100, support.score));
       return `
@@ -41,22 +44,22 @@
         </article>`;
     }).join('');
 
-    const voted = Object.keys(state.votes).length;
-    const scored = SHOW.map((id) => ({ id, support: studio.support(id) }));
+    const voted = SHOW.filter(id => studio.support(id, voter.value).mine).length;
+    const scored = SHOW.map((id) => ({ id, support: studio.support(id, voter.value) }));
     const top = scored.slice().sort((a, b) => b.support.score - a.support.score)[0];
-    const split = scored.filter((item) => item.support.counts.no > 0 && item.support.counts.like > 0).length;
+    const split = scored.filter((item) => item.support.counts.no > 0 && (item.support.counts.like + item.support.counts.must) > 0).length;
 
     U.$('#stat-voted').textContent = String(voted);
     U.$('#stat-top').textContent = top ? `${top.support.score}%` : '—';
     U.$('#stat-split').textContent = String(split);
-    U.$('#vote-summary').textContent = `示例票数 · 我已投 ${voted}`;
+    U.$('#vote-summary').textContent = `本机投票 · 当前已投 ${voted}`;
   };
 
   voteList.addEventListener('click', (event) => {
     const button = event.target.closest('[data-vote]');
     if (!button) return;
     const card = button.closest('[data-place]');
-    studio.vote(card.dataset.place, button.dataset.vote);
+    studio.vote(card.dataset.place, button.dataset.vote, voter.value);
     renderVotes();
   });
 

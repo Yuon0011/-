@@ -1,0 +1,9 @@
+{
+  "from": "北京",
+  "to": "厦门",
+  "date": "2026-12-18",
+  "passengers": 2,
+  "modes": ["train", "flight"],
+  "directOnly": true,
+  "departBefore": "12:00"
+}

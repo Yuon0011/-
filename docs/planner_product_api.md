@@ -83,6 +83,14 @@ python -m shixing_algorithms.mvp_server --host 127.0.0.1 --port 8000
 
 然后将 [`examples/plan_compare_request.json`](../examples/plan_compare_request.json) POST 到 `http://127.0.0.1:8000/api/v1/plans/compare`。对应的示例响应保存在 [`examples/plan_compare_response.json`](../examples/plan_compare_response.json)。
 
+## 调整与预览
+
+前端默认请求三策略比较。初步费用超过预算时，保留 BUDGET_LOWER_BOUND_EXCEEDED 和原始缺口。初步费用可支付但加上交通下界后超支时，返回 TRANSPORT_BUDGET_LOWER_BOUND。均衡策略穷尽全部候选顺序并明确报告无解时，整体无成功方案则返回 PROVEN_INFEASIBLE 和 EXHAUSTED_ORDERS。
+
+POST `/api/v1/plans/preview` 接受同一完整规划请求并增加非空、无重复的 `order` 字符串数组。传入 `closedPlaceId` 时仅改变该位置。可替代点须同类，按最低成员得分、平均分、较低费用依次择优，若没有则复核跳过该站的路线。必去站关闭需先修改团队约束。预览没有持久化副作用。后续请求需将已确认关闭的 ID 加入 constraints.excluded。
+
+成功时 HTTP 200 返回单方案 success、route、costs、satisfaction、constraints 等。临时关闭预览还包含 change.closedPlaceId 和 change.replacementId，后者为 null 表示跳过。格式错误或必去冲突返回 HTTP 400 和 INVALID_REQUEST，指定顺序不满足约束时返回 HTTP 400 和 ORDER_INFEASIBLE。见[可执行示例](report-v02.md)。
+
 ## 前端对接建议
 
 前端只需把原 `/api/plan` 请求体增加 `comparison` 后调用新路径。优先展示 `plans`，并在每条卡片显示 `strategyLabel`、路线时间表、费用分项、满意度和 `recommendationReasons`。必须同时处理 `strategyRuns` 中的失败策略；当整体为 `PARTIAL_SUCCESS` 时，不应隐藏成功方案或将失败策略显示成可行路线。

@@ -65,27 +65,37 @@ def parse(payload):
     raw = recognize(string(payload["imageBase64"], "imageBase64", 7000000)) if image else payload["text"]
     raw = string(raw, "text", 30000)
     items = {}
+    values = {}
+    warnings = []
     for line in re.split(r"[。；;！!]", raw):
         line = normalize(line)
         hits = list(matches(line, city))
         for i, (match, place) in enumerate(hits):
             stop = hits[i + 1][0].start() if i + 1 < len(hits) else len(line)
             details = line[match.end():stop]
-            price = re.search(r"(?:门票|人均|票价|消费|¥|￥)[:约为¥￥]*(\d{1,7}(?:\.\d{1,2})?)(?![\d.])", details)
-            duration = re.search(r"(\d{1,3}(?:\.\d)?)(个?小时|分钟)", details)
+            prices = re.findall(r"(?:门票|人均|票价|消费|¥|￥)[:约为¥￥]*(\d{1,7}(?:\.\d{1,2})?)(?![\d.])", details)
+            durations = re.findall(r"(\d{1,3}(?:\.\d)?)(个?小时|分钟)", details)
             item = items.setdefault(place["id"], {
                 "placeId": place["id"], "name": place["name"], "city": place["city"],
                 "category": place["category"], "tags": place["tags"],
                 "mention": match.group(), "needsReview": True,
                 "priceCents": None, "recommendedDurationMinutes": None,
             })
-            if price:
-                item["priceCents"] = cents(price[1])
-            if duration:
-                item["recommendedDurationMinutes"] = int(Decimal(duration[1]) * (1 if duration[2] == "分钟" else 60))
+            fees, minutes = values.setdefault(place["id"], (set(), set()))
+            fees.update(cents(value) for value in prices)
+            minutes.update(int(Decimal(value) * (1 if unit == "分钟" else 60)) for value, unit in durations)
+    for place_id, (fees, minutes) in values.items():
+        item = items[place_id]
+        for field, label, candidates in (("priceCents", "费用", fees), ("recommendedDurationMinutes", "时长", minutes)):
+            if len(candidates) == 1:
+                item[field] = next(iter(candidates))
+            elif len(candidates) > 1:
+                message = f'{item["name"]}的{label}有多个数值，请核实原文'
+                item.setdefault("reviewReasons", []).append(message)
+                warnings.append(message)
     return {"items": list(items.values()), "total": len(items), "text": raw,
             "inputType": "image" if image else "text",
-            "warnings": [] if items else ["当前地点库未匹配到地点，请确认城市和名称"]}
+            "warnings": warnings if items else ["当前地点库未匹配到地点，请确认城市和名称"]}
 
 
 def intent(prefix):
@@ -126,6 +136,9 @@ def preferences(payload):
         warnings.append("请补选兴趣后再规划")
     if set(required) & set(excluded):
         warnings.append("同一地点同时被列为必去和排除，请确认")
+    if budget and re.match(r"\s*元?\s*(?:到|至|[-~—])\s*[¥￥]?\d", text[budget.end():]):
+        budget = None
+        warnings.append("预算为区间，请确认个人预算上限")
     if len(BUDGET.findall(text)) > 1 or re.search(r"总预算|团队预算|一共|合计", text):
         budget = None
         warnings.append("请单独确认每人预算")

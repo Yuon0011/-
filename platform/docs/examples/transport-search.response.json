@@ -1,0 +1,65 @@
+{
+  "success": true,
+  "requestId": "req_transport_001",
+  "data": {
+    "from": "北京",
+    "to": "厦门",
+    "date": "2026-12-18",
+    "options": [
+      {
+        "id": "trn_g8502",
+        "mode": "train",
+        "operator": "复兴号",
+        "code": "G8502",
+        "from": {
+          "city": "北京",
+          "station": "北京南",
+          "code": "BJS",
+          "time": "2026-12-18T08:30:00+08:00"
+        },
+        "to": {
+          "city": "厦门",
+          "station": "厦门北",
+          "code": "XMN",
+          "time": "2026-12-18T11:18:00+08:00"
+        },
+        "durationMinutes": 168,
+        "priceCents": 65400,
+        "currency": "CNY",
+        "tags": ["二等座有票", "充电插座"],
+        "recommended": true,
+        "direct": true,
+        "bookingUrl": null
+      },
+      {
+        "id": "trn_g2845",
+        "mode": "train",
+        "operator": "和谐号",
+        "code": "G2845",
+        "from": {
+          "city": "北京",
+          "station": "北京南",
+          "code": "BJS",
+          "time": "2026-12-18T10:12:00+08:00"
+        },
+        "to": {
+          "city": "厦门",
+          "station": "厦门北",
+          "code": "XMN",
+          "time": "2026-12-18T13:25:00+08:00"
+        },
+        "durationMinutes": 193,
+        "priceCents": 62800,
+        "currency": "CNY",
+        "tags": ["静音车厢", "有餐车"],
+        "recommended": false,
+        "direct": true,
+        "bookingUrl": null
+      }
+    ]
+  },
+  "meta": {
+    "source": "mock",
+    "generatedAt": "2026-12-10T12:00:00+08:00"
+  }
+}

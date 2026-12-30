@@ -422,6 +422,7 @@
       pace: member.pace,
       transport: member.transport,
       must: member.must.slice(),
+      excluded: [],
       avoid: member.avoid.slice(),
     }, saved);
   };
@@ -449,7 +450,10 @@
       rows.push({ type: 'conflict', title: '需求冲突', text: `${avoid.join('、')} 不想爬山，青城山需要单独确认或换成室内备选。`, warn: true });
     }
 
-    const musts = prefs.flatMap(({ pref }) => pref.must);
+    const musts = [...new Set(prefs.flatMap(({ pref }) => pref.must))];
+    for (const conflict of decisions().conflicts) {
+      rows.push({type: 'conflict', warn: true, title: '需要协商', text: conflict});
+    }
     rows.push({ type: 'must', title: '必去地点', text: `共 ${musts.length} 个必去点：${musts.join('、')}。` });
 
     const budgets = prefs.map(({ member, pref }) => ({ name: member.name, value: Number(pref.budget) || 0 }));
@@ -464,41 +468,50 @@
     return rows;
   };
 
-  const PLACE_VOTES = {
-    renmin: { like: 3, must: 1, hold: 0, no: 0 },
-    wuhou: { like: 2, must: 1, hold: 1, no: 0 },
-    kuanzhai: { like: 2, must: 0, hold: 2, no: 0 },
-    panda: { like: 2, must: 1, hold: 1, no: 0 },
-    qingcheng: { like: 1, must: 0, hold: 1, no: 2 },
-    dongjiao: { like: 2, must: 1, hold: 1, no: 0 },
-    jiuyan: { like: 3, must: 1, hold: 0, no: 0 },
-    jianshe: { like: 2, must: 0, hold: 2, no: 0 },
-    museum: { like: 2, must: 0, hold: 2, no: 0 },
-    jinli: { like: 1, must: 0, hold: 1, no: 2 },
-  };
-
-  const vote = (placeId, value) => {
+  // 兼容旧版本的单人投票，按第一位成员读取。新投票按成员隔离。
+  const ballots = (snapshot, memberId) => snapshot.ballots?.[memberId] ??
+    (memberId === MEMBERS[0].id ? snapshot.votes : {});
+  const vote = (placeId, value, memberId = MEMBERS[0].id) => {
     const next = state();
-    const votes = Object.assign({}, next.votes);
-    if (votes[placeId] === value) delete votes[placeId];
-    else votes[placeId] = value;
-    patch({ votes });
-    return votes;
+    const choices = {...ballots(next, memberId)};
+    if (choices[placeId] === value) delete choices[placeId];
+    else choices[placeId] = value;
+    patch({ballots: {...next.ballots, [memberId]: choices},
+      ...(memberId === MEMBERS[0].id ? {votes: choices} : {})});
+    return choices;
   };
 
-  const support = (placeId) => {
-    const base = PLACE_VOTES[placeId] || { like: 0, must: 0, hold: 0, no: 0 };
-    const mine = state().votes[placeId] || null;
-    const counts = Object.assign({}, base);
-    if (mine) {
-      if (mine === 'like') counts.like += 1;
-      if (mine === 'must') counts.must += 1;
-      if (mine === 'hold') counts.hold += 1;
-      if (mine === 'no') counts.no += 1;
+  const support = (placeId, memberId = MEMBERS[0].id) => {
+    const next = state();
+    const counts = {like: 0, must: 0, hold: 0, no: 0};
+    for (const member of MEMBERS) {
+      const choice = ballots(next, member.id)[placeId];
+      if (Object.hasOwn(counts, choice)) counts[choice]++;
     }
+    const mine = ballots(next, memberId)[placeId];
     const total = counts.like + counts.must + counts.hold + counts.no;
     const score = total ? Math.round(((counts.like + counts.must * 2) / (total * 2)) * 100) : 0;
     return { counts, mine, score, total };
+  };
+
+  const decisions = () => {
+    const snapshot = state();
+    const people = MEMBERS.map(m => ({name: m.name, pref: memberPrefs(m), votes: ballots(snapshot, m.id)}));
+    const required = [], excluded = [], conflicts = [];
+    for (const {name, id} of PLACES) {
+      const yes = [], no = [];
+      for (const person of people) {
+        const {pref, votes} = person;
+        if (pref.must.includes(name)) yes.push(person.name + '（偏好）');
+        if (votes[id] === 'must') yes.push(person.name + '（投票）');
+        if (pref.excluded.includes(name)) no.push(person.name + '（偏好）');
+        if (votes[id] === 'no') no.push(person.name + '（投票）');
+      }
+      if (yes.length) required.push(id);
+      if (no.length) excluded.push(id);
+      if (yes.length && no.length) conflicts.push(name + ' · 必去 ' + yes.join('、') + ' · 排除 ' + no.join('、'));
+    }
+    return {required, excluded, conflicts};
   };
 
   const mark = (placeId, value) => {
@@ -520,7 +533,15 @@
 
   const addIdeas = (list) => {
     const next = state();
-    const ideas = list.concat(next.ideas).slice(0, 24);
+    const byPlace = new Map();
+    for (const item of [...list, ...next.ideas]) {
+      if (!byPlace.has(item.placeId)) byPlace.set(item.placeId, {...item, sources: []});
+      const saved = byPlace.get(item.placeId);
+      for (const source of item.sources || [item.source]) {
+        if (!saved.sources.some(s => s.label === source.label && s.type === source.type)) saved.sources.push(source);
+      }
+    }
+    const ideas = [...byPlace.values()];
     patch({ ideas });
     return ideas;
   };
@@ -584,6 +605,7 @@
     memberPrefs,
     analysis,
     support,
+    decisions,
     vote,
     mark,
     setPref,

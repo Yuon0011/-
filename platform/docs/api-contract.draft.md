@@ -2,7 +2,8 @@
 
 > 状态：**待组内确认**，不是最终后端协议。  
 > 目的：先固定前端需要的字段，避免交通、数据、算法、AI 各自设计一套无法对接的 JSON。  
-> AI 接口由 `assets/js/services/ai.js` 对接，规划继续使用 `assets/js/services/planning.js` 与 `/api/plan`。
+> AI 接口由 `assets/js/services/ai.js` 对接，规划由 `assets/js/services/planning.js` 对接，默认 POST `/api/v1/plans/compare`，单策略兼容 POST `/api/plan`。
+> 原型实际可用的接口和错误状态见[联调记录](../../docs/report-v02.md)。多方案沿用算法侧的 status、plans 和 strategyRuns，独立于下文的通用响应建议。团队、行程存储和邀请仍为本机演示。
 
 ## 1. 通用约定
 

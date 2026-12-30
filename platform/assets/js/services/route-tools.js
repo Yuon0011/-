@@ -26,6 +26,9 @@
       <fieldset><legend>行中调整 · 从最后完成站出发</legend>
       <label>当前位置 <select data-done></select></label>
       <label>当前时间 <input type="time" data-now></label>
+      <label>实际出发地<select data-origin><option value="">沿用上一站</option></select></label>
+      <label>路线外累计已付（元，不含已列票餐交通）<input type="number" min="0" step="0.01" data-paid></label>
+      <details><summary>锁定预约时间</summary><div data-bookings></div></details>
       <button type="button" data-replan>重排剩余路线</button></fieldset>
       <ol></ol>
       <div><select aria-label="可新增地点"></select><button type="button" data-add>加入末尾</button></div>
@@ -39,10 +42,25 @@
     const draft = [...data.route.order];
     const list = panel.querySelector('ol'), choices = panel.querySelector('select[aria-label]');
     const done = panel.querySelector('[data-done]'), now = panel.querySelector('[data-now]');
+    const origin = panel.querySelector('[data-origin]'), paid = panel.querySelector('[data-paid]');
+    origin.add(new Option('酒店','hotel'));
+    for (const p of payload.places) origin.add(new Option(title(p.id),p.id));
+    origin.value = data.progress?.location || '';
+    paid.value = (data.progress?.extraPaid || 0)/100;
+    const booked = {...data.progress?.booked};
+    for (const v of data.route.visits) {
+      const label = document.createElement('label'), input = document.createElement('input');
+      input.type='checkbox';
+      input.checked = Object.hasOwn(booked,v.place_id);
+      input.onchange=()=>{if(input.checked) booked[v.place_id]=v.start; else delete booked[v.place_id]; refresh();};
+      label.append(input,title(v.place_id)+' '+clock(v.start));
+      panel.querySelector('[data-bookings]').append(label);
+    }
+    origin.onchange = paid.oninput = () => refresh();
     const locked = data.progress?.completed.length || 0;
     for (let i=locked;i<draft.length;i++) done.add(new Option(i ? '已完成 '+title(draft[i-1]) : '酒店出发',i));
     now.value = clock(data.progress?.now ?? payload.route.start_time);
-    done.onchange = () => {
+    done.onchange = () => { origin.value='';
       draft.splice(0,draft.length,...data.route.order);
       now.value = clock(Math.max(data.progress?.now || 0, Number(done.value) ?
         data.route.visits[Number(done.value)-1].departure : payload.route.start_time));
@@ -101,8 +119,8 @@
         const n = Number(done.value);
         const minute = now.valueAsNumber/60000;
         if (!Number.isInteger(minute) || minute < (data.progress?.now || 0)) throw Error('请核实当前时间');
-        const progress = n || optimize || data.progress || minute !== payload.route.start_time ?
-          {completed:data.route.order.slice(0,n), starts:data.route.visits.slice(0,n).map(v=>v.start), now:minute, optimize} : undefined;
+        const progress = origin.value || Number(paid.value) || Object.keys(booked).length || n || optimize || data.progress || minute !== payload.route.start_time ?
+          {location:origin.value, extraPaid:Math.round(Number(paid.value)*100), booked, completed:data.route.order.slice(0,n), starts:data.route.visits.slice(0,n).map(v=>v.start), now:minute, optimize} : undefined;
         const result = await calculate({...payload, constraints, order: draft, closedPlaceId, progress}, '/api/v1/plans/preview');
         if (revision !== current) return;
         const change = result.change;

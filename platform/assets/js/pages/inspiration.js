@@ -118,6 +118,13 @@
         ({data} = await SX.ai.request('parse', payload));
       }
       if (current !== revision) return;
+      if (data.items.some(i=>i.placeId==='renmin' && i.mention==='人民公园')) {
+        const city = prompt('人民公园有同名地点。输入成都保留，上海、郑州或取消将跳过该站。','');
+        if (city?.trim()!=='成都') {
+          data.items=data.items.filter(i=>i.placeId!=='renmin');
+          data.warnings.push('已跳过未确认的成都人民公园');
+        }
+      }
       parsed = data.items.map(item => {
         const match = item.name.replace(/\s/g, '') === item.mention ? '全名匹配' : '别名匹配';
         const notes = [match + '“' + item.mention + '”', ...(item.reviewReasons || [])];

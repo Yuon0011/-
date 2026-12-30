@@ -1,6 +1,6 @@
 # 拾行 AI · 单日规划与随行讲解
 
-[V0.3 开发与验收清单](docs/tasks.md) · [计划书 V0.2 功能核对与复测方法](docs/report-v02.md) · [三策略 JSON](docs/planner_product_api.md) · [前端入口](platform/README.md)
+[V0.4 开发与验收清单](docs/tasks.md) · [计划书 V0.2 功能核对与复测方法](docs/report-v02.md) · [三策略 JSON](docs/planner_product_api.md) · [前端入口](platform/README.md)
 
 本版是成都四人单日原型。使用 Python 3.10+ 在源码根目录启动，已用 Python 3.12 复测。
 

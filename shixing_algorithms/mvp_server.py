@@ -115,6 +115,10 @@ class MVPRequestHandler(BaseHTTPRequestHandler):
         try:
             if path == "/api/v1/rooms":
                 status, result = room(payload)
+                if status >= 400:
+                    code = {400:"INVALID_REQUEST",403:"FORBIDDEN",404:"NOT_FOUND",
+                            409:"CONFLICT",503:"UNAVAILABLE"}[status]
+                    result.update(success=False, error=dict(code=code, message=result["message"]))
                 self._send_json(result, status)
                 return
             if path == "/api/v1/plans/preview":

@@ -206,10 +206,18 @@
       const utterance = new SpeechSynthesisUtterance(narrationText);
       speech = utterance;
       utterance.lang = 'zh-CN';
-      utterance.onend = (event) => {
+      let started = performance.now(), paused = null;
+      utterance.onstart = () => { started = performance.now(); };
+      utterance.onpause = () => { paused = performance.now(); };
+      utterance.onresume = () => {
+        if (paused !== null) started += performance.now() - paused;
+        paused = null;
+      };
+      utterance.onend = () => {
         if (speech === utterance) {
-          if (event?.elapsedTime > 0) {
-            const actual = event.elapsedTime;
+          const secondsPlayed = (performance.now() - started) / 1000;
+          if (secondsPlayed > 0) {
+            const actual = secondsPlayed;
             localStorage.setItem('sx.charsPerSec',Math.min(9,Math.max(1,narrationText.length/actual)));
             U.$('#audio-note').textContent = '本次播报 '+actual.toFixed(1)+' 秒';
           }
@@ -287,7 +295,10 @@
         answer.append(read);
       }
     } catch (error) {
-      answer.textContent = error.message;
+      if (revision !== current) return;
+      const kind = QA_KINDS.find(item => item.label === question)?.kind;
+      answer.textContent = kind ? '离线示例 · '+studio.answer(placeId,kind)+' · studio.js' :
+        '服务暂不可用，可选择历史、附近等预设问题查看离线资料。';
     }
   };
 

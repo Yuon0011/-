@@ -119,6 +119,8 @@ def preferences(payload):
     required, excluded, avoid = [], [], []
     for clause in SPLIT.split(text):
         clause = normalize(clause)
+        clause = re.sub(r"并?不是不喜欢|并非不喜欢", "喜欢", clause)
+        clause = re.sub(r"并?不是不想去|并非不想去", "考虑", clause)
         for topic, pattern in INTERESTS.items():
             for hit in re.finditer(pattern, clause):
                 if intent(clause[:hit.start()]) != "negative":
@@ -136,6 +138,8 @@ def preferences(payload):
     required = list(dict.fromkeys(required))
     excluded = list(dict.fromkeys(excluded))
     warnings = []
+    if re.search("不是不|并非不", text):
+        warnings.append("包含双重否定，请确认意愿和忌口")
     if not any(weights.values()):
         warnings.append("请补选兴趣后再规划")
     if set(required) & set(excluded):

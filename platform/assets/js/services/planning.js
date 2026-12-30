@@ -70,7 +70,14 @@
       algorithm: {method: 'alns', objective, seed: 7}};
   }
 
-  function failure(data) {
+  function failure(data, payload) {
+    const bound = data.diagnostics?.feasibility?.lower_bound;
+    if (payload.constraints?.splitEqually && Number.isInteger(bound)) {
+      const share = Math.ceil(bound / payload.members.length);
+      const low = payload.members.filter(m=>m.limitCents < share);
+      if (low.length) return (data.diagnostics.feasibility.reason_code==='TRANSPORT_BUDGET_LOWER_BOUND'?'计入交通后':'')+'预算不足。团队至少需要 '+money(bound)+'，还差 '+money(bound - Math.min(...low.map(m=>m.limitCents))*payload.members.length)+'。'+low.map(
+        m=>memberName(m.id)+' 个人上限 '+money(m.limitCents)+'，均摊最多还差 '+money(share-m.limitCents)).join('；');
+    }
     const f = data.diagnostics?.feasibility;
     if (data.status === 'SEARCH_TIMEOUT' || f?.status === 'SEARCH_TIMEOUT')
       return '搜索超时，暂未找到可行路线。可以重试或放宽时间限制。';
@@ -94,7 +101,7 @@
       const valid = p => p?.constraints?.satisfied && p.route?.visits?.length;
       if (!res.ok || (compare
         ? !['SUCCESS', 'PARTIAL_SUCCESS'].includes(data.status) || !data.plans?.length || !data.plans.every(valid)
-        : !data.success || !valid(data))) throw Error(failure(data));
+        : !data.success || !valid(data))) throw Error(failure(data,payload));
       return data;
     } catch (e) {
       if (controller.signal.aborted) throw Error('规划请求超时，请重试');

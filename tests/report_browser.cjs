@@ -9,6 +9,7 @@ if (out) fs.mkdirSync(out, {recursive:true});
   const browser = await chromium.launch({channel:'msedge', headless:true});
   try {
     const page = await browser.newPage({baseURL, viewport:{width:1280,height:960}});
+    page.on('dialog',dialog=>dialog.accept('成都'));
     const errors = [];
     page.on('pageerror', e => { errors.push(e.message); console.error(e.message); });
     page.setDefaultTimeout(15000);
@@ -100,10 +101,25 @@ if (out) fs.mkdirSync(out, {recursive:true});
     await page.click('a[href="guide.html?source=algorithm"]');
     await page.waitForSelector('#guide-body small');
     assert.deepEqual(await page.locator('#place-list [data-place]').evaluateAll(rows => rows.map(r=>r.dataset.place)),adjusted.route.order);
+    if (process.env.P0_VOICE) {
+      for (const mode of ['short','standard','deep']) {
+        await page.click('[data-mode='+mode+']');
+        await page.waitForSelector('#guide-body small');
+        await page.evaluate(()=>document.querySelector('#audio-note').textContent='');
+        await page.click('#audio-play');
+        await page.waitForFunction(()=>document.querySelector('#audio-note').textContent.includes('本次播报'),null,{timeout:65000});
+        console.log(mode,await page.innerText('#audio-note'),await page.innerText('#guide-body small'));
+      }
+    }
     await page.fill('#qa-input','附近还有什么？');
     await page.click('#qa-form button[type=submit]');
     await page.waitForSelector('.qa-item.is-answer:has-text("关联游览点")');
     await shot('guide','#main');
+    await page.context().setOffline(true);
+    await page.fill('#qa-input','这里有什么历史？');
+    await page.click('#qa-form button[type=submit]');
+    await page.waitForSelector('.qa-item.is-answer:has-text("离线示例")');
+    await page.context().setOffline(false);
     await page.click('a[href*="#route-editor"]');
     await page.waitForSelector('.day-editor[open]');
     await page.click('[data-plan="0"]');

@@ -67,6 +67,25 @@
     info.textContent = member.name+' · '+room.count+'/4 在线房间 · 邀请码 '+room.code+' · v'+room.version;
     button('提交我的偏好和投票',()=>send('save',{prefs:studio.memberPrefs(member),
       votes:studio.state().ballots?.[room.seat] || {}}));
+    button('找回过期草稿', async ()=>{
+      if (busy || !dirty() || !confirm('载入队友更新并保留我的偏好和投票？请核对后重新提交。')) return;
+      const mine = studio.memberPrefs(member), votes = studio.state().ballots?.[room.seat] || {};
+      busy = true;
+      try {
+        const r = await fetch('/api/v1/rooms',{method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({...room,action:'read'}),signal:AbortSignal.timeout(8000)});
+        const latest = await r.json();
+        if (!r.ok) throw Error(latest.message);
+        latest.prefs[room.seat]=mine;
+        latest.ballots[room.seat]=votes;
+        accept({...latest,plan:null});
+        store.setItem('sx.dirty','1');
+        location.assign('team.html');
+      } catch(e) {status.textContent=e.message;}
+      finally {busy=false;}
+    });
+    window.addEventListener('offline',()=>status.textContent='已离线，草稿保存在本机');
+    window.addEventListener('online',()=>send('read',{},true));
     button('载入最新版本',()=>{ if (!dirty() || confirm('放弃未提交的修改？')) send('read'); });
     if (room.seat==='m1' && store.getItem(key)) button('发布当前路线',()=>{
       if (dirty()) { status.textContent='先提交偏好再重算'; return; }

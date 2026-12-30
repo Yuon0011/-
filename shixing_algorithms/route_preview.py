@@ -42,6 +42,8 @@ def remaining(problem, order, progress, closed):
             or any(type(t) is not int or not 0 <= t <= 1440 for t in starts)
             or type(now) is not int or not problem.start_time <= now <= 1440):
         raise ValueError("请锁定原路线开头已完成的站点，至少保留一站，检查当前时间")
+    if closed is not None and not isinstance(closed, str):
+        raise ValueError("关闭站点 ID 无效")
     if closed in done:
         raise ValueError("已完成站点不能关闭")
     frozen = dict(zip(done, starts))
@@ -50,7 +52,27 @@ def remaining(problem, order, progress, closed):
     if done and now < starts[-1] + stops[last].duration:
         raise ValueError("当前时间早于已完成站点的离开时间")
     # Wait at the next stop until an actual departure at now could have reached it.
-    adjusted = tuple(replace(p, opens=max(p.opens, frozen.get(p.id, 0))) for p in problem.places)
+    location = progress.get("location") or last
+    if not isinstance(location, str) or location not in {*stops, problem.start_id}:
+        raise ValueError("当前位置不在交通矩阵中")
+    booked = progress.get("booked", {})
+    if not isinstance(booked, dict) or not set(booked) <= set(order) or closed in booked:
+        raise ValueError("预约站不可移除或替换")
+    windows = []
+    for p in problem.places:
+        start = booked.get(p.id)
+        if p.id in booked:
+            if type(start) is not int or not p.opens <= start <= p.closes-p.duration:
+                raise ValueError("预约时间无效")
+            p = replace(p, opens=start, closes=start+p.duration)
+        windows.append(replace(p, opens=max(p.opens, frozen.get(p.id, 0))))
+    adjusted = tuple(windows)
+    times, costs = dict(problem.travel_times), dict(problem.travel_costs)
+    for node in stops:
+        if node not in frozen:
+            times[last,node] = 0 if location == node else problem.travel_times[location,node]
+            costs[last,node] = 0 if location == node else problem.travel_costs[location,node]
+    problem = replace(problem, travel_times=times, travel_costs=costs)
     tail = order[len(done):]
     candidates = permutations(tail) if progress.get("optimize") and not closed else [tail]
     best = None
@@ -89,6 +111,12 @@ def preview_route_json(payload):
             raise ValueError("调整后包含已排除地点")
         closed = payload.get("closedPlaceId")
         if "progress" in payload:
+            if not isinstance(payload["progress"], dict):
+                raise ValueError("progress 必须为对象")
+            paid = payload["progress"].get("extraPaid", 0)
+            if type(paid) is not int or not 0 <= paid <= problem.budget:
+                raise ValueError("额外已付金额超出预算或格式错误")
+            problem = replace(problem, budget=problem.budget-paid)
             solution, problem = remaining(problem, order, payload["progress"], closed)
         else:
             solution = (_closed_stop(problem, order, closed) if closed is not None
@@ -102,6 +130,11 @@ def preview_route_json(payload):
         result = _response(plan, request, metadata)
         result["recommendation_reasons"] = ["按指定顺序重新核对每站时间、交通费、团队预算与地点约束。"]
         if "progress" in payload:
+            result["costs"]["extraPaid"] = paid
+            result["costs"]["total"] += paid
+            budget = result["constraints"]["budget"]
+            budget["used"] += paid
+            budget["remaining"] -= paid
             progress = payload["progress"]
             if [v.start for v in plan.visits[:len(progress["completed"])]] != progress["starts"]:
                 raise ValueError("已完成站点时间与原路线不一致")

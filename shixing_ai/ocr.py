@@ -16,7 +16,7 @@ def engine():
     return RapidOCR(intra_op_num_threads=2, inter_op_num_threads=2)
 
 
-def recognize(value):
+def read_lines(value):
     try:
         raw = base64.b64decode(value, validate=True)
     except (ValueError, binascii.Error):
@@ -36,9 +36,21 @@ def recognize(value):
                     rgb = ImageOps.exif_transpose(image).convert("RGB")
             except (OSError, Image.DecompressionBombError, SyntaxError):
                 raise Invalid("图片损坏或尺寸超限") from None
-            lines, _ = engine()(np.asarray(rgb)[:, :, ::-1].copy())
+            lines = []
+            step = 1800
+            for top in range(0,rgb.height,step):
+                strip = rgb.crop((0,max(0,top-100),rgb.width,min(rgb.height,top+step+100)))
+                rows, _ = engine()(np.asarray(strip)[:, :, ::-1].copy())
+                for row in rows or []:
+                    center = sum(p[1] for p in row[0])/len(row[0])+max(0,top-100)
+                    if top <= center < top+step:
+                        lines.append(row)
     except ImportError:
         raise Invalid("请安装 shixing_ai/requirements-ocr.txt 中的 OCR 依赖", "OCR_UNAVAILABLE", 500) from None
     if not lines:
         raise Invalid("没有识别到文字，请换一张清晰的截图", "OCR_EMPTY")
-    return "\n".join(line[1] for line in lines)
+    return [{"text":line[1],"confidence":round(float(line[2]),4)} for line in lines]
+
+
+def recognize(value):
+    return chr(10).join(line["text"] for line in read_lines(value))

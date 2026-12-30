@@ -58,6 +58,14 @@
 
   let revision = 0;
   let narrationText = '';
+  const history = new Map();
+  const provider = document.createElement('select');
+  provider.setAttribute('aria-label','讲解模型');
+  for (const [id,label] of [['default','服务默认'],['local','本地资料'],['qwen','Qwen'],['deepseek','DeepSeek']]) {
+    provider.add(new Option(label,id));
+  }
+  modeTabs.after(provider);
+  provider.onchange = () => {resetAudio();renderBody();};
   function requestNarration(question) {
     const index = stops.indexOf(placeId);
     if (location.protocol === 'file:') {
@@ -70,7 +78,10 @@
       planId: fromPlan ? 'plan_single_day' : 'plan_chengdu_001',
       dayId: 'day_001', city: '成都', tone: '轻松、具体、不要导游腔',
       context: {
-        activities: [studio.place(placeId).name], food: [], interests: [interest], mode, question,
+        activities: [studio.place(placeId).name], food: [], mode, question,
+        provider:provider.value, history:history.get(placeId)||[],
+        interests: interest==='综合' ? [] : [interest],
+        profileInterests:studio.memberPrefs(studio.MEMBERS.find(m=>m.id===studio.room?.seat)||studio.MEMBERS[0]).interests,
         previous: stops[index - 1], next: stops[index + 1],
       },
     });
@@ -280,6 +291,8 @@
     try {
       const {data} = await requestNarration(question);
       if (revision !== current) return;
+      if (!/^(详细点|然后呢|接着说|还有呢)/.test(question))
+        history.set(placeId,[...(history.get(placeId)||[]),question.slice(0,120)].slice(-3));
       answer.textContent = [data.text, ...data.sources].join(' · ');
       if (window.speechSynthesis) {
         const read = document.createElement('button');

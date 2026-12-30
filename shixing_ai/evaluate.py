@@ -52,13 +52,15 @@ def extraction(aliases):
             "recall": round(hits / expected, 3), "f1": round(2 * hits / (predicted + expected), 3)}
 
 
+from .model import usage
+
 def evaluate_guide():
     results = []
     for place, topic, words in QUESTIONS:
         start = time.monotonic()
         data, engine = narration({"planId": "plan_eval", "dayId": "day_1", "city": "成都", "tone": "自然",
                                   "context": {"activities": [place], "interests": [topic], "mode": "short"}})
-        results.append({"place": place, "engine": engine, "elapsedMs": round((time.monotonic() - start) * 1000),
+        results.append({"usage": usage.get(), "place": place, "engine": engine, "elapsedMs": round((time.monotonic() - start) * 1000),
                         "topicHit": any(word in data["text"] for word in words),
                         "sourceHit": data["sources"] == ["knowledge.json#" + place], "text": data["text"]})
     return results

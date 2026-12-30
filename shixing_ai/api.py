@@ -5,6 +5,7 @@ from datetime import datetime
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from .retrieval import query_graph, suggest
 from .guide import narration
 from .understand import parse, preferences
 from .validation import Invalid
@@ -16,9 +17,15 @@ MAX_LENGTH = 7 * 1024 * 1024
 def dispatch(path, payload):
     if not isinstance(payload, dict):
         raise Invalid("请求体必须是 JSON 对象")
+    from .model import usage
+    usage.set(None)
     method = "local"
     if path == PREFIX + "narration":
         data, method = narration(payload)
+    elif path == PREFIX + "graph":
+        data = query_graph(payload)
+    elif path == PREFIX + "suggest":
+        data = suggest(payload)
     elif path == PREFIX + "parse":
         data = parse(payload)
         if data["inputType"] == "image":
@@ -29,6 +36,8 @@ def dispatch(path, payload):
         raise Invalid("AI 接口不存在", "NOT_FOUND", 404)
     meta = {"source": "mock", "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
             "engine": method}
+    if usage.get():
+        meta["usage"] = usage.get()
     return {"success": True, "data": data, "meta": meta}
 
 

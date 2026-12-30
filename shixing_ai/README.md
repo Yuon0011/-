@@ -1,3 +1,15 @@
+## V0.5 新增接口与复测
+
+保持 /api/v1/ai/ 下的 POST JSON 契约。示例请求体如下。
+
+- graph 使用 {"placeId":"wuhou","relation":"related","query":"拍照","method":"hybrid"}。返回 edges 和 hits，包含片段来源及排序分。支持 keyword、vector、hybrid。关系可选 related、topic、tag、city，地点关联返回入边与出边。
+- suggest 使用 {"city":"成都","name":"武侯词"}。候选包含 placeId、name、similarity、needsReview，需用户复核。
+- parse 支持 {"city":"成都","images":["第一张的纯Base64","第二张的纯Base64"]}。最多五张，请求体合计不超过7 MiB。与 text、imageBase64 互斥。返回 pages，逐行包含 text 与 confidence。
+- narration 的 context 可选 provider（default、local、qwen、deepseek）、history（本站最近问题数组）、profileInterests（无显式兴趣时使用）。追问承接最近的问题。浏览器保留本站最近三问，刷新即清除。默认沿用 SHIXING 配置。选定供应商时服务端读取对应 QWEN 或 DEEPSEEK 前缀。可选 QWEN_INPUT_PER_MILLION 和 QWEN_OUTPUT_PER_MILLION 等同币种费率。meta.usage 返回可用的输入输出 Token 及费用估值，缺少费率不计算费用。
+- 修改 knowledge.json 后重启重建内存图和字符 TF-IDF 索引。图谱与知识均来自内部示例。没有独立向量数据库服务。
+
+运行 python -m shixing_ai.benchmark。设置 SHIXING_TEST_FONT 为中文字体路径并安装 OCR 依赖后包含多图长截图测试。12 个开发样本首位命中数分别为关键词 8、向量 10、混合 12。两张合成图命中四个不同地点。[逐题结果](../docs/d05-results.json)。运行 python -m shixing_ai.evaluate --models 可另测外部模型。当前未配置，不能据模拟请求给模型排名。以下为早期版本的基础接口与样例。
+
 # 拾行 AI · 成员 D
 
 本模块把文字或截图中的成都地点匹配到规划 ID，从单个成员的描述提取兴趣、预算和地点约束。收到路线后，按站点检索本地资料，结合兴趣生成讲解并支持追问。默认使用本地规则和知识条目，配置模型后启用检索增强生成。

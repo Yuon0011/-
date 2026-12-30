@@ -59,6 +59,16 @@ def cents(amount):
 
 def parse(payload):
     city = string(payload.get("city"), "city")
+    if "images" in payload:
+        from .ocr import read_lines
+        pages = payload["images"]
+        if (not isinstance(pages,list) or not 1<=len(pages)<=5 or "text" in payload or "imageBase64" in payload):
+            raise Invalid("请单独提交 1 至 5 张图片")
+        rows = [read_lines(string(value,"images",7000000)) for value in pages]
+        text = "。".join(chr(10).join(row["text"] for row in page) for page in rows)
+        data = parse(dict(city=city,text=text))
+        data.update(inputType="image",pages=rows)
+        return data
     if ("imageBase64" in payload) == ("text" in payload):
         raise Invalid("请提供 text 或 imageBase64 中的一项")
     image = "imageBase64" in payload

@@ -1,0 +1,160 @@
+{
+  "chunks": 44,
+  "edges": 94,
+  "rows": [
+    {
+      "id": "renmin",
+      "question": "竹椅怎样摆放",
+      "expected": "历史",
+      "first": "综合",
+      "keyword": "综合",
+      "vector": "历史",
+      "hybrid": "历史"
+    },
+    {
+      "id": "renmin",
+      "question": "盖碗茶怎么尝",
+      "expected": "美食",
+      "first": "综合",
+      "keyword": "美食",
+      "vector": "美食",
+      "hybrid": "美食"
+    },
+    {
+      "id": "renmin",
+      "question": "怎样拍湖边树影",
+      "expected": "摄影",
+      "first": "综合",
+      "keyword": "摄影",
+      "vector": "摄影",
+      "hybrid": "摄影"
+    },
+    {
+      "id": "wuhou",
+      "question": "红墙竹影",
+      "expected": "摄影",
+      "first": "综合",
+      "keyword": "综合",
+      "vector": "摄影",
+      "hybrid": "摄影"
+    },
+    {
+      "id": "wuhou",
+      "question": "诸葛亮和刘备",
+      "expected": "历史",
+      "first": "综合",
+      "keyword": "综合",
+      "vector": "历史",
+      "hybrid": "历史"
+    },
+    {
+      "id": "wuhou",
+      "question": "附近吃什么小吃",
+      "expected": "美食",
+      "first": "综合",
+      "keyword": "美食",
+      "vector": "美食",
+      "hybrid": "美食"
+    },
+    {
+      "id": "jinli",
+      "question": "拍夜景",
+      "expected": "摄影",
+      "first": "综合",
+      "keyword": "摄影",
+      "vector": "摄影",
+      "hybrid": "摄影"
+    },
+    {
+      "id": "museum",
+      "question": "文物的来历",
+      "expected": "历史",
+      "first": "综合",
+      "keyword": "历史",
+      "vector": "历史",
+      "hybrid": "历史"
+    },
+    {
+      "id": "panda",
+      "question": "取景技巧",
+      "expected": "摄影",
+      "first": "综合",
+      "keyword": "摄影",
+      "vector": "综合",
+      "hybrid": "摄影"
+    },
+    {
+      "id": "kuanzhai",
+      "question": "文化故事",
+      "expected": "历史",
+      "first": "综合",
+      "keyword": "历史",
+      "vector": "综合",
+      "hybrid": "历史"
+    },
+    {
+      "id": "jianshe",
+      "question": "口味推荐",
+      "expected": "美食",
+      "first": "综合",
+      "keyword": "综合",
+      "vector": "美食",
+      "hybrid": "美食"
+    },
+    {
+      "id": "dongjiao",
+      "question": "构图方法",
+      "expected": "摄影",
+      "first": "综合",
+      "keyword": "摄影",
+      "vector": "摄影",
+      "hybrid": "摄影"
+    }
+  ],
+  "hits": {
+    "first": 0,
+    "keyword": 8,
+    "vector": 10,
+    "hybrid": 12
+  },
+  "ocr": {
+    "pages": [
+      [
+        {
+          "text": "武侯祠门票50元",
+          "confidence": 0.9706
+        },
+        {
+          "text": "锦里古街",
+          "confidence": 0.9954
+        },
+        {
+          "text": "宽窄巷子",
+          "confidence": 0.9995
+        }
+      ],
+      [
+        {
+          "text": "四川博物院",
+          "confidence": 0.9999
+        },
+        {
+          "text": "锦里古街",
+          "confidence": 0.9982
+        }
+      ]
+    ],
+    "found": [
+      "jinli",
+      "kuanzhai",
+      "museum",
+      "wuhou"
+    ],
+    "expected": [
+      "jinli",
+      "kuanzhai",
+      "museum",
+      "wuhou"
+    ]
+  }
+}

@@ -5,10 +5,19 @@ from http.client import HTTPException
 from urllib.request import Request, urlopen
 
 
-def generate(facts, tone, question, mode):
-    url = os.getenv("SHIXING_CHAT_URL")
-    name = os.getenv("SHIXING_MODEL")
-    key = os.getenv("SHIXING_API_KEY")
+from contextvars import ContextVar
+
+usage = ContextVar("usage", default=None)
+
+
+def generate(facts, tone, question, mode, provider="default"):
+    usage.set(None)
+    if provider=="local":
+        return None, "local"
+    prefix = "SHIXING" if provider=="default" else provider.upper()
+    url,name,key = [os.getenv(prefix+"_"+suffix) for suffix in ("CHAT_URL","MODEL","API_KEY")]
+    if provider!="default" and not all((url,name,key)):
+        return None,"fallback"
     if not any((url, name, key)):
         return None, "local"
     if not all((url, name, key)) or not url.startswith("https://"):
@@ -29,7 +38,19 @@ def generate(facts, tone, question, mode):
             "Content-Type": "application/json", "Authorization": "Bearer " + key,
         })
         with urlopen(req, timeout=15) as response:
-            text = json.loads(response.read(128000))["choices"][0]["message"]["content"].strip()
+            result = json.loads(response.read(128000))
+            text = result["choices"][0]["message"]["content"].strip()
+            tokens = result.get("usage") or {}
+            counts = [tokens.get(k) for k in ("prompt_tokens","completion_tokens")]
+            if all(type(n) is int and n>=0 for n in counts):
+                cost = None
+                try:
+                    rates = [float(os.environ[prefix+"_"+k+"_PER_MILLION"]) for k in ("INPUT","OUTPUT")]
+                    if all(0 <= r <= 1e9 for r in rates):
+                        cost = round(sum(n*r for n,r in zip(counts,rates))/1000000,8)
+                except (KeyError,ValueError):
+                    pass
+                usage.set(dict(inputTokens=counts[0],outputTokens=counts[1],cost=cost))
         if not text or len(text) > 3000:
             return None, "fallback"
         return text, "model"

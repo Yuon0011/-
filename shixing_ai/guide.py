@@ -5,20 +5,19 @@ from . import model
 from .understand import PLACES, lookup
 from .validation import Invalid, string, strings
 
-TOPICS = {"摄影": "拍|摄影|出片|镜头", "美食": "吃|美食|小吃|口味|喝",
-          "历史": "历史|故事|由来|建筑|文化|典故|年代", "综合": "值得|推荐|看什么|看点|自然|娱乐|综合"}
-
+from .retrieval import TOPICS, search
 
 def retrieve(place, query, count):
-    notes = place["notes"]
+
     selected = [topic for topic, pattern in TOPICS.items() if re.search(pattern, query)]
     if re.search("票价|门票|预约|营业|几点|开放|多少钱|天气|路况|排队", query):
         return []
     if re.search("附近|周边|顺路", query):
         related = [PLACES[key]["name"] for key in place["related"]]
         return ["关联游览点有" + "、".join(related) + "，出发前请核对实际距离。"] if related else []
-    order = dict.fromkeys(selected + list(notes))
-    return [notes[key] for key in list(order)[:count]]
+    if not selected and query in ("轻松","标准","轻松、具体、不要导游腔"):
+        query = "综合 " + query
+    return [hit["text"] for hit in search(place["id"], query)[:count]]
 
 
 def narration(payload):
@@ -38,8 +37,13 @@ def narration(payload):
     if mode not in ("short", "standard", "deep"):
         raise Invalid("mode 仅支持 short、standard、deep")
     question = string(ctx["question"], "context.question", 300) if "question" in ctx else ""
-    query = question or " ".join(interests) or tone
+    history = strings(ctx.get("history", []), "context.history")[-3:]
+    saved = strings(ctx.get("profileInterests", []), "context.profileInterests")
+    if question and history and re.search("然后呢|详细点|接着说|还有呢",question):
+        question = history[-1][:200] + " " + question
+    query = question or " ".join(interests or saved) or tone
     count = 1 if question else {"short": 1, "standard": 2, "deep": 4}[mode]
+    model.usage.set(None)
     facts, highlights, sources, missing = [], [], [], []
     seen = set()
     for activity in activities:
@@ -52,7 +56,9 @@ def narration(payload):
         seen.add(place["id"])
         notes = retrieve(place, query, count)
         if question and not re.search("|".join(TOPICS.values()) + "|附近|周边|顺路", question):
-            notes = []
+            top = search(place["id"], query, "vector")[0]
+            if top["score"] < 0.15:
+                notes = []
         if not notes:
             missing.append(activity)
             continue
@@ -61,12 +67,15 @@ def narration(payload):
         highlights.append(place["tags"][0])
     previous = lookup(string(ctx["previous"], "previous"), city) if "previous" in ctx else None
     following = lookup(string(ctx["next"], "next"), city) if "next" in ctx else None
+    provider = ctx.get("provider","default")
+    if provider not in ("default","local","qwen","deepseek"):
+        raise Invalid("未知模型")
     method = "local"
     text = ""
     if facts:
         lead = "今天的行程从这里开始。" if "轻松" in tone and not question and not previous else ""
         text = lead + "\n".join(f'在{item["name"]}，' + "".join(item["notes"]) for item in facts)
-        generated, method = model.generate(facts, tone, question, mode)
+        generated, method = model.generate(facts, tone, question, mode, provider)
         if generated:
             positions = [generated.find(item["name"]) for item in facts]
             if min(positions) >= 0 and positions == sorted(positions) and not re.search(r"\d|门票|票价|营业|元钱", generated):

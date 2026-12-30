@@ -103,7 +103,8 @@
       const source = sourceOf();
       const payload = {city: '成都'};
       if (mode === 'image') {
-        payload.imageBase64 = await SX.ai.readImage(fileInput.files[0]);
+        if (!fileInput.files.length || fileInput.files.length>5) throw Error('请选择 1 到 5 张截图');
+        payload.images = await Promise.all(Array.from(fileInput.files,f=>SX.ai.readImage(f)));
       } else {
         payload.text = mode === 'link' ? linkArea.value.replace(/https?:\/\/\S+/g, '').trim() : textArea.value.trim();
         if (!payload.text) throw Error('请粘贴攻略正文，或点击填入示例。链接可附在正文后。');
@@ -138,7 +139,9 @@
       if (data.inputType === 'image') {
         const ocr = document.createElement('p');
         ocr.className = 'panel-note';
-        ocr.textContent = '截图文字 · ' + data.text;
+        ocr.textContent = data.pages ? data.pages.map((rows,i)=>
+          '第 '+(i+1)+' 张 · OCR 识别置信度 '+rows.map(r=>r.text+' ('+(r.confidence*100).toFixed(1)+'%)').join(' / ')
+        ).join(' · ') : '截图文字 · '+data.text;
         parseList.prepend(ocr);
       }
     } catch (error) {

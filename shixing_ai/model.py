@@ -19,6 +19,8 @@ def generate(facts, tone, question, mode, provider="default"):
     usage.set(None)
     if provider=="local":
         return None, "local"
+    if provider == "default" and os.getenv("DEEPSEEK_API_KEY") and not os.getenv("SHIXING_API_KEY"):
+        provider = "deepseek"
     prefix = "SHIXING" if provider=="default" else provider.upper()
     url,name,key = [os.getenv(prefix+"_"+suffix) for suffix in ("CHAT_URL","MODEL","API_KEY")]
     if provider == "deepseek":

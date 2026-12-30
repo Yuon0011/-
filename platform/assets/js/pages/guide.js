@@ -67,7 +67,7 @@
   modeTabs.after(clear);
   const provider = document.createElement('select');
   provider.setAttribute('aria-label','讲解模型');
-  for (const [id,label] of [['default','服务默认'],['local','本地资料'],['qwen','Qwen'],['deepseek','DeepSeek']]) {
+  for (const [id,label] of [['deepseek','DeepSeek（默认）'],['local','本地资料'],['qwen','Qwen'],['default','服务配置']]) {
     provider.add(new Option(label,id));
   }
   const graph = document.createElement('a');

@@ -47,3 +47,14 @@ class DeepSeekReportTests(unittest.TestCase):
         self.assertEqual(r["summary"]["accepted"],0)
         self.assertIsNone(r["summary"]["medianMs"])
         self.assertEqual(r["rows"][0]["reason"],"http_401")
+
+    @patch("shixing_ai.model.urlopen")
+    def test_default_with_key(self,call):
+        from shixing_ai.model import generate
+        call.return_value.__enter__.return_value.read.return_value=json.dumps({
+            "choices":[{"message":{"content":"本地测试"}}]})
+        with patch.dict(os.environ,{"SHIXING_API_KEY":""}):
+            self.assertEqual(generate([], "自然", "", "short")[1], "model")
+        self.assertEqual(call.call_args.args[0].full_url,DEEPSEEK_URL)
+        self.assertEqual(generate([], "自然", "", "short","local")[1],"local")
+        self.assertEqual(call.call_count,1)
